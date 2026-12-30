@@ -2017,3 +2017,220 @@ remote:
 [2026-12-30T17:52:23.102Z] [INFO]    Solve resume mode:   "/home/box/.nvm/versions/node/v26.15.1/bin/node" "/home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/cli/solve.mjs" "https://github.com/konard/international-business-guide/issues/10" --resume "01a2c7ea-9e15-7342-9c85-39f7e5dc0745" --tool "codex" --model "gpt-6.3-astra" --fallback-model "gpt-6.2-sol" --working-directory "/tmp/gh-issue-solver-1798650226512"
 [2026-12-30T17:52:23.103Z] [INFO] 
 [2026-12-30T17:52:23.104Z] [INFO] 🔍 Development log finalize: issue #10, PR #11, branch issue-10-88e9a52d2cc0, session 01a2c7ea-9e15-7342-9c85-39f7e5dc0745, log slice from byte 0
+[2026-12-30T17:52:24.776Z] [INFO]   🔒 Sanitized 1 secrets:
+[2026-12-30T17:52:24.777Z] [INFO]       • Known tokens: 0
+[2026-12-30T17:52:24.778Z] [INFO]       • Secretlint: 0 detections
+[2026-12-30T17:52:24.779Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 0 detections
+[2026-12-30T17:52:24.779Z] [INFO]       • Hex tokens: 1
+[2026-12-30T17:52:35.920Z] [INFO]   🔒 Sanitized 75 secrets:
+[2026-12-30T17:52:35.922Z] [INFO]       • Known tokens: 0
+[2026-12-30T17:52:35.923Z] [INFO]       • Secretlint: 0 detections
+[2026-12-30T17:52:35.923Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 75 detections
+[2026-12-30T17:52:35.924Z] [INFO]       • Hex tokens: 0
+[2026-12-30T17:52:42.086Z] [INFO]   🔒 Sanitized 92 secrets:
+[2026-12-30T17:52:42.087Z] [INFO]       • Known tokens: 0
+[2026-12-30T17:52:42.088Z] [INFO]       • Secretlint: 0 detections
+[2026-12-30T17:52:42.089Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 90 detections
+[2026-12-30T17:52:42.089Z] [INFO]       • Hex tokens: 2
+[2026-12-30T17:52:54.497Z] [INFO]   🔒 Sanitized 33 secrets:
+[2026-12-30T17:52:54.498Z] [INFO]       • Known tokens: 0
+[2026-12-30T17:52:54.498Z] [INFO]       • Secretlint: 0 detections
+[2026-12-30T17:52:54.499Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 33 detections
+[2026-12-30T17:52:54.500Z] [INFO]       • Hex tokens: 0
+[2026-12-30T17:53:01.261Z] [INFO]   🔒 Sanitized 13 secrets:
+[2026-12-30T17:53:01.262Z] [INFO]       • Known tokens: 0
+[2026-12-30T17:53:01.263Z] [INFO]       • Secretlint: 0 detections
+[2026-12-30T17:53:01.264Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 13 detections
+[2026-12-30T17:53:01.264Z] [INFO]       • Hex tokens: 0
+[2026-12-30T17:53:15.937Z] [INFO] 🧾 Development log artifacts written to dev/log/issues/10/pulls/11/sessions/01a2c7ea-9e15-7342-9c85-39f7e5dc0745 (log bytes 0-1319156)
+[2026-12-30T17:53:15.938Z] [INFO] 🧾 Development log artifacts written to ./dev/log/issues/10/pulls/11
+[2026-12-30T17:53:16.249Z] [STDERR] → lint-staged could not find any staged files matching configured tasks.
+[2026-12-30T17:53:16.272Z] [STDOUT] [issue-10-88e9a52d2cc0 f202c95] Add development log for issue #10 PR #11
+ 3 files changed, 3390 insertions(+)
+ create mode 100644 dev/log/issues/10/pulls/11/sessions/01a2c7ea-9e15-7342-9c85-39f7e5dc0745/codex-01a2c7ea-9e15-7342-9c85-39f7e5dc0745.jsonl
+ create mode 100644 dev/log/issues/10/pulls/11/sessions/01a2c7ea-9e15-7342-9c85-39f7e5dc0745/metadata.json
+ create mode 100644 dev/log/issues/10/pulls/11/sessions/01a2c7ea-9e15-7342-9c85-39f7e5dc0745/solve.log
+[2026-12-30T17:53:16.273Z] [INFO] ✅ Development log committed
+[2026-12-30T17:53:24.901Z] [STDOUT] To https://github.com/konard/international-business-guide.git
+   450982a..f202c95  issue-10-88e9a52d2cc0 -> issue-10-88e9a52d2cc0
+[2026-12-30T17:53:24.912Z] [INFO] ✅ Development log pushed
+[2026-12-30T17:53:24.919Z] [INFO] 🔍 Checking if AI created any comments during session (--auto-attach-solution-summary)...
+[2026-12-30T17:53:29.273Z] [INFO] 🔎 Checking comments by 'konard' after session start 2026-12-30T17:04:40.247Z (PR #11, issue #10)
+[2026-12-30T17:53:30.913Z] [INFO]    📨 PR conversation comments after session start by 'konard' (excluding tool-generated): 0
+[2026-12-30T17:53:32.499Z] [INFO]    📝 PR review (inline) comments after session start by 'konard': 0
+[2026-12-30T17:53:34.111Z] [INFO]    📝 PR reviews after session start by 'konard': 0
+[2026-12-30T17:53:35.675Z] [INFO]    📨 Issue comments after session start by 'konard' (excluding tool-generated): 0
+[2026-12-30T17:53:35.676Z] [INFO] 📝 No AI comments detected, attaching working session summary...
+[2026-12-30T17:53:50.747Z] [INFO] ✅ Working session summary attached to pr #11 (id=8229690311)
+[2026-12-30T17:53:50.752Z] [INFO] 
+[2026-12-30T17:53:50.752Z] [INFO] 🔍 Searching for created pull requests or comments...
+[2026-12-30T17:53:52.449Z] [INFO] 
+[2026-12-30T17:53:52.449Z] [INFO] 🔍 Checking for pull requests from branch issue-10-88e9a52d2cc0...
+[2026-12-30T17:53:54.106Z] [INFO]   ✅ Found pull request #11: "Fix CI evidence checks, guide refresh and release diagnostics"
+[2026-12-30T17:54:09.494Z] [INFO]    🔍 PR #11 draft state: isDraft=false, state=OPEN
+[2026-12-30T17:54:09.496Z] [INFO] ✅ PR status: Already in ready for review
+[2026-12-30T17:54:09.497Z] [INFO] 
+[2026-12-30T17:54:09.497Z] [INFO] 📎 Uploading solution draft log to Pull Request...
+[2026-12-30T17:54:09.500Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"uploading-log","since":"2026-12-30T17:54:09.498Z","at":"2026-12-30T17:54:09.498Z"}
+[2026-12-30T17:54:09.502Z] [STDERR] [use-m] use('fs') joined an in-flight load (alias fs-v-latest)
+[2026-12-30T17:54:09.511Z] [INFO] 📈 Resource usage (log upload start, 1MB log):
+[2026-12-30T17:54:09.511Z] [INFO]    CPU load: 1.11 1.28 1.62 (12 CPUs)
+[2026-12-30T17:54:09.511Z] [INFO]    Memory: 4.7 GB available / 7.7 GB total (3.0 GB used)
+[2026-12-30T17:54:09.511Z] [INFO]    Process RSS: 216 MB, V8 heap: 66 MB used of 1.0 GB limit (6.4%)
+[2026-12-30T17:54:09.511Z] [INFO]    Disk (/): 365.3 GB available / 452.1 GB total (14.1% used)
+[2026-12-30T17:54:09.511Z] [INFO]    Container memory (cgroup v2): 542 MB used of 1.9 GB limit, peak 1.6 GB; processes killed by the OOM killer so far: 0
+[2026-12-30T17:54:09.511Z] [INFO] 📈 [RESOURCES] phase=log_upload_start ts=2026-12-30T17%3A54%3A09.507Z load1=1.11 load5=1.28 load15=1.62 cpuCount=12 memTotalBytes=8319238144 memAvailableBytes=5084917760 memUsedBytes=3234320384 processRssBytes=226316288 processHeapUsedBytes=69588056 processHeapTotalBytes=73723904 processExternalBytes=11371595 processHeapLimitBytes=1090256896 processHeapUsedPercent=6.382721013305106 diskPath=%2F diskTotalBytes=485473984512 diskAvailableBytes=392196440064 diskUsedBytes=68541587456 diskUsedPercent=14.118488249148555 mem=4.7%20GB%20available%20%2F%207.7%20GB%20total heap=66%20MB%20used%20of%201.0%20GB%20limit%20(6.4%25) disk=365.3%20GB%20available%20%2F%20452.1%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=2079809536 cgroupMemCurrentBytes=568614912 cgroupMemPeakBytes=1717075968 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-30T17:54:09.512Z] [INFO]   🤖 Using result JSON modelUsage (1 models): gpt-6.3-astra
+[2026-12-30T17:54:19.374Z] [INFO]   🤖 Model info fetched for comment
+[2026-12-30T17:54:19.380Z] [INFO]   ⏭️  Log is 1MB — skipping inline comment construction, the log goes straight to gh-upload-log
+[2026-12-30T17:54:19.381Z] [INFO]   📁 Log file too large for inline comment (1MB), using gh-upload-log
+[2026-12-30T17:54:19.382Z] [INFO]   📎 Uploading log using gh-upload-log...
+[2026-12-30T17:54:21.148Z] [INFO]   🔍 Repository visibility: public, log upload will be public
+[2026-12-30T17:54:22.602Z] [INFO]   🔒 Sanitized 1 secrets:
+[2026-12-30T17:54:22.602Z] [INFO]       • Known tokens: 0
+[2026-12-30T17:54:22.603Z] [INFO]       • Secretlint: 0 detections
+[2026-12-30T17:54:22.604Z] [INFO]       • @link-foundation/sensitive-data-sanitizer: 0 detections
+[2026-12-30T17:54:22.604Z] [INFO]       • Hex tokens: 1
+[2026-12-30T17:54:24.225Z] [INFO]   🧼 Streamed sanitize: 1325950 bytes in 2 block(s)
+[2026-12-30T17:54:24.226Z] [INFO]   📤 Running: gh-upload-log /tmp/hive-mind-log-upload-DiLd8o/sanitized.log --public --description "Solution draft log for https://github.com/konard/international-business-guide/pull/11" --verbose
+[2026-12-30T17:54:24.227Z] [STDERR] [use-m] use('child_process') loading (alias child_process-v-latest)
+[2026-12-30T17:54:24.228Z] [STDERR] [use-m] use('child_process') loaded in 1ms
+[2026-12-30T17:54:36.214Z] [INFO]   🔍 Fetching gist metadata for raw URL resolution (gistId=61f77dcee18729f5587e98a3d11cf149)
+[2026-12-30T17:54:38.744Z] [INFO]   📥 Gist metadata fetch completed (code=0)
+[2026-12-30T17:54:38.756Z] [INFO]   🧩 Gist metadata resolved owner=konard, commitSha=048b779a38704e6062177cbdeb114b5c094e4378, fileName=tmp-hive-mind-log-upload-DiLd8o-sanitized.log.txt
+[2026-12-30T17:54:38.760Z] [INFO]   ✅ Upload successful: https://gist.github.com/konard/61f77dcee18729f5587e98a3d11cf149
+[2026-12-30T17:54:38.761Z] [INFO]   📊 Type: gist, Chunks: 1
+[2026-12-30T17:54:38.763Z] [INFO]   🔗 Raw URL: https://gist.githubusercontent.com/konard/61f77dcee18729f5587e98a3d11cf149/raw/048b779a38704e6062177cbdeb114b5c094e4378/tmp-hive-mind-log-upload-DiLd8o-sanitized.log.txt
+[2026-12-30T17:54:38.804Z] [STDERR] [use-m] use('fs') joined an in-flight load (alias fs-v-latest)
+[2026-12-30T17:54:40.738Z] [INFO]   ✅ Solution draft log uploaded to Pull Request as public Gist (comment id=8229712262)
+[2026-12-30T17:54:40.740Z] [INFO]   🔗 Log URL: https://gist.githubusercontent.com/konard/61f77dcee18729f5587e98a3d11cf149/raw/048b779a38704e6062177cbdeb114b5c094e4378/tmp-hive-mind-log-upload-DiLd8o-sanitized.log.txt
+[2026-12-30T17:54:40.743Z] [INFO]   📊 Log size: 1293KB
+[2026-12-30T17:54:40.750Z] [INFO] 📈 Resource usage (log upload end):
+[2026-12-30T17:54:40.750Z] [INFO]    CPU load: 0.79 1.19 1.58 (12 CPUs)
+[2026-12-30T17:54:40.750Z] [INFO]    Memory: 4.9 GB available / 7.7 GB total (2.9 GB used)
+[2026-12-30T17:54:40.750Z] [INFO]    Process RSS: 231 MB, V8 heap: 81 MB used of 1.0 GB limit (7.8%)
+[2026-12-30T17:54:40.750Z] [INFO]    Disk (/): 365.3 GB available / 452.1 GB total (14.1% used)
+[2026-12-30T17:54:40.750Z] [INFO]    Container memory (cgroup v2): 584 MB used of 1.9 GB limit, peak 1.6 GB; processes killed by the OOM killer so far: 0
+[2026-12-30T17:54:40.750Z] [INFO] 📈 [RESOURCES] phase=log_upload_end ts=2026-12-30T17%3A54%3A40.744Z load1=0.79 load5=1.19 load15=1.58 cpuCount=12 memTotalBytes=8319238144 memAvailableBytes=5216980992 memUsedBytes=3102257152 processRssBytes=241971200 processHeapUsedBytes=84835696 processHeapTotalBytes=87810048 processExternalBytes=6124491 processHeapLimitBytes=1090256896 processHeapUsedPercent=7.7812574551236775 diskPath=%2F diskTotalBytes=485473984512 diskAvailableBytes=392188739584 diskUsedBytes=68549287936 diskUsedPercent=14.120074426831742 mem=4.9%20GB%20available%20%2F%207.7%20GB%20total heap=81%20MB%20used%20of%201.0%20GB%20limit%20(7.8%25) disk=365.3%20GB%20available%20%2F%20452.1%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=2079809536 cgroupMemCurrentBytes=612200448 cgroupMemPeakBytes=1717075968 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-30T17:54:40.753Z] [INFO] 
+[2026-12-30T17:54:40.753Z] [INFO] 🎉 SUCCESS: A solution draft has been prepared as a pull request
+[2026-12-30T17:54:40.754Z] [INFO] 📍 URL: https://github.com/konard/international-business-guide/pull/11
+[2026-12-30T17:54:40.755Z] [INFO] 📎 Solution draft log has been attached to the Pull Request
+[2026-12-30T17:54:40.756Z] [INFO] 
+[2026-12-30T17:54:40.756Z] [INFO] ✨ Please review the pull request for the proposed solution draft.
+[2026-12-30T17:54:40.757Z] [INFO] 
+[2026-12-30T17:54:40.757Z] [INFO] 🔄 Auto-merge mode enabled - will merge the pull request once CI passes and it is mergeable
+[2026-12-30T17:54:40.763Z] [INFO]    Completion restarts skipped: the requirements report is experimental and off by default (--requirements-report enables it)
+[2026-12-30T17:54:40.764Z] [INFO] 
+[2026-12-30T17:54:40.765Z] [INFO] 🔍 Auto-restart debug:
+[2026-12-30T17:54:40.765Z] [INFO]    argv.watch (user flag): false
+[2026-12-30T17:54:40.766Z] [INFO]    shouldRestart (auto-detected): false
+[2026-12-30T17:54:40.767Z] [INFO]    temporaryWatch (will be enabled): false
+[2026-12-30T17:54:40.767Z] [INFO]    prNumber: 11
+[2026-12-30T17:54:40.768Z] [INFO]    prBranch: null
+[2026-12-30T17:54:40.772Z] [INFO]    branchName: issue-10-88e9a52d2cc0
+[2026-12-30T17:54:40.772Z] [INFO]    isContinueMode: false
+[2026-12-30T17:54:40.773Z] [INFO] 
+[2026-12-30T17:54:40.774Z] [INFO] 📊 startWatchMode called with:
+[2026-12-30T17:54:40.775Z] [INFO]    argv.watch: false
+[2026-12-30T17:54:40.775Z] [INFO]    params.prNumber: 11
+[2026-12-30T17:54:40.776Z] [INFO]    Watch mode not enabled - exiting startWatchMode
+[2026-12-30T17:54:40.782Z] [STDOUT] Initial commit with task details
+
+Adding .gitkeep for PR creation (default mode).
+This file will be removed when the task is complete.
+
+Issue: https://github.com/konard/international-business-guide/issues/10
+
+[2026-12-30T17:54:40.782Z] [INFO] 🔄 Cleanup:                  Reverting .gitkeep commit
+[2026-12-30T17:54:40.782Z] [INFO]    Using saved commit hash: 0f73a26...
+[2026-12-30T17:54:43.045Z] [STDOUT] From https://github.com/konard/international-business-guide
+ * branch            issue-10-88e9a52d2cc0 -> FETCH_HEAD
+[2026-12-30T17:54:43.057Z] [STDOUT] Already up to date.
+[2026-12-30T17:54:43.058Z] [INFO]    Synced local branch before cleanup
+[2026-12-30T17:54:43.066Z] [INFO]    .gitkeep changed after the initial auto-commit; leaving PR changes untouched
+[2026-12-30T17:54:45.395Z] [INFO]    🔍 PR #11 draft state: isDraft=false, state=OPEN
+[2026-12-30T17:54:45.397Z] [INFO]   ✅ PR status:              Already in ready for review
+[2026-12-30T17:54:45.401Z] [INFO] Auto-merge preflight monitoring active=false
+[2026-12-30T17:54:47.602Z] [VERBOSE] [VERBOSE] /merge: Merge permissions for konard/international-business-guide: push=true, admin=true, maintain=true
+[2026-12-30T17:54:47.604Z] [VERBOSE] [VERBOSE] /merge: Can merge: true
+[2026-12-30T17:54:47.605Z] [INFO] Auto-merge monitoring active=true
+[2026-12-30T17:54:47.615Z] [INFO] 
+[2026-12-30T17:54:47.616Z] [INFO] 🔄 AUTO-RESTART-UNTIL-MERGEABLE MODE ACTIVE 
+[2026-12-30T17:54:47.617Z] [INFO]    Monitoring PR:          #11
+[2026-12-30T17:54:47.618Z] [INFO]    Mode:                   Auto-merge (will merge when ready)
+[2026-12-30T17:54:47.619Z] [INFO]    Checking interval:      120 seconds (minimum: 120s)
+[2026-12-30T17:54:47.621Z] [INFO]    Initial cooldown:       120 seconds
+[2026-12-30T17:54:47.622Z] [INFO]    Max restart iterations: 5
+[2026-12-30T17:54:47.624Z] [INFO]    Max limit resumes:      5
+[2026-12-30T17:54:47.625Z] [INFO]    Watch timeout:          24 hour(s)
+[2026-12-30T17:54:47.625Z] [INFO]    Wait for all repo actions: No (PR-scoped CI only)
+[2026-12-30T17:54:47.626Z] [INFO]    Stop conditions:        PR merged, PR closed, or becomes mergeable
+[2026-12-30T17:54:47.627Z] [INFO]    Restart triggers:       New comments and reviews, unresolved review threads, review bot findings, issue title/description edits, CI failures, merge conflicts
+[2026-12-30T17:54:47.635Z] [INFO]    Review bots:            chatgpt-codex-connector[bot], coderabbitai[bot], copilot-pull-request-reviewer[bot], gemini-code-assist[bot], sourcery-ai[bot], qodo-merge-pro[bot], cursor[bot], greptile-apps[bot] (wait up to 15 minute(s) for their review of the head commit)
+[2026-12-30T17:54:47.636Z] [INFO] 
+[2026-12-30T17:54:47.636Z] [INFO] Press Ctrl+C to stop watching manually
+[2026-12-30T17:54:47.637Z] [INFO] 
+[2026-12-30T17:54:47.637Z] [INFO] ⏳ Initial cooldown:         Waiting 120s before first check...
+[2026-12-30T17:54:47.638Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":0,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-30T17:54:47.605Z","deadline":"2026-12-31T17:54:47.605Z","at":"2026-12-30T17:54:47.638Z"}
+[2026-12-30T17:56:47.672Z] [INFO] ✅ Cooldown complete:        Starting monitoring loop
+[2026-12-30T17:56:47.682Z] [INFO] 
+[2026-12-30T17:56:47.691Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":1,"blocker":"checking","blockerLabel":"the next GitHub check","detail":null,"since":"2026-12-30T17:54:47.605Z","deadline":"2026-12-31T17:54:47.605Z","at":"2026-12-30T17:56:47.689Z"}
+[2026-12-30T17:56:58.098Z] [STDERR] ⚠️ $gh (gh api repos/konard/international-business-guide): transient network error (attempt 1, network budget 86390s left), retrying in 2s... [transient=yes category=network pattern="tls handshake timeout"]
+[2026-12-30T17:57:20.756Z] [INFO] 🔍 Check #1:                 2026-12-30T17:56:47.689Z
+[2026-12-30T17:57:29.009Z] [VERBOSE] [VERBOSE] /merge: PR #11 detailed CI status: success
+[2026-12-30T17:57:29.035Z] [VERBOSE] [VERBOSE] /merge:   Total: 52, Passed: 52, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 0
+[2026-12-30T17:57:30.741Z] [VERBOSE] [VERBOSE] /merge: Found 6 workflow run(s) for https://github.com/konard/international-business-guide/commit/f202c95393eae6679dd69cb92aaca40c208893c2
+[2026-12-30T17:57:30.743Z] [VERBOSE] [VERBOSE] /merge:   - JavaScript-first mixed-language example [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038569
+[2026-12-30T17:57:30.745Z] [VERBOSE] [VERBOSE] /merge:   - Broken Link Checker [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038553
+[2026-12-30T17:57:30.746Z] [VERBOSE] [VERBOSE] /merge:   - Workflows [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038567
+[2026-12-30T17:57:30.747Z] [VERBOSE] [VERBOSE] /merge:   - Example app [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038538
+[2026-12-30T17:57:30.749Z] [VERBOSE] [VERBOSE] /merge:   - Security [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038629
+[2026-12-30T17:57:30.750Z] [VERBOSE] [VERBOSE] /merge:   - Checks and release [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038564
+[2026-12-30T17:57:32.348Z] [VERBOSE] [VERBOSE] /merge: PR #11 mergeable: true, state: CLEAN, isDraft: false
+[2026-12-30T17:57:32.350Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"watch","check":1,"blocker":"none","blockerLabel":"nothing (no merge blockers)","detail":null,"since":"2026-12-30T17:54:47.605Z","deadline":"2026-12-31T17:54:47.605Z","at":"2026-12-30T17:57:32.349Z"}
+[2026-12-30T17:58:29.180Z] [INFO]   🔍 Multi-mechanism CI consensus check: Waiting 10s then verifying...
+[2026-12-30T17:58:48.145Z] [VERBOSE] [VERBOSE] /merge: PR #11 detailed CI status: success
+[2026-12-30T17:58:48.160Z] [VERBOSE] [VERBOSE] /merge:   Total: 52, Passed: 52, Failed: 0, Approval required: 0, Cancelled: 0, Stale: 0, Pending: 0, Queued: 0
+[2026-12-30T17:58:51.356Z] [VERBOSE] [VERBOSE] /merge: Found 6 workflow run(s) for https://github.com/konard/international-business-guide/commit/f202c95393eae6679dd69cb92aaca40c208893c2
+[2026-12-30T17:58:51.358Z] [VERBOSE] [VERBOSE] /merge:   - JavaScript-first mixed-language example [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038569
+[2026-12-30T17:58:51.360Z] [VERBOSE] [VERBOSE] /merge:   - Broken Link Checker [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038553
+[2026-12-30T17:58:51.361Z] [VERBOSE] [VERBOSE] /merge:   - Workflows [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038567
+[2026-12-30T17:58:51.362Z] [VERBOSE] [VERBOSE] /merge:   - Example app [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038538
+[2026-12-30T17:58:51.363Z] [VERBOSE] [VERBOSE] /merge:   - Security [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038629
+[2026-12-30T17:58:51.364Z] [VERBOSE] [VERBOSE] /merge:   - Checks and release [completed/success]: https://github.com/konard/international-business-guide/actions/runs/52807038564
+[2026-12-30T17:58:51.369Z] [VERBOSE] [VERBOSE] consensus: CheckRuns=true(success), WorkflowRuns=true(6), AllCommits=skip, RepoActions=skip → AGREE
+[2026-12-30T17:58:51.371Z] [INFO]   ✅ All CI mechanisms agree: CheckRuns=success, WorkflowRuns=complete(6), RepoActions=skipped
+[2026-12-30T17:58:51.372Z] [INFO] ✅ PR IS MERGEABLE!          
+[2026-12-30T17:58:56.989Z] [INFO] 🔗 Ensuring PR #11 links issue #10 before merging...
+[2026-12-30T17:59:30.311Z] [INFO] Issue links verified for 1 issue(s) on PR #11
+[2026-12-30T17:59:30.313Z] [INFO] Requirements report check skipped: it is experimental and off by default (--requirements-report or HIVE_MIND_REQUIREMENTS_REPORT=true enables it)
+[2026-12-30T17:59:30.315Z] [INFO] 🔀 Auto-merging PR...        
+[2026-12-30T17:59:38.581Z] [STDOUT] Issue links verified for 1 issue(s) on PR #11
+[2026-12-30T17:59:38.583Z] [STDOUT] Requirements report check skipped: it is experimental and off by default (--requirements-report or HIVE_MIND_REQUIREMENTS_REPORT=true enables it)
+[2026-12-30T17:59:48.524Z] [STDOUT] 🔒 Closed by GitHub: konard/international-business-guide#10
+[2026-12-30T17:59:48.525Z] [VERBOSE] [VERBOSE] /merge: Successfully merged PR #11
+[2026-12-30T17:59:48.527Z] [INFO] 🎉 PR MERGED SUCCESSFULLY!   
+[2026-12-30T17:59:48.532Z] [INFO]    Pull request:           #11 has been auto-merged
+[2026-12-30T17:59:48.533Z] [INFO]    Linked issues:          🔒 Closed by GitHub: konard/international-business-guide#10
+[2026-12-30T17:59:51.658Z] [STDOUT] [HIVE-MIND SOLVE] {"phase":"finished","decision":"success","reason":"auto-merged","check":1,"since":"2026-12-30T17:54:47.605Z","at":"2026-12-30T17:59:51.656Z"}
+[2026-12-30T17:59:51.664Z] [INFO] 
+[2026-12-30T17:59:51.664Z] [INFO] 📁 Keeping directory (auto-cleanup is off by default for public repositories): /tmp/gh-issue-solver-1798650226512
+[2026-12-30T17:59:51.794Z] [INFO] 
+[2026-12-30T17:59:51.794Z] [INFO] 📁 Complete log file: /home/box/solve-2026-12-30T17-01-57-321Z.log
+[2026-12-30T17:59:51.796Z] [INFO] 
+[2026-12-30T17:59:51.796Z] [INFO] 🔍 Active Node.js handles at exit (2 handles, 1 requests):
+[2026-12-30T17:59:51.796Z] [INFO]    Handle: Socket (fd=2)
+[2026-12-30T17:59:51.797Z] [INFO]    Handle: Socket (fd=1)
+[2026-12-30T17:59:51.797Z] [INFO]    Request: FSReqPromise
+[2026-12-30T17:59:51.800Z] [INFO] 📈 Resource usage (solve exit 0):
+[2026-12-30T17:59:51.800Z] [INFO]    CPU load: 0.29 0.68 1.25 (12 CPUs)
+[2026-12-30T17:59:51.800Z] [INFO]    Memory: 4.9 GB available / 7.7 GB total (2.8 GB used)
+[2026-12-30T17:59:51.800Z] [INFO]    Process RSS: 230 MB, V8 heap: 81 MB used of 1.0 GB limit (7.7%)
+[2026-12-30T17:59:51.800Z] [INFO]    Disk (/): 365.3 GB available / 452.1 GB total (14.1% used)
+[2026-12-30T17:59:51.800Z] [INFO]    Container memory (cgroup v2): 584 MB used of 1.9 GB limit, peak 1.6 GB; processes killed by the OOM killer so far: 0
+[2026-12-30T17:59:51.800Z] [INFO] 📈 [RESOURCES] phase=solve_exit ts=2026-12-30T17%3A59%3A51.798Z load1=0.29 load5=0.68 load15=1.25 cpuCount=12 memTotalBytes=8319238144 memAvailableBytes=5274886144 memUsedBytes=3044352000 processRssBytes=241270784 processHeapUsedBytes=84463360 processHeapTotalBytes=88244224 processExternalBytes=6247441 processHeapLimitBytes=1090256896 processHeapUsedPercent=7.74710623797788 diskPath=%2F diskTotalBytes=485473984512 diskAvailableBytes=392185376768 diskUsedBytes=68552650752 diskUsedPercent=14.120767114000834 mem=4.9%20GB%20available%20%2F%207.7%20GB%20total heap=81%20MB%20used%20of%201.0%20GB%20limit%20(7.7%25) disk=365.3%20GB%20available%20%2F%20452.1%20GB%20total cgroupVersion=2 cgroupMemLimitBytes=2079809536 cgroupMemCurrentBytes=611966976 cgroupMemPeakBytes=1717075968 cgroupOomEvents=0 cgroupOomKills=0
+[2026-12-30T17:59:51.802Z] [INFO] 
+[2026-12-30T17:59:51.803Z] [INFO] ✅ Process completed
+[2026-12-30T17:59:51.803Z] [INFO] 📁 Full log file: /home/box/solve-2026-12-30T17-01-57-321Z.log
+[2026-12-30T17:59:51.804Z] [INFO] 🔍 Development log finalize: issue #10, PR #11, branch issue-10-88e9a52d2cc0, session 01a2c7ea-9e15-7342-9c85-39f7e5dc0745, log slice from byte 0
