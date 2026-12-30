@@ -327,6 +327,35 @@ describe('Passport and visa sources', () => {
 });
 
 describe('Guide refresh and delivery', () => {
+  it('hashes the handbook as it arrives, without reading a large PDF into memory', async () => {
+    const { pdfDigest } = await import('../scripts/guide-refresh.mjs');
+    const url = 'https://example.org/handbook.pdf';
+    const chunks = ['%PDF-1.7', ' content', ' %%EOF'].map((value) =>
+      Buffer.from(value)
+    );
+    const response = {
+      ok: true,
+      headers: { get: () => 'application/pdf' },
+      body: chunks,
+      arrayBuffer() {
+        throw new Error('Buffered the entire download');
+      },
+    };
+    const digest = await pdfDigest(url, async () => response);
+    assert.equal(
+      digest,
+      createHash('sha256').update(Buffer.concat(chunks)).digest('hex')
+    );
+    await assert.rejects(
+      pdfDigest(url, async () => ({ ...response, body: [] })),
+      /empty/i
+    );
+    await assert.rejects(
+      pdfDigest(url, async () => ({ ...response, ok: false })),
+      /unavailable/
+    );
+  });
+
   it('checks active French offices by SIREN and rejects protected, missing or inactive records', async () => {
     const { registeredOffice } = await import('../scripts/guide-refresh.mjs');
     const siren = '123456789';

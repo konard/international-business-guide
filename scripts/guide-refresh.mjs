@@ -148,6 +148,41 @@ async function pageText(browser, url) {
   }
 }
 
+// The World Bank handbook can take longer than a page request while
+// continuously receiving data. Bound both idle time and total transfer time.
+export async function pdfDigest(url, request = fetch) {
+  const idle = new AbortController();
+  const timer = setTimeout(
+    () => idle.abort(new Error('PDF download stalled')),
+    20000
+  );
+  const signal = AbortSignal.any([idle.signal, AbortSignal.timeout(120000)]);
+  try {
+    const response = await request(url, { signal });
+    if (
+      !response.ok ||
+      !response.headers.get('content-type')?.includes('application/pdf')
+    ) {
+      throw new Error('PDF unavailable');
+    }
+    const hash = createHash('sha256');
+    let size = 0;
+    for await (const chunk of response.body) {
+      if (chunk.length) {
+        timer.refresh();
+        size += chunk.length;
+        hash.update(chunk);
+      }
+    }
+    if (!size) {
+      throw new Error('Empty PDF');
+    }
+    return hash.digest('hex');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function auditPage(browser, url) {
   // A missing register record must never fall back to an HTML check.
   const register = new URL(url).origin === frenchRegister;
@@ -155,16 +190,7 @@ export async function auditPage(browser, url) {
     ? await governmentApi(url)
     : await governmentApi(url).catch(() => null);
   if (url.endsWith('.pdf')) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-    if (
-      !response.ok ||
-      !response.headers.get('content-type')?.includes('application/pdf')
-    ) {
-      throw new Error('PDF unavailable');
-    }
-    const digest = createHash('sha256')
-      .update(new Uint8Array(await response.arrayBuffer()))
-      .digest('hex');
+    const digest = await pdfDigest(url);
     return { method: 'PDF', digest, checkedAt: new Date().toISOString() };
   }
   const text = api ? JSON.stringify(api) : await pageText(browser, url);
