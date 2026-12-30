@@ -75,7 +75,7 @@
     "@link-foundation/ui": "1.0.0",
     "browser-commander": "0.8.1",
     "command-stream": "2.4.0",
-    "eslint": "^10.13.0",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
     "fflate": "0.8.4",
