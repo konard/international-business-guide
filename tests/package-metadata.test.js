@@ -37,12 +37,15 @@ function windowsSymlinkSkipReason() {
 const symlinkSkipReason = windowsSymlinkSkipReason();
 
 describe('publishable package metadata', () => {
-  it('uses the real link-foundation example package name', () => {
-    expect(packageJson.name).toBe('@link-foundation/example-package-name');
+  it('targets the guide repository in both npm manifests', () => {
+    expect(packageJson.name).toBe('@konard/international-business-guide');
+    expect(packageJson.repository.url).toBe(
+      'git+https://github.com/konard/international-business-guide.git'
+    );
     expect(packageJson.publishConfig).toEqual({ access: 'public' });
-    expect(lockJson.name).toBe('@link-foundation/example-package-name');
+    expect(lockJson.name).toBe('@konard/international-business-guide');
     expect(lockJson.packages[''].name).toBe(
-      '@link-foundation/example-package-name'
+      '@konard/international-business-guide'
     );
   });
 

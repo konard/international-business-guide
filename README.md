@@ -31,7 +31,7 @@ For a local live build, run `bun run guide:refresh`. This downloads public data,
 
 - Currency conversions use European Commission monthly accounting rates. Enter your own fare and living costs. Estimates with unknown charges are labelled as subtotals.
 - Rankings use the advertised price and known filing charges for the selected structure. Compare the UK company and French SARL and SAS lists, each with ten options. The guide labels addresses matched to a public registry and links to the underlying evidence. A published address cannot rule out fraud. Confirm eligibility, taxes, licences and renewal prices before paying.
-- If UN Women refuses the initial request with HTTP 403, the refresh reports this and retains the 184 reviewed records with their original dates. A partial or changed index fails the build. Set the Actions variable `GUIDE_DEBUG=1` for per-page status or `DEPENDENCY_GRAPH_DEBUG=1` for graph diagnostics. Both default to off.
+- If UN Women refuses the initial request with HTTP 403, the refresh reports this and retains the 184 reviewed records with their original dates. A partial or changed index fails the build. Set the Actions variable `GUIDE_DEBUG=1` for per-page status and initial browser errors before HTTPS replay, or `DEPENDENCY_GRAPH_DEBUG=1` for graph diagnostics. Both default to off. The job summary counts checked, unavailable and changed sources and indicates whether citizenship records were refreshed. Missing observations and a completely unavailable review fail the build.
 - Check the dates and follow the links to the relevant authorities. Starting a company does not by itself establish a right to enter, work, reside or obtain citizenship.
 - Language suggestions use the browser’s language list. You choose citizenship explicitly. Preferences remain in local browser storage. Expenses and completed steps last only for the current page session.
 - The original guide, artwork and summaries are dedicated to the public domain under the [Unlicense](LICENSE). The source documents, indexes and third-party software retain their respective terms.
@@ -40,12 +40,14 @@ For a local live build, run `bun run guide:refresh`. This downloads public data,
 
 This project uses the js-ai-driven-development-pipeline-template. The following notes describe its retained example package and release tools.
 
-The retained package still targets the template's npm scope. Before releasing,
-choose an owned package, update its name and GitHub HTTPS repository URL in
-`package.json`, refresh `package-lock.json` and update every pending changeset.
-Release Preflight blocks publication until the target matches this repository.
-Configure npm trusted publishing for `release.yml` and allow **npm publish**.
-Pages runs independently.
+The example package uses `@konard/international-business-guide`. The website
+is deployed separately through Pages. Confirm control of the npm scope before
+publishing. A public 404 cannot establish ownership. If the scope is different,
+update the name in both npm manifests and every pending changeset together.
+Configure npm trusted publishing for `konard/international-business-guide`,
+workflow `release.yml`, and allow **npm publish**. See the first release
+instructions below. Release Preflight rejects copied targets and missing
+credentials on main.
 
 Security also requires an administrator to enable **Dependency graph** in
 repository security settings and wait for manifest indexing. While the index
@@ -335,8 +337,9 @@ Add regex patterns to `.lycheeignore` to exclude URLs from checks (e.g., local d
 
 After creating a repository from this template, update the package name in:
 
-1. `package.json`: replace `"@link-foundation/example-package-name"` with your package name
-2. `.changeset/config.json`: Package references
+1. `package.json`: replace `"@konard/international-business-guide"` with your package name and update `repository.url`
+2. `package-lock.json` at the root and in `packages[""]`
+3. Each pending `.changeset/*.md` release note and the package metadata assertions in `tests/`
 
 Release scripts derive the package name from `package.json` at runtime, so no
 script-level package-name constants need to be edited during template adoption.

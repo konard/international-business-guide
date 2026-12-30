@@ -237,6 +237,27 @@ describe('PR changeset validation', () => {
         { existing: true }
       )
   );
+  itUnless(sandboxed)(
+    'validates edited fragments without counting them as additions',
+    () =>
+      fixture(
+        ({ write, commit, invoke }) => {
+          write(
+            '.changeset/existing.md',
+            fragment.replace('Fix fixture', '<!-- unfinished -->')
+          );
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(1);
+          write('.changeset/new.md', fragment);
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(1);
+          write('.changeset/existing.md', `${fragment}More details.\n`);
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(0);
+        },
+        { existing: true }
+      )
+  );
   itUnless(sandboxed)('does not count an edited existing fragment', () =>
     fixture(
       ({ write, commit, invoke }) => {
@@ -253,6 +274,15 @@ describe('PR changeset validation', () => {
     () =>
       fixture(({ git, write, commit, invoke }) => {
         write('index.js', 'export const value = 2;\n');
+        for (const invalid of [
+          fragment.replace('patch', "patch\n'other': major"),
+          fragment.replace('Fix fixture', '<!-- write a description -->'),
+          fragment.replace("'fixture'", '\'fixture"'),
+        ]) {
+          write('.changeset/a.md', invalid);
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(1);
+        }
         write('.changeset/a.md', fragment);
         write('.changeset/b.md', fragment);
         commit();

@@ -1,6 +1,6 @@
 /* global document, URL */
 import { documentText } from './guide-data.mjs';
-import { writeFile } from 'node:fs/promises';
+import { appendFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { build, snapshot, validate } from './guide-build.mjs';
 import { collectCitizenship } from './guide-citizenship.mjs';
@@ -137,7 +137,12 @@ async function pageText(browser, url) {
       throw new Error('Empty document');
     }
     return text;
-  } catch {
+  } catch (error) {
+    if (process.env.GUIDE_DEBUG === '1') {
+      console.error(
+        `Browser check failed for ${url} before HTTPS replay: ${error.name} ${error.message.split('\n')[0].slice(0, 160)}`
+      );
+    }
     // A browser navigation may fail on a transient HTTP error. Replay one
     // HTTPS response in the same scriptless browser. A redirect to another
     // source still needs review, even when the new page returns 200.
@@ -153,7 +158,10 @@ async function pageText(browser, url) {
       !response.ok ||
       !response.headers.get('content-type')?.includes('text/html')
     ) {
-      throw new Error(`Expected an HTML document, got HTTP ${response.status}`);
+      throw new Error(
+        `Expected an HTML document, got HTTP ${response.status}`,
+        { cause: error }
+      );
     }
     return visit(browser, url, extract, await response.text());
   }
@@ -262,6 +270,44 @@ export async function audit(
   return observations;
 }
 
+function validateObservation(url, row, previous) {
+  const missing = row.unavailable === true;
+  const expectedChange = !missing && !!previous && previous !== row.digest;
+  if (
+    !Number.isFinite(Date.parse(row.checkedAt)) ||
+    (row.changed ?? false) !== expectedChange ||
+    (missing ? row.digest !== undefined : !/^[a-f0-9]{64}$/.test(row.digest))
+  ) {
+    throw new Error(`Invalid source observation for ${url}`);
+  }
+}
+
+export function reviewSummary(guide, checks, retained) {
+  const urls = reviewSources(guide);
+  if (
+    Object.keys(checks).length !== urls.length ||
+    urls.some((url) => !checks[url])
+  ) {
+    throw new Error('Incomplete curated source review');
+  }
+  let unavailable = 0;
+  let changed = 0;
+  for (const url of urls) {
+    const row = checks[url];
+    validateObservation(url, row, guide.checks[url]?.digest);
+    if (row.unavailable) {
+      unavailable++;
+    }
+    if (row.changed) {
+      changed++;
+    }
+  }
+  if (unavailable === urls.length) {
+    throw new Error('No curated source could be checked');
+  }
+  return `Curated sources checked: ${urls.length - unavailable} of ${urls.length}, ${unavailable} unavailable, ${changed} changed. Citizenship records: ${guide.citizenship.length} ${retained ? 'retained with original dates' : 'refreshed'}.`;
+}
+
 // Only structured inputs replace the corresponding data. A successful page
 // retrieval is never evidence that a reviewed legal interpretation is current.
 export async function refresh() {
@@ -273,10 +319,20 @@ export async function refresh() {
   guide.entry = await collectEntry(guide.world);
   guide.travel = await collectTravel();
   guide.visas = await collectVisas(guide.world, guide.visas);
-  guide.citizenship = await collectCitizenship();
+  const baseline = guide.citizenship;
+  guide.citizenship = await collectCitizenship(baseline);
   validate(guide);
   const checks = await withBrowser((browser) => audit(guide, browser));
+  // An initial refusal returns the original reviewed array unchanged.
+  const summary = reviewSummary(guide, checks, guide.citizenship === baseline);
   await writeFile('source-checks.lino', documentText(checks));
+  console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    await appendFile(
+      process.env.GITHUB_STEP_SUMMARY,
+      `### Guide refresh\n\n${summary}\n`
+    );
+  }
   guide.checks = checks;
   const charge = checks[registration];
   if (charge?.fee) {

@@ -152,9 +152,9 @@ export function citizenshipRows(pages, countries) {
   return rows;
 }
 
-export async function collectCitizenship() {
-  const reviewed = await readData('citizenship');
-  return withBrowser((browser) => refreshCitizenship(browser, reviewed));
+export async function collectCitizenship(reviewed) {
+  const baseline = reviewed ?? (await readData('citizenship'));
+  return withBrowser((browser) => refreshCitizenship(browser, baseline));
 }
 
 if (import.meta.main) {

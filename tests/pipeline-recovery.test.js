@@ -6,7 +6,11 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { it } from 'test-anywhere';
 import { itUnless, noPosixShell, sandboxed } from './helpers/skip.js';
-import { changes, scanners } from '../scripts/security-scope.mjs';
+import {
+  changes,
+  scanners,
+  verifySelection,
+} from '../scripts/security-scope.mjs';
 import { archiveScanner } from '../scripts/check-secrets.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
@@ -60,6 +64,12 @@ it('routes scanner inputs and falls back to full analysis', () => {
   ]);
   assert.deepEqual(scanners(['lib/a.ts']).languages, ['javascript-typescript']);
   assert.equal(scanners(['nested/package-lock.json']).dependencies, true);
+  for (const path of [
+    'scripts/github-api.mjs',
+    'scripts/run-with-budget-warning.sh',
+  ]) {
+    assert.equal(scanners([path]).dependencies, true);
+  }
   assert.deepEqual(scanners(null), {
     languages: ['javascript-typescript', 'actions'],
     dependencies: true,
@@ -69,6 +79,9 @@ it('routes scanner inputs and falls back to full analysis', () => {
   const workflow = parse(source);
   assert.deepEqual(workflow.on.push.paths, workflow.on.pull_request.paths);
   assert.ok(workflow.on.push.paths.includes('**.ts'));
+  assert.ok(
+    workflow.on.push.paths.includes('scripts/run-with-budget-warning.sh')
+  );
 });
 it('rescans reruns even when the last green security check used this SHA', () => {
   const head = 'a'.repeat(40);
@@ -185,3 +198,28 @@ exit 17
     }
   }
 );
+
+it('requires a confirmed graph decision at the Security gate', () => {
+  const scope = { outputs: { languages: '[]', dependencies: 'true' } };
+  const verify = (outputs, event = 'pull_request') =>
+    verifySelection({ scope, 'dependency-graph': { outputs } }, event);
+  verify({ enabled: 'true', state: 'enabled' }, 'push');
+  for (const state of ['disabled', 'empty']) {
+    const unavailable = { enabled: 'false', state };
+    verify(unavailable);
+    assert.throws(() => verify(unavailable, 'push'), /graph/);
+  }
+  for (const outputs of [
+    {},
+    { enabled: 'false', state: 'enabled' },
+    { enabled: 'false', state: 'unavailable' },
+  ]) {
+    assert.throws(() => verify(outputs), /graph/);
+  }
+  scope.outputs.dependencies = '';
+  assert.throws(() => verify({}), /selection/);
+  assert.match(
+    read('.github/workflows/security.yml'),
+    /node scripts\/security-scope.mjs --verify/
+  );
+});

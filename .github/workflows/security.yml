@@ -28,6 +28,7 @@ on:
       - '.github/workflows/**'
       - '.github/codeql/**'
       - 'scripts/check-dependency-graph.sh'
+      - 'scripts/run-with-budget-warning.sh'
   pull_request:
     paths:
       - '**.js'
@@ -54,6 +55,7 @@ on:
       - '.github/workflows/**'
       - '.github/codeql/**'
       - 'scripts/check-dependency-graph.sh'
+      - 'scripts/run-with-budget-warning.sh'
     types: [opened, synchronize, reopened]
   schedule:
     - cron: '0 6 * * 1'
@@ -174,6 +176,7 @@ jobs:
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     outputs:
       enabled: ${{ steps.graph.outputs.enabled }}
+      state: ${{ steps.graph.outputs.state }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -280,6 +283,11 @@ jobs:
           RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           HEAD_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}
         run: bash scripts/check-pipeline-status.sh
+
+      - name: Verify scanner selection and dependency review evidence
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node scripts/security-scope.mjs --verify
 
       - name: Compare npm CI tools with the registry
         if: github.event_name == 'schedule'

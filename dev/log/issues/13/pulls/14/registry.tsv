@@ -1,0 +1,4 @@
+registry path	HTTP status	response
+@konard%2finternational-business-guide	404	{"error":"Not found"}
+@link-foundation%2fexample-package-name	404	{"error":"Not found"}
+international-business-guide	404	{"error":"Not found"}
