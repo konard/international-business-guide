@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises';
+import { writeData } from './guide-data.mjs';
 
 export const euro =
   'https://ec.europa.eu/budg/inforeuro/api/public/monthly-rates';
@@ -37,8 +37,5 @@ export async function collectRates() {
 }
 
 if (import.meta.main) {
-  await writeFile(
-    'site/data/rates.json',
-    `${JSON.stringify(await collectRates(), null, 2)}\n`
-  );
+  await writeData('rates', await collectRates());
 }

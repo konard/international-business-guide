@@ -1,0 +1,115 @@
+(
+  code "LU"
+  currency "EUR"
+  collectedAt "2026-12-30T14:19:50Z"
+  entities (
+    (
+      type "company"
+      name "Private limited liability company (SARL)"
+      steps (
+        "Prepare the name, registered office, articles and ownership breakdown. Arrange at least €12,000 capital."
+        "Execute the deed before a notary. Verify Trade and Companies Register (RCS) filing and publication and obtain any business permit required for the activity."
+      )
+      assisted (
+        "Give the notary proof of contributions and proposed management arrangements. Confirm which filings and publication costs the quote includes."
+      )
+      fee null
+      feeNote "Capital, notarial costs and RCS charges are separate."
+      sources (
+        (
+          title "Private limited liability company (SARL) - Guichet.lu - Luxembourg"
+          url "https://guichet.public.lu/en/entreprises/creation-developpement/forme-juridique/societe-capitaux/sarl.html"
+        )
+      )
+    )
+    (
+      type "sole"
+      name "Sole proprietorship"
+      steps (
+        "Identify your activity and check the business permit and professional qualification requirements."
+        "For a commercial operation, check RCS registration. Arrange social security and applicable tax registrations."
+      )
+      assisted (
+        "Ask an adviser to distinguish commercial and independent professional requirements and verify registrations. Review personal exposure to business debts."
+      )
+      fee null
+      feeNote "Registration and permit costs depend on the activity."
+      sources (
+        (
+          title "Guichet • Sole proprietorship"
+          url "https://guichet.public.lu/en/entreprises/creation-developpement/forme-juridique/entreprise-individuelle-societe-personnes/entreprise-individuelle.html"
+        )
+      )
+    )
+    (
+      type "nonprofit"
+      name "Public-interest foundation"
+      steps (
+        "Define the public-interest purpose and assemble the draft notarial statutes and supporting financial evidence."
+        "Apply to the Minister of Justice. Establishment requires sanction by Grand-Ducal decree."
+      )
+      assisted (
+        "Use a notary to prepare the draft deed. An individual founder can give a lawyer or notary an express mandate for the application."
+      )
+      fee null
+      feeNote "Budget separately for notarial and professional services."
+      sources (
+        (
+          title "Setting up a foundation - Guichet.lu - Luxembourg"
+          url "https://guichet.public.lu/en/entreprises/creation-developpement/forme-juridique/fondations/creation-fondation.html"
+        )
+      )
+    )
+    (
+      type "other"
+      name "Public limited company (SA)"
+      steps (
+        "Arrange at least €30,000 of fully subscribed capital with at least 25% paid up. Check the valuation process for non-cash contributions."
+        "Execute articles before a notary. Confirm RCS registration and publication and obtain activity-specific permits."
+      )
+      assisted (
+        "Ask the notary to check share subscriptions and identify any independent report required. Review director appointments before signing."
+      )
+      fee null
+      feeNote "Capital is a contribution to the company. Registration costs are separate."
+      sources (
+        (
+          title "Public Limited Company (SA) - Guichet.lu - Luxembourg"
+          url "https://guichet.public.lu/en/entreprises/creation-developpement/forme-juridique/societe-capitaux/societe-anonyme.html"
+        )
+      )
+    )
+  )
+  migration (
+    (
+      title "Before entry"
+      detail "Non-EU founders requiring a self-employment permit should apply before travelling. Check professional and business authorisations, sufficient resources and the project’s economic merits."
+      sources (
+        (
+          title "Self-employed worker in Luxembourg - Migration and Home Affairs"
+          url "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-luxembourg_en"
+        )
+      )
+    )
+    (
+      title "After arrival"
+      detail "Report to the commune within three days and complete medical and accommodation formalities. After five uninterrupted years of lawful residence, check eligibility for long-term resident status."
+      sources (
+        (
+          title "Self-employed worker in Luxembourg - Migration and Home Affairs"
+          url "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-luxembourg_en"
+        )
+      )
+    )
+    (
+      title "Citizenship"
+      detail "Naturalisation generally requires five years of lawful residence with the final year uninterrupted, knowledge of Luxembourgish, civic participation requirements and good repute."
+      sources (
+        (
+          title "Acquiring Luxembourgish nationality by naturalisation - Guichet.lu - Luxembourg"
+          url "https://guichet.public.lu/en/citoyens/citoyennete/nationalite-luxembourgeoise/acquisition-recouvrement/naturalisation.html"
+        )
+      )
+    )
+  )
+)

@@ -1,6 +1,6 @@
 // Factual names and codes from GLEIF, national guidance links from GOV.UK and the EU.
-// Run with Node 24+ from the repository root.
-import { writeFile } from 'node:fs/promises';
+// Run with Bun from the repository root.
+import { writeData } from './guide-data.mjs';
 import { URL } from 'node:url';
 
 import { collectLinks } from './guide-browser.mjs';
@@ -305,9 +305,5 @@ export async function collectWorld() {
 }
 
 if (import.meta.main) {
-  const rows = await collectWorld();
-  await writeFile(
-    'site/data/world.json',
-    `[\n${rows.map((item) => JSON.stringify(item)).join(',\n')}\n]\n`
-  );
+  await writeData('world', await collectWorld());
 }

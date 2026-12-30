@@ -1,0 +1,147 @@
+(
+  code "IE"
+  currency "EUR"
+  collectedAt "2026-12-30T14:11:01Z"
+  entities (
+    (
+      type "company"
+      name "Private company limited by shares (LTD)"
+      steps (
+        "Agree the constitution and subscriptions. Identify the activity the company will conduct in Ireland."
+        "Deliver the constitution, officer details, consents and declaration to the Registrar. Check if a bond or additional statement applies."
+      )
+      assisted (
+        "Ask a formation adviser to check officer eligibility and bond requirements. Review each consent before the adviser submits the package."
+      )
+      fee null
+      feeNote "Confirm Companies Registration Office charges and any bond costs."
+      sources (
+        (
+          title "Companies Act 2014, Section 17"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/17/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 18"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/18/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 21"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/21/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 22"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/22/enacted/en/html"
+        )
+      )
+    )
+    (
+      type "sole"
+      name "Sole trader"
+      steps (
+        "Identify your commencement date and projected turnover. PAYE employees can open Income Tax self-assessment through Tax registrations in myAccount."
+        "Once registered, use Revenue Online Service (ROS) for returns and payments."
+      )
+      assisted (
+        "Ask an accountant to review eligibility for online registration and identify VAT or employer registrations before filing."
+      )
+      fee null
+      feeNote "Check any professional registration charges separately."
+      sources (
+        (
+          title "Revenue • Sole trader tax registration"
+          url "https://www.revenue.ie/en/starting-a-business/registering-for-tax/how-to-register-for-tax-as-a-sole-trader.aspx"
+        )
+      )
+    )
+    (
+      type "nonprofit"
+      name "Company limited by guarantee (CLG)"
+      steps (
+        "Define the objects and guarantee commitment in a memorandum and articles. Check the statutory company name ending or exemption."
+        "Have subscribers adopt the constitution. Submit it with required declarations and officer consents to the Registrar."
+      )
+      assisted (
+        "Ask a solicitor to check non-distribution rules and member guarantees. Review charity requirements separately from the corporate filing."
+      )
+      fee null
+      feeNote "Ask for the corporate filing charge separately from legal advice."
+      sources (
+        (
+          title "Companies Act 2014, Section 1174"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/1174/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 1176"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/1176/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 1178"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/1178/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 21"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/21/enacted/en/html"
+        )
+      )
+    )
+    (
+      type "other"
+      name "Designated activity company (DAC)"
+      steps (
+        "Select the share or guarantee form and specify permitted objects in the memorandum. Prepare articles and obtain subscriptions."
+        "Deliver the constitution and applicable registration statements to the Registrar."
+      )
+      assisted (
+        "Have a solicitor review the object clauses against proposed contracts before a filing agent submits the documents."
+      )
+      fee null
+      feeNote "Check the filing channel and applicable registry fee."
+      sources (
+        (
+          title "Companies Act 2014, Section 965"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/965/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 967"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/967/enacted/en/html"
+        )
+        (
+          title "Companies Act 2014, Section 21"
+          url "https://www.irishstatutebook.ie/eli/2014/act/38/section/21/enacted/en/html"
+        )
+      )
+    )
+  )
+  migration (
+    (
+      title "Before investing"
+      detail "The Start-up Entrepreneur Programme targets high-potential innovative businesses for international markets. Document funding, personal resources and character. Verify the latest minimum funding with Irish Immigration before transferring funds."
+      sources (
+        (
+          title "Self-employed worker in Ireland - Migration and Home Affairs"
+          url "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-ireland_en"
+        )
+      )
+    )
+    (
+      title "After launch"
+      detail "An initial two-year permission can be renewed for three years after a progress review. Business failure can trigger review of permission and a need to qualify on another basis. The EU portal describes long-term residence eligibility after five years under the programme. Check current programme terms before relying on this route."
+      sources (
+        (
+          title "Self-employed worker in Ireland - Migration and Home Affairs"
+          url "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-ireland_en"
+        )
+      )
+    )
+    (
+      title "Citizenship"
+      detail "The ordinary discretionary route requires one continuous year immediately before application plus four qualifying years in the previous eight. Check reckonable residence, good character and intention to remain."
+      sources (
+        (
+          title "Irish Nationality and Citizenship Act 1956"
+          url "https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html"
+        )
+      )
+    )
+  )
+)

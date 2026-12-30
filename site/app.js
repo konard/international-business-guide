@@ -8,8 +8,17 @@ import {
   quote,
   rankOffers,
 } from './model.js';
-import { translate } from './messages.js';
-
+import {
+  createElement as h,
+  Fragment,
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+} from 'react';
+import { createRoot } from 'react-dom/client';
+import { decode, encodeLine } from 'lino-objects-codec';
+import { translator } from './messages.js';
 const screen = (selector) => document.querySelector(selector);
 const icons = {
   passport:
@@ -34,101 +43,66 @@ const icons = {
   check: 'M5 12l4 4L19 6',
   clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2',
 };
+
 function icon(name) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(svg.namespaceURI, 'path');
-  path.setAttribute('d', icons[name]);
-  svg.append(path);
-  return svg;
+  return h(
+    'svg',
+    { viewBox: '0 0 24 24', 'aria-hidden': true },
+    h('path', { d: icons[name] })
+  );
 }
 
 function el(tag, className, ...children) {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.append(
-    ...children.filter((child) => child !== null && child !== undefined)
-  );
-  return node;
+  return h(tag, { className }, ...children);
 }
 
-function button(label, action, className = 'button') {
-  const node = el('button', className, label);
-  node.type = 'button';
-  node.onclick = action;
-  return node;
+function button(label, onClick, className = 'button', suffix = null) {
+  return h('button', { className, type: 'button', onClick }, label, suffix);
 }
 
 function link(label, href) {
-  const a = el('a', '', label, icon('external'));
-  a.href = href;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  return a;
+  return h(
+    'a',
+    { href, target: '_blank', rel: 'noopener noreferrer' },
+    label,
+    icon('external')
+  );
 }
 
 function readPreferences() {
   try {
-    return JSON.parse(localStorage.getItem('atlas')) || {};
+    const notation = localStorage.getItem('atlas');
+    return (notation && decode({ notation })) || {};
   } catch {
     return {};
   }
 }
 
-let guide;
-let countries;
-let profile;
-let entity;
-let offers;
-let selected = null;
-let data = {};
-const checked = new Set();
-const settings = readPreferences();
-const state = { section: 'formation', type: 'company', route: 'direct' };
-const sections = ['formation', 'migration', 'providers', 'budget', 'sources'];
-const t = (key) => translate(state.language, key);
-const local = (text) =>
-  state.language === 'es' ? (guide.es[text] ?? text) : text;
-const destinations = () =>
-  new Intl.DisplayNames(state.language, { type: 'region' });
-const country = (code) => destinations().of(code);
-const flag = (code) =>
-  String.fromCodePoint(...[...code].map((c) => c.charCodeAt(0) + 127397));
-const money = (value, currency = state.currency) =>
-  new Intl.NumberFormat(state.language, {
-    style: 'currency',
-    currency,
-    currencyDisplay: 'symbol',
-  }).format(value);
-const convertTo = (value, from, to = state.currency) =>
-  convert(value, from, to, guide.rates.rates);
-const date = (value) =>
-  new Intl.DateTimeFormat(state.language, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'UTC',
-    timeZoneName: 'short',
-  }).format(new Date(value));
-
-function savePreferences() {
-  const { code, language, currency, passport } = state;
+function savePreferences(code, language, currency, passport) {
+  document.documentElement.lang = language;
   try {
     localStorage.setItem(
       'atlas',
-      JSON.stringify({ code, language, currency, passport })
+      encodeLine({ obj: { code, language, currency, passport } })
     );
   } catch {
     // Storage is optional in private browsing.
   }
 }
 
-function start(bundle) {
-  guide = bundle;
-  countries = new Map(guide.world.map((item) => [item.code, item]));
+function initialState(guide, countries) {
+  const settings = readPreferences();
+  const state = {
+    section: 'formation',
+    authorities: '',
+    forms: '',
+    type: 'company',
+    route: 'direct',
+    checked: new Set(),
+    selected: null,
+    data: {},
+    reset: 0,
+  };
   state.code = countries.has(settings.code) ? settings.code : 'GB';
   state.language = ['en', 'es'].includes(settings.language)
     ? settings.language
@@ -139,78 +113,110 @@ function start(bundle) {
     : state.language === 'es'
       ? 'EUR'
       : 'USD';
-  screen('#loading').hidden = true;
-  render();
+
+  return state;
 }
 
-function setSection(section) {
-  state.section = section;
-  render();
-  screen('#sections').scrollIntoView({ block: 'nearest' });
-  screen('#sections [aria-current]').focus({ preventScroll: true });
-}
-
-function change(key, value) {
+function change(state, key, value, offer) {
+  const next = { ...state, [key]: value };
   if (key === 'code' || key === 'type') {
-    checked.clear();
-    selected = null;
-    data = {};
+    next.checked = new Set();
+    next.selected = null;
+    next.authorities = '';
+    next.forms = '';
+    next.data = {};
     if (key === 'code') {
-      state.type = 'company';
+      next.type = 'company';
     }
+  }
+  if (key === 'authorities' || key === 'forms') {
+    next.checked = new Set();
+    next.data = { ...state.data };
+    delete next.data.agent;
+    delete next.data.filing;
   }
   if (key === 'passport') {
-    checked.delete(0);
+    next.checked = new Set(state.checked);
+    next.checked.delete(0);
   }
   if (key === 'route') {
-    delete data.agent;
-    delete data.filing;
-    checked.clear();
+    next.data = { ...state.data };
+    delete next.data.agent;
+    delete next.data.filing;
+    next.checked = new Set();
+    if (offer) {
+      next.selected = offer;
+      next.section = 'budget';
+    }
   }
-  state[key] = value;
-  savePreferences();
-  render();
-  const control = key === 'route' ? '.segment[aria-pressed="true"]' : `#${key}`;
-  screen(control)?.focus({ preventScroll: true });
+  if (key === 'reset') {
+    next.reset = state.reset + 1;
+    next.route = 'direct';
+    next.selected = null;
+    next.data = {};
+    next.checked = new Set();
+  }
+  return next;
 }
 
-function select(key, label, options, current, prefix, suffix) {
-  const node = el('select', '');
-  node.id = key;
-  node.setAttribute('aria-label', label);
-  const add = (parent, items) => {
-    for (const [id, name] of items) {
-      const option = el('option', '', name);
-      option.value = id;
-      parent.append(option);
-    }
-  };
-  for (const [id, value] of options) {
-    if (Array.isArray(value)) {
-      const group = el('optgroup', '');
-      group.label = id;
-      add(group, value);
-      node.append(group);
-    } else {
-      add(node, [[id, value]]);
-    }
-  }
-  node.value = state[key];
-  node.onchange = () => change(key, node.value);
+const sections = ['formation', 'migration', 'providers', 'budget', 'sources'];
+const flag = (code) =>
+  String.fromCodePoint(...[...code].map((c) => c.charCodeAt(0) + 127397));
+
+function formatting(guide, state) {
+  const t = translator(guide.messages, state.language);
+  const local = (text) =>
+    state.language === 'es' ? (guide.es[text] ?? text) : text;
+  const money = (value, currency = state.currency) =>
+    new Intl.NumberFormat(state.language, {
+      style: 'currency',
+      currency,
+      currencyDisplay: 'symbol',
+    }).format(value);
+  const convertTo = (value, from, to = state.currency) =>
+    convert(value, from, to, guide.rates.rates);
+  const date = (value) =>
+    new Intl.DateTimeFormat(state.language, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'UTC',
+      timeZoneName: 'short',
+    }).format(new Date(value));
+
+  return { t, local, money, convertTo, date };
+}
+
+function select({ state, update }, key, label, options, current, prefix) {
+  const option = ([value, name]) => h('option', { key: value, value }, name);
   return el(
     'label',
     'picker',
     prefix,
     el('span', 'value', current),
-    suffix,
     icon('chevron'),
-    node
+    h(
+      'select',
+      {
+        id: key,
+        'aria-label': label,
+        value: state[key],
+        onChange: (event) => update(key, event.target.value),
+      },
+      options.map(([id, value]) =>
+        Array.isArray(value)
+          ? h('optgroup', { label: id, key: id }, value.map(option))
+          : option([id, value])
+      )
+    )
   );
 }
 
-function header() {
-  document.documentElement.lang = state.language;
-  const locations = destinations();
+function Header(ctx) {
+  const { guide, state, countries, profile, t, setSection } = ctx;
+  const locations = new Intl.DisplayNames(state.language, { type: 'region' });
   const choices = [...countries.keys()]
     .map((key) => [key, locations.of(key)])
     .sort((a, b) => a[1].localeCompare(b[1], state.language));
@@ -220,8 +226,12 @@ function header() {
   const currencyOptions = Object.keys(guide.rates.rates)
     .sort()
     .map((code) => [code, `${code} · ${currencies.of(code)}`]);
-  screen('#preferences').replaceChildren(
+
+  const preferences = h(
+    'div',
+    { id: 'preferences' },
     select(
+      ctx,
       'passport',
       t('passport'),
       [['', t('choose')], ...choices],
@@ -231,6 +241,7 @@ function header() {
       icon('passport')
     ),
     select(
+      ctx,
       'currency',
       t('currency'),
       currencyOptions,
@@ -238,6 +249,7 @@ function header() {
       icon('currency')
     ),
     select(
+      ctx,
       'language',
       t('language'),
       [
@@ -248,139 +260,221 @@ function header() {
       icon('language')
     )
   );
-  const destination = screen('#destination');
-  destination.hidden = false;
-  destination.className = state.code === 'GB' ? 'london' : 'global';
+
   const groups = [
     [t('detailed'), choices.filter(([id]) => guide.profiles[id])],
     [t('all'), choices.filter(([id]) => !guide.profiles[id])],
   ];
-  destination.replaceChildren(
+  const destination = h(
+    'section',
+    { id: 'destination', className: state.code === 'GB' ? 'london' : 'global' },
     el('div', 'eyebrow', icon('destination'), t('destination')),
     el(
       'h1',
       '',
       select(
+        ctx,
         'code',
         t('destination'),
         groups,
-        country(state.code),
+        locations.of(state.code),
         el('span', 'flag', flag(state.code))
       )
     ),
     el('p', '', t(profile ? 'profile' : 'directory'))
   );
-  const nav = screen('#sections');
-  nav.setAttribute('aria-label', t('profile'));
-  nav.replaceChildren(
-    ...sections.map((key) => {
-      const node = button(t(key), () => setSection(key), 'tab');
-      node.prepend(icon(key));
-      if (state.section === key) {
-        node.setAttribute('aria-current', 'page');
-      }
-      return node;
-    })
-  );
-}
 
-function sourceRow(source, collectedAt) {
-  const check = guide.checks?.[source.url];
-  const stamp = source.collectedAt ?? collectedAt;
-  return el(
-    'div',
-    'source',
-    link(source.title, source.url),
-    el('small', '', `${t('collected')} · ${date(stamp)}`),
-    check
-      ? el(
-          'small',
-          check.unavailable || check.changed ? 'warning' : '',
-          `${t(check.unavailable ? 'unavailable' : check.changed ? 'changed' : 'fetched')} · ${date(check.checkedAt)}`
-        )
-      : null
+  const navigation = h(
+    'nav',
+    { id: 'sections', 'aria-label': t('profile') },
+    sections.map((key) =>
+      h(
+        'button',
+        {
+          key,
+          type: 'button',
+          className: 'tab',
+          onClick: () => setSection(key),
+          'aria-current': state.section === key ? 'page' : undefined,
+        },
+        icon(key),
+        t(key)
+      )
+    )
+  );
+  const brand = h(
+    'a',
+    { className: 'brand', href: './' },
+    h('img', { src: './atlas.svg', width: 37, height: 37, alt: '' }),
+    'Business Atlas'
+  );
+  return h(
+    Fragment,
+    null,
+    h('header', null, el('div', 'wrap bar', brand, preferences)),
+    el('div', 'wrap', destination, navigation)
   );
 }
 
 function details(title, nodes, open = false) {
-  const box = el('details', '', el('summary', '', title), ...nodes);
-  box.open = open;
-  return box;
+  return h('details', { open }, el('summary', '', title), ...nodes);
 }
 
-function localSources(kinds) {
-  const rows = countries
-    .get(state.code)
-    .sources.filter(
-      ({ kind, url }) =>
-        kinds.includes(kind) &&
-        (!url.startsWith('https://www.gov.uk/foreign-travel-advice') ||
-          state.passport === 'GB')
+function sourceTools({ guide, state, countries, t, date }) {
+  function sourceRow(source, collectedAt) {
+    const check = guide.checks?.[source.url];
+    const stamp = source.collectedAt ?? collectedAt;
+    return el(
+      'div',
+      'source',
+      link(source.title, source.url),
+      el('small', '', `${t('collected')} · ${date(stamp)}`),
+      check
+        ? el(
+            'small',
+            check.unavailable || check.changed ? 'warning' : '',
+            `${t(check.unavailable ? 'unavailable' : check.changed ? 'changed' : 'fetched')} · ${date(check.checkedAt)}`
+          )
+        : null
     );
-  for (const item of Object.values(guide.references)) {
-    if (item.code === state.code && kinds.includes(item.kind)) {
-      rows.push(item);
-    }
   }
-  if (kinds.includes('business')) {
-    for (const { code, url } of guide.portals.portals) {
-      if (code === state.code) {
-        rows.push({
-          title: `UNCTAD · ${new URL(url).hostname}`,
-          url,
-          collectedAt: guide.portals.collectedAt,
-        });
+
+  function localSources(kinds) {
+    const rows = countries
+      .get(state.code)
+      .sources.filter(
+        ({ kind, url }) =>
+          kinds.includes(kind) &&
+          (!url.startsWith('https://www.gov.uk/foreign-travel-advice') ||
+            state.passport === 'GB')
+      );
+    for (const item of Object.values(guide.references)) {
+      if (item.code === state.code && kinds.includes(item.kind)) {
+        rows.push(item);
       }
     }
+    if (kinds.includes('business')) {
+      for (const { code, url } of guide.portals.portals) {
+        if (code === state.code) {
+          rows.push({
+            title: `UNCTAD · ${new URL(url).hostname}`,
+            url,
+            collectedAt: guide.portals.collectedAt,
+          });
+        }
+      }
+    }
+    return rows;
   }
-  return rows;
+
+  function resources(items, collectedAt, open = false) {
+    if (!items.length) {
+      return null;
+    }
+    return details(
+      `${t('related')} (${items.length})`,
+      items.map((item) => sourceRow(item, collectedAt)),
+      open
+    );
+  }
+
+  return { sourceRow, localSources, resources };
 }
 
-function resources(items, collectedAt, open = false) {
-  if (!items.length) {
-    return null;
-  }
-  return details(
-    `${t('related')} (${items.length})`,
-    items.map((item) => sourceRow(item, collectedAt)),
-    open
+const directorySections = [
+  ['authority', 'authorities', 'registration-authorities'],
+  ['forms', 'forms', 'entity-legal-forms'],
+];
+
+function recordTitle({ name, jurisdiction }) {
+  return jurisdiction ? `${name} · ${jurisdiction}` : name;
+}
+
+function recordLinks(item, base) {
+  const title = recordTitle(item);
+  return el(
+    'span',
+    '',
+    item.url ? link(title, item.url) : title,
+    ' ',
+    link(
+      item.code,
+      `https://api.gleif.org/api/v1/${base}/${encodeURIComponent(item.code)}`
+    )
   );
 }
 
-function directory() {
-  const { authorities, forms } = countries.get(state.code);
-  const groups = [];
-  for (const [key, items, base] of [
-    ['authority', authorities, 'registration-authorities'],
-    ['forms', forms, 'entity-legal-forms'],
-  ]) {
-    if (!items.length) {
-      continue;
-    }
-    const entries = items.map(({ name, url, code, jurisdiction }) => {
-      const title = jurisdiction ? `${name} · ${jurisdiction}` : name;
-      return el(
-        'li',
-        '',
-        url ? link(title, url) : title,
-        ' ',
-        link(
-          code,
-          `https://api.gleif.org/api/v1/${base}/${encodeURIComponent(code)}`
-        )
-      );
-    });
-    groups.push(
-      details(`${t(key)} (${items.length})`, [
-        el('small', '', t('indexed')),
-        el('ul', 'directory', ...entries),
-      ])
-    );
-  }
-  return groups;
+function directory({ countries, state, t }) {
+  const destination = countries.get(state.code);
+  return directorySections.flatMap(([key, field, base]) => {
+    const items = destination[field];
+    return items.length
+      ? [
+          details(`${t(key)} (${items.length})`, [
+            el('small', '', t('indexed')),
+            el(
+              'ul',
+              'directory',
+              ...items.map((item) => el('li', '', recordLinks(item, base)))
+            ),
+          ]),
+        ]
+      : [];
+  });
 }
 
-function setupControls() {
+// GLEIF can have several names for the same legal form. Keep its exact
+// jurisdiction and displayed name together throughout this visit.
+function RegistryPlan(ctx) {
+  const { countries, state, t } = ctx;
+  const destination = countries.get(state.code);
+  return el(
+    'div',
+    'registry-plan',
+    el('p', '', t('directoryHint')),
+    ...directorySections.map(([, field, base]) => {
+      const rows = destination[field];
+      if (!rows.length) {
+        return null;
+      }
+      const chosen = rows[state[field]];
+      const label = t(field === 'forms' ? 'formChoice' : 'authorityChoice');
+      const options = [
+        ['', t('unresolved')],
+        ...rows.map((item, i) => [String(i), recordTitle(item)]),
+      ];
+      return el(
+        'div',
+        'field',
+        el('small', '', label),
+        select(
+          ctx,
+          field,
+          label,
+          options,
+          chosen ? chosen.name : t('unresolved'),
+          icon('formation')
+        ),
+        chosen ? recordLinks(chosen, base) : null
+      );
+    })
+  );
+}
+
+function SelectedRecords({ countries, state }) {
+  const destination = countries.get(state.code);
+  return h(
+    Fragment,
+    null,
+    ...directorySections.map(([, field, base]) => {
+      const item = destination[field][state[field]];
+      return item ? el('p', '', recordLinks(item, base)) : null;
+    })
+  );
+}
+
+function SetupControls(ctx) {
+  const { profile, state, update, t, guide } = ctx;
   const types = profile?.entities.map(({ type }) => type) ?? [
     'company',
     'sole',
@@ -391,38 +485,47 @@ function setupControls() {
     const name = profile?.entities.find((item) => item.type === type)?.name;
     return [type, name ? `${t(type)} · ${name}` : t(type)];
   });
-  const controls = el(
+
+  const entitySelector = el(
     'div',
-    'controls',
-    el(
-      'div',
-      'field',
-      el('small', '', t('type')),
-      select('type', t('type'), options, t(state.type), icon('formation'))
-    )
+    'field',
+    el('small', '', t('type')),
+    select(ctx, 'type', t('type'), options, t(state.type), icon('formation'))
   );
-  if (state.section === 'formation') {
-    const routes = el('div', 'segments');
-    for (const key of guide.rules.routes) {
-      const option = button(
-        t(key),
-        () => {
+  const routes = guide.rules.routes.map((key) =>
+    h(
+      'button',
+      {
+        key,
+        className: 'segment',
+        type: 'button',
+        'aria-pressed': state.route === key,
+        onClick: () => {
           if (state.route !== key) {
-            change('route', key);
+            update('route', key);
           }
         },
-        'segment'
-      );
-      option.setAttribute('aria-pressed', String(state.route === key));
-      option.prepend(icon(key === 'direct' ? 'direct' : 'providers'));
-      routes.append(option);
-    }
-    controls.append(el('div', 'field', el('small', '', t('route')), routes));
-  }
-  return controls;
+      },
+      icon(key === 'direct' ? 'direct' : 'providers'),
+      t(key)
+    )
+  );
+  return el(
+    'div',
+    'controls',
+    entitySelector,
+    state.section === 'formation'
+      ? el(
+          'div',
+          'field',
+          el('small', '', t('route')),
+          el('div', 'segments', ...routes)
+        )
+      : null
+  );
 }
 
-function eligibility() {
+function Eligibility({ state, guide, t, sourceRow }) {
   const kind = passportRoute(state.passport, state.code, guide.rules.EU);
   const lines = [el('p', '', t(kind === 'choose' ? 'passportTip' : kind))];
   if (kind === 'freeMovement') {
@@ -454,7 +557,7 @@ function eligibility() {
   return el('div', 'notice', ...lines);
 }
 
-function survey() {
+function Survey({ guide, state, t, profile, sourceRow }) {
   const entry = guide.entry.economies[state.code];
   if (state.type !== 'company' || !entry) {
     return null;
@@ -486,12 +589,28 @@ function survey() {
   );
 }
 
-function checklist() {
+function Checklist(ctx) {
+  const {
+    state,
+    t,
+    entity,
+    profile,
+    countries,
+    setSection,
+    update,
+    local,
+    resources,
+    localSources,
+  } = ctx;
+  const { checked } = state;
   const draft = !profile;
-  const direct = entity.steps ?? [t(`${state.type}Plan`), t('filePlan')];
-  const assisted = entity.assisted ?? [t('assistedPlan')];
+  const direct = entity.steps ?? ctx.guide.rules[`${state.type}Steps`].map(t);
+  const assisted = entity.assisted ?? ctx.guide.rules.agentSteps.map(t);
   const steps = state.route === 'assisted' ? [...assisted, ...direct] : direct;
-  const rows = [[t('prep'), eligibility()]];
+  const rows = [[t('prep'), h(Eligibility, ctx)]];
+  if (draft && countries.get(state.code).authorities.length) {
+    rows.push([t('localPlan'), h(RegistryPlan, ctx)]);
+  }
   steps.forEach((text, index) => {
     const service = state.route === 'assisted' && index < assisted.length;
     const title = service
@@ -508,40 +627,47 @@ function checklist() {
     ]);
   });
   rows.push([t('next'), el('p', '', t('follow'))]);
-  const progress = el('small', 'badge');
-  const update = () => {
-    progress.textContent = `${checked.size} / ${rows.length} ${t('done')}`;
-  };
-  update();
-  const list = el('ol', 'steps');
-  rows.forEach(([title, body, action], i) => {
-    const step = button(
-      String(i + 1),
-      () => {
-        if (checked.has(i)) {
-          checked.delete(i);
-        } else {
-          checked.add(i);
-        }
-        paint();
-        update();
-      },
-      'number'
-    );
-    function paint() {
-      step.setAttribute('aria-pressed', String(checked.has(i)));
-      step.setAttribute('aria-label', `${i + 1}. ${title}`);
-      step.replaceChildren(checked.has(i) ? icon('check') : String(i + 1));
-    }
-    paint();
-    list.append(
-      el('li', '', step, el('div', '', el('h3', '', title), body, action))
-    );
-  });
+
+  const progress = el(
+    'small',
+    'badge',
+    `${checked.size} / ${rows.length} ${t('done')}`
+  );
+  const list = el(
+    'ol',
+    'steps',
+    ...rows.map(([title, body, action], i) => {
+      const step = h(
+        'button',
+        {
+          type: 'button',
+          className: 'number',
+          'aria-pressed': checked.has(i),
+          'aria-label': `${i + 1}. ${title}`,
+          onClick: () => {
+            const toggled = new Set(checked);
+            if (toggled.has(i)) {
+              toggled.delete(i);
+            } else {
+              toggled.add(i);
+            }
+            update('checked', toggled);
+          },
+        },
+        checked.has(i) ? icon('check') : String(i + 1)
+      );
+      return el(
+        'li',
+        '',
+        step,
+        el('div', '', el('h3', '', title), body, action)
+      );
+    })
+  );
   return el(
     'section',
     'card',
-    setupControls(),
+    h(SetupControls, ctx),
     el('div', 'title', el('h2', '', t('steps')), progress),
     draft
       ? el(
@@ -555,21 +681,17 @@ function checklist() {
         )
       : el('p', 'intro', entity.name),
     list,
-    survey(),
+    h(Survey, ctx),
     resources(
       [...(entity.sources ?? []), ...localSources(['business'])],
       profile?.collectedAt,
       draft
     ),
-    ...directory()
+    ...directory(ctx)
   );
 }
 
-function nationality() {
-  return guide.citizenship.find(({ code }) => code === state.code);
-}
-
-function visaDirectory() {
+function VisaDirectory({ guide, state, t, sourceRow, profile }) {
   const entry = guide.visas[state.code];
   if (!entry || (!entry.links.length && state.passport !== 'GB')) {
     return null;
@@ -589,8 +711,8 @@ function visaDirectory() {
   );
 }
 
-function migration() {
-  const law = nationality();
+function Migration(ctx) {
+  const { profile, law, t, local, resources, sourceRow, localSources } = ctx;
   const path = profile?.migration ?? [
     { title: t('path'), detail: t('pathPlan'), sources: [] },
     { title: t('residence'), detail: t('residencePlan'), sources: [] },
@@ -599,7 +721,7 @@ function migration() {
     'section',
     'card',
     el('h2', '', t('migration')),
-    eligibility(),
+    h(Eligibility, ctx),
     ...path.map((row) =>
       el(
         'article',
@@ -619,12 +741,12 @@ function migration() {
           sourceRow(law)
         )
       : null,
-    visaDirectory(),
+    h(VisaDirectory, ctx),
     resources(localSources(['visa', 'citizenship']), null, true)
   );
 }
 
-function original(value, currency) {
+function original({ state, t, money }, value, currency) {
   if (value === null || currency === state.currency) {
     return null;
   }
@@ -635,18 +757,28 @@ function original(value, currency) {
   );
 }
 
-function providerRow(offer, index) {
+function providerRow(ctx, offer, index) {
+  const {
+    guide,
+    t,
+    selected,
+    update,
+    entity,
+    profile,
+    local,
+    money,
+    convertTo,
+    date,
+    sourceRow,
+  } = ctx;
   const price =
     offer.price === null
       ? t('missing')
       : money(convertTo(offer.price, offer.currency));
   const action = button(
     t(selected === offer ? 'selected' : 'use'),
-    () => {
-      selected = offer;
-      change('route', 'assisted');
-      setSection('budget');
-    },
+
+    () => update('route', 'assisted', offer),
     'small-button'
   );
   return el(
@@ -663,7 +795,7 @@ function providerRow(offer, index) {
       '',
       `${offer.legalName} · ${t(offer.includesFiling === null ? 'unknownFiling' : offer.includesFiling ? 'included' : 'extra')}`
     ),
-    original(offer.price, offer.currency),
+    original(ctx, offer.price, offer.currency),
     offer.includesFiling === false &&
       entity.fee !== null &&
       offer.price !== null
@@ -702,17 +834,18 @@ function providerRow(offer, index) {
   );
 }
 
-function providers() {
+function Providers(ctx) {
+  const { guide, state, t, local, sourceRow, setSection, offers } = ctx;
   const excluded = guide.unverified.filter(
     ({ code, type }) => code === state.code && type === state.type
   );
   return el(
     'section',
     'card',
-    setupControls(),
+    h(SetupControls, ctx),
     el('h2', '', t('compare')),
     el('p', '', t(offers.length ? 'ranking' : 'noOffers')),
-    ...offers.map(providerRow),
+    ...offers.map((offer, index) => providerRow(ctx, offer, index)),
     ...excluded.map((offer) =>
       details(`${offer.name} · ${t('unverified')}`, [
         el('p', '', local(offer.note)),
@@ -725,7 +858,7 @@ function providers() {
   );
 }
 
-function sources() {
+function Sources({ guide, state, profile, sourceRow, t, localSources, law }) {
   const seen = new Map();
   const add = (item, collectedAt) =>
     seen.set(item.url, sourceRow(item, collectedAt));
@@ -754,8 +887,8 @@ function sources() {
   if (guide.visas[state.code]) {
     add({ ...guide.visas[state.code], title: t('fcdo') });
   }
-  if (nationality()) {
-    add(nationality());
+  if (law) {
+    add(law);
   }
   if (guide.entry.economies[state.code]) {
     add(guide.entry);
@@ -783,12 +916,18 @@ function sources() {
     'card',
     el('h2', '', t('visited')),
     el('p', '', t('legal')),
-    link(t('data'), './guide.json'),
+    h(
+      'a',
+      { href: './guide.lino', download: 'guide.lino' },
+      t('data'),
+      icon('external')
+    ),
     ...seen.values()
   );
 }
 
-function values() {
+function values({ profile, entity, state, selected, guide, convertTo }) {
+  const { data } = state;
   const amounts = quote(
     profile,
     entity,
@@ -807,17 +946,16 @@ function values() {
   return amounts;
 }
 
-function updateSummary() {
-  const summary = screen('#summary');
-  const input = values();
+function Summary(ctx) {
+  const { guide, state, t, money, setSection } = ctx;
+  const input = values(ctx);
   const keys = guide.rules.budget;
   const amounts = Object.fromEntries(keys.map((key) => [key, input[key] ?? 0]));
   let result;
   try {
     result = estimate(amounts);
   } catch {
-    summary.replaceChildren(el('p', 'warning', t('invalid')));
-    return;
+    return el('p', 'warning', t('invalid'));
   }
   const missing =
     input.filing === null ||
@@ -833,18 +971,22 @@ function updateSummary() {
     )
   );
   const editing = state.section === 'budget';
-  const edit = button(t(editing ? 'back' : 'edit'), () =>
-    setSection(editing ? 'formation' : 'budget')
+
+  const edit = button(
+    t(editing ? 'back' : 'edit'),
+    () => setSection(editing ? 'formation' : 'budget'),
+    'button',
+    icon('arrow')
   );
-  edit.append(icon('arrow'));
-  const total = el(
+  const total = h(
     'div',
-    'amount',
+    { className: 'amount', 'aria-live': 'polite' },
     money(result.total),
     el('small', '', state.currency)
   );
-  total.setAttribute('aria-live', 'polite');
-  summary.replaceChildren(
+  return h(
+    Fragment,
+    null,
     el(
       'div',
       'card summary',
@@ -868,33 +1010,33 @@ function updateSummary() {
   );
 }
 
-function expenseField(key, initial) {
-  const input = el('input', '');
-  input.type = 'number';
-  input.min = '0';
-  input.step = counts.includes(key) ? '1' : 'any';
-  input.name = key;
-  input.inputMode = counts.includes(key) ? 'numeric' : 'decimal';
-  input.placeholder = ['agent', 'filing'].includes(key) ? t('missing') : '0';
-  if (initial !== null && initial !== undefined) {
-    input.value = String(Number(initial.toFixed(2)));
-  }
-  input.oninput = () => {
-    if (input.validity.badInput) {
-      data[key] = NaN;
-    } else if (!input.value) {
-      data[key] = '';
-    } else {
-      data[key] = counts.includes(key)
-        ? input.valueAsNumber
-        : convertTo(input.valueAsNumber, state.currency, 'EUR');
-    }
-    updateSummary();
+function expenseField({ t, state, update, convertTo }, key, initial) {
+  const count = counts.includes(key);
+  const onInput = ({ currentTarget: input }) => {
+    const amount = input.validity.badInput
+      ? NaN
+      : !input.value
+        ? ''
+        : count
+          ? input.valueAsNumber
+          : convertTo(input.valueAsNumber, state.currency, 'EUR');
+    update('data', { ...state.data, [key]: amount });
   };
+  const input = h('input', {
+    key: `${key}-${state.code}-${state.currency}-${state.type}-${state.reset}`,
+    type: 'number',
+    min: '0',
+    step: count ? '1' : 'any',
+    name: key,
+    inputMode: count ? 'numeric' : 'decimal',
+    placeholder: ['agent', 'filing'].includes(key) ? t('missing') : '0',
+    defaultValue: Number.isFinite(initial) ? Number(initial.toFixed(2)) : '',
+    onInput,
+  });
   return el('label', 'expense', t(key === 'other' ? 'otherCost' : key), input);
 }
 
-function filingNote(offer) {
+function filingNote({ t, local, entity }, offer) {
   return offer?.includesFiling === null
     ? t('unknownFiling')
     : offer?.includesFiling
@@ -902,8 +1044,21 @@ function filingNote(offer) {
       : local(entity.feeNote);
 }
 
-function budget() {
-  const amounts = values();
+function Budget(ctx) {
+  const {
+    state,
+    t,
+    selected,
+    guide,
+    entity,
+    profile,
+    local,
+    setSection,
+    sourceRow,
+    update,
+    date,
+  } = ctx;
+  const amounts = values(ctx);
   const offer = state.route === 'assisted' && selected;
   const fields = guide.rules.budget.filter(
     (key) => key !== 'filing' || !offer?.includesFiling
@@ -917,12 +1072,13 @@ function budget() {
       'div',
       'notice',
       el('strong', '', entity.name ?? t(state.type)),
-      el('p', '', filingNote(offer) ?? t('general')),
+      h(SelectedRecords, ctx),
+      el('p', '', filingNote(ctx, offer) ?? t('general')),
       entity.feeCollectedAt && !offer?.includesFiling
         ? el('small', '', t('filing'), ' · ', date(entity.feeCollectedAt))
         : null,
       !offer?.includesFiling && offer?.includesFiling !== null && profile
-        ? original(entity.fee, profile.currency)
+        ? original(ctx, entity.fee, profile.currency)
         : null,
       offer
         ? el(
@@ -931,7 +1087,7 @@ function budget() {
             link(offer.name, offer.url),
             ' · ',
             local(offer.note),
-            original(offer.price, offer.currency)
+            original(ctx, offer.price, offer.currency)
           )
         : null,
       button(t('compare'), () => setSection('providers'), 'text')
@@ -939,63 +1095,118 @@ function budget() {
     el(
       'div',
       'expenses',
-      ...fields.map((key) => expenseField(key, amounts[key]))
+      ...fields.map((key) => expenseField(ctx, key, amounts[key]))
     ),
+
     el(
       'div',
       'actions',
-      button(
-        t('reset'),
-        () => {
-          data = {};
-          selected = null;
-          change('route', 'direct');
-        },
-        'text'
-      ),
+      button(t('reset'), () => update('reset'), 'text'),
       button(t('print'), () => window.print(), 'small-button')
     ),
     sourceRow({ ...guide.rates, title: t('rates') })
   );
 }
 
-function render() {
-  profile = guide.profiles[state.code];
-  entity = profile?.entities.find(({ type }) => type === state.type) ?? {
+const panels = {
+  formation: Checklist,
+  migration: Migration,
+  providers: Providers,
+  budget: Budget,
+  sources: Sources,
+};
+
+function Atlas({ guide }) {
+  const countries = useMemo(
+    () => new Map(guide.world.map((item) => [item.code, item])),
+    [guide]
+  );
+  const [state, setState] = useState(() => initialState(guide, countries));
+  const { code, language, currency, passport, section, selected } = state;
+  const update = (key, value, offer) =>
+    setState((previous) => change(previous, key, value, offer));
+  const setSection = (key) => update('section', key);
+  const lastSection = useRef(section);
+  useEffect(
+    () => savePreferences(code, language, currency, passport),
+    [code, language, currency, passport]
+  );
+  useEffect(() => {
+    if (lastSection.current !== section) {
+      screen('#sections').scrollIntoView({ block: 'nearest' });
+      screen('#sections [aria-current]').focus({ preventScroll: true });
+      lastSection.current = section;
+    }
+  }, [section]);
+  const format = useMemo(
+    () => formatting(guide, { language, currency }),
+    [guide, language, currency]
+  );
+  const { t } = format;
+  const profile = guide.profiles[state.code];
+  const entity = profile?.entities.find(({ type }) => type === state.type) ?? {
     type: state.type,
     fee: null,
   };
-  offers = rankOffers(
+  const offers = rankOffers(
     guide.providers,
     profile ?? { code: state.code, currency: state.currency },
     entity,
     guide.rates.rates
   );
-  header();
-  const panels = {
-    formation: checklist,
-    migration,
-    providers,
-    budget,
-    sources,
+
+  const law = guide.citizenship.find((item) => item.code === code);
+  const ctx = {
+    guide,
+    countries,
+    state,
+    profile,
+    entity,
+    offers,
+    selected,
+    law,
+    setSection,
+    update,
+    ...format,
   };
-  screen('#panel').replaceChildren(panels[state.section]());
-  updateSummary();
+  Object.assign(ctx, sourceTools(ctx));
   const base = 'https://github.com/konard/international-business-guide';
-  screen('footer').replaceChildren(
-    el('span', '', t('privacy')),
-    state.language === 'es' ? t('sourceNote') : null,
-    link(t('code'), base),
-    link(t('license'), `${base}/blob/main/LICENSE`)
+  return h(
+    Fragment,
+    null,
+    h(Header, ctx),
+    el(
+      'main',
+      'wrap',
+      el(
+        'div',
+        'layout',
+        h('div', { id: 'panel' }, h(panels[section], ctx)),
+        h('aside', { id: 'summary' }, h(Summary, ctx))
+      )
+    ),
+    el(
+      'footer',
+      'wrap',
+      el('span', '', t('privacy')),
+      language === 'es' ? t('sourceNote') : null,
+      link(t('code'), base),
+      link(t('license'), `${base}/blob/main/LICENSE`)
+    )
   );
 }
 
-fetch('./guide.json')
-  .then((response) => response.json())
-  .then(start)
-  .catch((error) => {
-    screen('#loading').hidden = false;
-    screen('#loading').textContent =
-      'The guide could not load. Reload this page to try again.';
-    console.error(error);
-  });
+async function start() {
+  const response = await fetch('./guide.lino');
+  if (!response.ok) {
+    throw new Error(`Guide returned ${response.status}`);
+  }
+  const guide = decode({ notation: await response.text() });
+  createRoot(screen('#root')).render(h(Atlas, { guide }));
+}
+
+start().catch((error) => {
+  screen('#loading').textContent =
+    'The guide could not load. Reload this page to try again.';
+  console.error(error);
+});

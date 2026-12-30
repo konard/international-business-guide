@@ -1,11 +1,9 @@
 /* global document */
 // Look up the UK firms by contracting name. Verify the number against the
 // firm's own terms and the registered office manually before linking it.
-import { readFile } from 'node:fs/promises';
+import { readData as offers } from '../scripts/guide-data.mjs';
 import { parseLinks, visit, withBrowser } from '../scripts/guide-browser.mjs';
 
-const offers = async (name) =>
-  JSON.parse(await readFile(`site/data/${name}.json`, 'utf8'));
 const providers = [
   ...(await offers('providers')),
   ...(await offers('unverified')),

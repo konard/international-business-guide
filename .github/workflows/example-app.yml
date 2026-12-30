@@ -128,21 +128,26 @@ jobs:
           path: examples/universal-app/dist
           if-no-files-found: error
 
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          bun-version: '1.x'
+
       - name: Install locked guide dependencies
         run: bash scripts/run-with-budget-warning.sh 180 "Guide dependencies" npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Build reviewed guide snapshot
         if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.refresh_guide)
-        run: npm run guide:build
+        run: bun run guide:build
 
       - name: Collect guide sources and build
         if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.refresh_guide
-        run: npm run guide:refresh
+        run: bun run guide:refresh
 
       - name: Assemble and test the Pages site
         run: |
           cp -R examples/universal-app/dist dist/example
-          npm run guide:smoke
+          bun run guide:smoke
 
       - name: Upload guide for review
         if: github.ref != 'refs/heads/main'
@@ -247,12 +252,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Use the Intel pool for PRs when hosted ARM runners are scarce.
-        # Keep the ARM package for main and manual builds.
-        os:
-          - ubuntu-24.04
-          - ${{ github.event_name == 'pull_request' && 'macos-15-intel' || 'macos-15' }}
-          - windows-2025
+        # Keep optional cross-platform packaging available on demand.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-24.04","macos-15","windows-2025"]' || '["ubuntu-24.04"]') }}
     steps:
       - uses: actions/checkout@v7
         with:

@@ -1,5 +1,5 @@
 /* global URL */
-import { writeFile } from 'node:fs/promises';
+import { readData, writeData } from './guide-data.mjs';
 import { parseLinks } from './guide-browser.mjs';
 
 const base = 'https://www.gov.uk/foreign-travel-advice/';
@@ -97,11 +97,5 @@ export async function collectVisas(world, previous = {}) {
 }
 
 if (import.meta.main) {
-  const { default: world } = await import('../site/data/world.json', {
-    with: { type: 'json' },
-  });
-  await writeFile(
-    'site/data/visas.json',
-    `${JSON.stringify(await collectVisas(world), null, 2)}\n`
-  );
+  await writeData('visas', await collectVisas(await readData('world')));
 }

@@ -1,5 +1,5 @@
 /* global URL */
-import { writeFile } from 'node:fs/promises';
+import { writeData } from './guide-data.mjs';
 import { collectLinks } from './guide-browser.mjs';
 
 const uk =
@@ -132,8 +132,5 @@ export async function collectPortals() {
 }
 
 if (import.meta.main) {
-  await writeFile(
-    'site/data/portals.json',
-    `${JSON.stringify(await collectPortals(), null, 2)}\n`
-  );
+  await writeData('portals', await collectPortals());
 }

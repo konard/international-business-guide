@@ -1,0 +1,1780 @@
+(
+  AF (
+    url "https://www.gov.uk/foreign-travel-advice/afghanistan/entry-requirements"
+    collectedAt "2026-12-30T14:25:44.920Z"
+    links ()
+  )
+  AL (
+    url "https://www.gov.uk/foreign-travel-advice/albania/entry-requirements"
+    collectedAt "2026-12-30T14:25:45.152Z"
+    links (
+      "https://ambasadat.gov.al/united-kingdom/en"
+      "https://e-visa.al/apply"
+      "https://e-albania.al/eAlbaniaServices/UseService.aspx?service_code=15308"
+    )
+  )
+  DZ (
+    url "https://www.gov.uk/foreign-travel-advice/algeria/entry-requirements"
+    collectedAt "2026-12-30T14:25:45.264Z"
+    links (
+      "https://www.algerian-consulate.org.uk/"
+    )
+  )
+  AD (
+    url "https://www.gov.uk/foreign-travel-advice/andorra/entry-requirements"
+    collectedAt "2026-12-30T14:25:45.603Z"
+    links (
+      "https://visitandorra.com/en/visitor-information/passports-visas-and-customs/"
+      "https://www.immigracio.ad/ca/tramits-d-immigracio"
+    )
+  )
+  AO (
+    url "https://www.gov.uk/foreign-travel-advice/angola/entry-requirements"
+    collectedAt "2026-12-30T14:25:45.604Z"
+    links (
+      "https://consuladogeralangola-uk.org/"
+      "https://consuladogeralangola-uk.org/vistos/"
+    )
+  )
+  AI (
+    url "https://www.gov.uk/foreign-travel-advice/anguilla/entry-requirements"
+    collectedAt "2026-12-30T14:25:45.603Z"
+    links (
+      "https://www.gov.ai/ministry/ministry-of-home-affairs/immigration-department"
+    )
+  )
+  AQ (
+    url "https://www.gov.uk/foreign-travel-advice/antarctica-british-antarctic-territory/entry-requirements"
+    collectedAt "2026-12-30T14:25:46.252Z"
+    links ()
+  )
+  AG (
+    url "https://www.gov.uk/foreign-travel-advice/antigua-and-barbuda/entry-requirements"
+    collectedAt "2026-12-30T14:25:45.944Z"
+    links (
+      "https://immigration.gov.ag/visa-services/general-visa-information/"
+    )
+  )
+  AR (
+    url "https://www.gov.uk/foreign-travel-advice/argentina/entry-requirements"
+    collectedAt "2026-12-30T14:25:46.353Z"
+    links (
+      "https://clond.cancilleria.gob.ar/en"
+      "https://cancilleria.gob.ar/en/representaciones"
+    )
+  )
+  AM (
+    url "https://www.gov.uk/foreign-travel-advice/armenia/entry-requirements"
+    collectedAt "2026-12-30T14:25:46.884Z"
+    links (
+      "https://www.mfa.am/en"
+    )
+  )
+  AW (
+    url "https://www.gov.uk/foreign-travel-advice/aruba/entry-requirements"
+    collectedAt "2026-12-30T14:25:46.882Z"
+    links (
+      "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/united-kingdom/embassy-london"
+      "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-application-form"
+    )
+  )
+  AU (
+    url "https://www.gov.uk/foreign-travel-advice/australia/entry-requirements"
+    collectedAt "2026-12-30T14:25:46.989Z"
+    links (
+      "https://uk.embassy.gov.au/"
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/evisitor-651#Overview"
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder"
+    )
+  )
+  AT (
+    url "https://www.gov.uk/foreign-travel-advice/austria/entry-requirements"
+    collectedAt "2026-12-30T14:25:48.391Z"
+    links (
+      "https://www.bmeia.gv.at/en/austrian-embassy-london/about-us/map-and-opening-hours/"
+      "https://www.bmeia.gv.at/en/travel-stay/entrance-and-residence-in-austria/"
+      "https://www.bmeia.gv.at/en/austrian-embassy-london/travelling-to-austria/entry-requirements-visa-and-immigration/schengen-visa-application-requirements/"
+    )
+  )
+  AZ (
+    url "https://www.gov.uk/foreign-travel-advice/azerbaijan/entry-requirements"
+    collectedAt "2026-12-30T14:25:47.513Z"
+    links (
+      "https://london.mfa.gov.az/en"
+      "https://evisa.gov.az/en/"
+    )
+  )
+  BS (
+    url "https://www.gov.uk/foreign-travel-advice/the-bahamas/entry-requirements"
+    collectedAt "2026-12-30T14:25:47.619Z"
+    links (
+      "https://www.bahamashclondon.net/"
+      "https://www.bahamashclondon.net/forms/visa-applications/"
+    )
+  )
+  BH (
+    url "https://www.gov.uk/foreign-travel-advice/bahrain/entry-requirements"
+    collectedAt "2026-12-30T14:25:49.024Z"
+    links (
+      "https://www.mofa.gov.bh/london/en/home/"
+      "https://www.mofa.gov.bh/london/en/visitiors-visas"
+      "https://services.bahrain.bh/wps/portal/TravelBan_en"
+    )
+  )
+  BD (
+    url "https://www.gov.uk/foreign-travel-advice/bangladesh/entry-requirements"
+    collectedAt "2026-12-30T14:25:49.893Z"
+    links (
+      "https://bhclondon.org.uk/"
+      "https://bhclondon.org.uk/visa"
+      "https://bhclondon.org.uk/visa-on-arrival"
+      "https://dip.gov.bd/"
+      "https://bhclondon.org.uk/no-visa-required-old"
+    )
+  )
+  BB (
+    url "https://www.gov.uk/foreign-travel-advice/barbados/entry-requirements"
+    collectedAt "2026-12-30T14:25:48.919Z"
+    links (
+      "https://immigration.gov.bb/"
+      "https://travelform.gov.bb/"
+    )
+  )
+  BY (
+    url "https://www.gov.uk/foreign-travel-advice/belarus/entry-requirements"
+    collectedAt "2026-12-30T14:25:50.417Z"
+    links (
+      "https://uk.mfa.gov.by/en/embassy/address/"
+      "https://mfa.gov.by/en/press/news_mfa/e90f53f504e4694f.html"
+      "https://mfa.gov.by/en/visa/registration/"
+    )
+  )
+  BE (
+    url "https://www.gov.uk/foreign-travel-advice/belgium/entry-requirements"
+    collectedAt "2026-12-30T14:25:50.611Z"
+    links (
+      "https://unitedkingdom.diplomatie.belgium.be/en"
+    )
+  )
+  BZ (
+    url "https://www.gov.uk/foreign-travel-advice/belize/entry-requirements"
+    collectedAt "2026-12-30T14:25:50.417Z"
+    links (
+      "https://belizehighcommission.co.uk/"
+      "https://immigration.gov.bz/permits/visitors-permit/"
+    )
+  )
+  BJ (
+    url "https://www.gov.uk/foreign-travel-advice/benin/entry-requirements"
+    collectedAt "2026-12-30T14:25:51.136Z"
+    links (
+      "https://www.benin-ambassade.fr/"
+      "https://evisa.bj/"
+    )
+  )
+  BM (
+    url "https://www.gov.uk/foreign-travel-advice/bermuda/entry-requirements"
+    collectedAt "2026-12-30T14:25:51.844Z"
+    links ()
+  )
+  BT (
+    url "https://www.gov.uk/foreign-travel-advice/bhutan/entry-requirements"
+    collectedAt "2026-12-30T14:25:51.138Z"
+    links (
+      "https://bhutan.travel/visa"
+      "https://www.mfa.gov.bt/rbebrussels/ambassador/"
+      "https://visit.doi.gov.bt/"
+    )
+  )
+  BO (
+    url "https://www.gov.uk/foreign-travel-advice/bolivia/entry-requirements"
+    collectedAt "2026-12-30T14:25:53.240Z"
+    links (
+      "https://bolivianembassy.co.uk/"
+      "https://migracion.gob.bo/index.php/"
+    )
+  )
+  BA (
+    url "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/entry-requirements"
+    collectedAt "2026-12-30T14:25:52.370Z"
+    links ()
+  )
+  BW (
+    url "https://www.gov.uk/foreign-travel-advice/botswana/entry-requirements"
+    collectedAt "2026-12-30T14:25:52.470Z"
+    links (
+      "https://www.gov.bw/immigration-civil-registration?txterm=114"
+      "https://www.gov.bw/contact-us"
+    )
+  )
+  BR (
+    url "https://www.gov.uk/foreign-travel-advice/brazil/entry-requirements"
+    collectedAt "2026-12-30T14:25:54.455Z"
+    links (
+      "https://www.gov.br/mre/pt-br/embaixada-londres"
+      "https://www.gov.br/mre/pt-br/consulado-londres/consulate-general"
+    )
+  )
+  IO (
+    url "https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory/entry-requirements"
+    collectedAt "2026-12-30T14:25:54.429Z"
+    links ()
+  )
+  VG (
+    url "https://www.gov.uk/foreign-travel-advice/british-virgin-islands/entry-requirements"
+    collectedAt "2026-12-30T14:25:53.768Z"
+    links (
+      "https://bvi.gov.vg/departments/immigration-department-0"
+    )
+  )
+  BN (
+    url "https://www.gov.uk/foreign-travel-advice/brunei/entry-requirements"
+    collectedAt "2026-12-30T14:25:54.981Z"
+    links (
+      "https://www.mfa.gov.bn/uk-london/SitePages/Home.aspx"
+    )
+  )
+  BG (
+    url "https://www.gov.uk/foreign-travel-advice/bulgaria/entry-requirements"
+    collectedAt "2026-12-30T14:25:54.983Z"
+    links ()
+  )
+  BF (
+    url "https://www.gov.uk/foreign-travel-advice/burkina-faso/entry-requirements"
+    collectedAt "2026-12-30T14:25:54.980Z"
+    links (
+      "https://www.ambassadeduburkinafaso.be/"
+      "https://www.visaburkina.bf/en/home/"
+    )
+  )
+  BI (
+    url "https://www.gov.uk/foreign-travel-advice/burundi/entry-requirements"
+    collectedAt "2026-12-30T14:25:55.525Z"
+    links (
+      "https://burundiembassy.co.uk/"
+      "https://migration.gov.bi/Apply/step1/2"
+      "https://migration.gov.bi/Apply/step1/8"
+    )
+  )
+  KH (
+    url "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements"
+    collectedAt "2026-12-30T14:25:56.141Z"
+    links (
+      "https://www.cambodiaembassyuk.org/"
+      "https://www.cambodiaembassyuk.org/visa-cosular-services/apply-e-visa/"
+    )
+  )
+  CM (
+    url "https://www.gov.uk/foreign-travel-advice/cameroon/entry-requirements"
+    collectedAt "2026-12-30T14:25:56.390Z"
+    links (
+      "https://cameroonhighcommission.co.uk/"
+    )
+  )
+  CA (
+    url "https://www.gov.uk/foreign-travel-advice/canada/entry-requirements"
+    collectedAt "2026-12-30T14:25:57.223Z"
+    links (
+      "https://www.international.gc.ca/country-pays/united_kingdom-royaume_uni/london-londres.aspx?lang=eng"
+      "https://ircc.canada.ca/english/visit/visas.asp"
+      "https://www.canada.ca/en/services/immigration-citizenship.html"
+      "https://www.canada.ca/en/immigration-refugees-citizenship.html"
+    )
+  )
+  CV (
+    url "https://www.gov.uk/foreign-travel-advice/cape-verde/entry-requirements"
+    collectedAt "2026-12-30T14:25:57.256Z"
+    links (
+      "https://conscv.nl/pt/"
+    )
+  )
+  BQ (
+    url "https://www.gov.uk/foreign-travel-advice/bonaire-sint-eustatius-saba/entry-requirements"
+    collectedAt "2026-12-30T14:25:57.239Z"
+    links (
+      "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/united-kingdom/embassy-london"
+    )
+  )
+  KY (
+    url "https://www.gov.uk/foreign-travel-advice/cayman-islands/entry-requirements"
+    collectedAt "2026-12-30T14:25:58.665Z"
+    links (
+      "https://www.gov.ky/immigration"
+    )
+  )
+  CF (
+    url "https://www.gov.uk/foreign-travel-advice/central-african-republic/entry-requirements"
+    collectedAt "2026-12-30T14:25:57.790Z"
+    links (
+      "https://paris.diplomatie.gouv.cf/"
+    )
+  )
+  TD (
+    url "https://www.gov.uk/foreign-travel-advice/chad/entry-requirements"
+    collectedAt "2026-12-30T14:25:57.779Z"
+    links (
+      "https://evisa.td/"
+      "https://ambatchadparis.fr/"
+    )
+  )
+  CL (
+    url "https://www.gov.uk/foreign-travel-advice/chile/entry-requirements"
+    collectedAt "2026-12-30T14:26:02.115Z"
+    links (
+      "https://www.chile.gob.cl/reino-unido/en"
+      "https://www.chile.gob.cl/en/reino-unido/en"
+      "https://www.chile.gob.cl/en/chile/xplica/ingreso-y-salida-de-menores-del-pais"
+    )
+  )
+  CN (
+    url "https://www.gov.uk/foreign-travel-advice/china/entry-requirements"
+    collectedAt "2026-12-30T14:25:59.818Z"
+    links (
+      "https://www.visaforchina.cn/"
+    )
+  )
+  CO (
+    url "https://www.gov.uk/foreign-travel-advice/colombia/entry-requirements"
+    collectedAt "2026-12-30T14:25:59.507Z"
+    links (
+      "https://reinounido.embajada.gov.co/"
+      "https://londres.consulado.gov.co/"
+      "https://apps.migracioncolombia.gov.co/registro/public/formularioRegistro.jsf"
+    )
+  )
+  KM (
+    url "https://www.gov.uk/foreign-travel-advice/comoros/entry-requirements"
+    collectedAt "2026-12-30T14:26:04.666Z"
+    links ()
+  )
+  CG (
+    url "https://www.gov.uk/foreign-travel-advice/congo/entry-requirements"
+    collectedAt "2026-12-30T14:26:02.640Z"
+    links ()
+  )
+  CD (
+    url "https://www.gov.uk/foreign-travel-advice/democratic-republic-of-the-congo/entry-requirements"
+    collectedAt "2026-12-30T14:26:04.668Z"
+    links (
+      "https://www.ambardc.london/c/"
+      "https://forms.ambardc.london/visa/"
+    )
+  )
+  CK (
+    url "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue/entry-requirements"
+    collectedAt "2026-12-30T14:26:05.892Z"
+    links (
+      "https://www.mfat.govt.nz/en/countries-and-regions/europe/united-kingdom/new-zealand-high-commission/"
+      "https://mfai.gov.ck/immigration"
+    )
+  )
+  NU (
+    url "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue/entry-requirements"
+    collectedAt "2026-12-30T14:26:05.892Z"
+    links (
+      "https://www.mfat.govt.nz/en/countries-and-regions/europe/united-kingdom/new-zealand-high-commission/"
+      "https://mfai.gov.ck/immigration"
+    )
+  )
+  TK (
+    url "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue/entry-requirements"
+    collectedAt "2026-12-30T14:26:05.892Z"
+    links (
+      "https://www.mfat.govt.nz/en/countries-and-regions/europe/united-kingdom/new-zealand-high-commission/"
+      "https://mfai.gov.ck/immigration"
+    )
+  )
+  CR (
+    url "https://www.gov.uk/foreign-travel-advice/costa-rica/entry-requirements"
+    collectedAt "2026-12-30T14:26:05.200Z"
+    links (
+      "https://costaricanembassy.uk/embassy/"
+      "https://costaricanembassy.uk/residence-categories/"
+    )
+  )
+  CI (
+    url "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire/entry-requirements"
+    collectedAt "2026-12-30T14:26:05.299Z"
+    links (
+      "https://royaumeuni.diplomatie.gouv.ci/contacts.php?lang=en"
+      "https://snedai.com/e-visa/"
+    )
+  )
+  HR (
+    url "https://www.gov.uk/foreign-travel-advice/croatia/entry-requirements"
+    collectedAt "2026-12-30T14:26:07.314Z"
+    links (
+      "https://mvep.gov.hr/uk"
+      "https://mvep.gov.hr/consular-information-107317/general-visa-information-107319/107319"
+    )
+  )
+  CU (
+    url "https://www.gov.uk/foreign-travel-advice/cuba/entry-requirements"
+    collectedAt "2026-12-30T14:26:06.949Z"
+    links (
+      "https://misiones.cubaminrex.cu/en/united-kingdom/embassy-cuba-united-kingdom-great-britain-and-northern-ireland"
+      "https://evisacuba.cu/en/inicio"
+    )
+  )
+  CW (
+    url "https://www.gov.uk/foreign-travel-advice/curacao/entry-requirements"
+    collectedAt "2026-12-30T14:26:06.422Z"
+    links (
+      "https://www.netherlandsandyou.nl/web/united-kingdom/about-us/contact-embassy-london"
+      "https://dicardcuracao.com/portal"
+      "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean"
+    )
+  )
+  CY (
+    url "https://www.gov.uk/foreign-travel-advice/cyprus/entry-requirements"
+    collectedAt "2026-12-30T14:26:07.948Z"
+    links (
+      "https://cyprusinuk.com/"
+      "https://cyprusinuk.com/visa-information/"
+    )
+  )
+  CZ (
+    url "https://www.gov.uk/foreign-travel-advice/czechia/entry-requirements"
+    collectedAt "2026-12-30T14:26:10.683Z"
+    links (
+      "https://www.mzv.cz/london"
+      "https://mzv.gov.cz/london/en/visa_and_consular_information/visa_information/index.html"
+    )
+  )
+  DK (
+    url "https://www.gov.uk/foreign-travel-advice/denmark/entry-requirements"
+    collectedAt "2026-12-30T14:26:08.024Z"
+    links (
+      "https://storbritannien.um.dk/en/about-us"
+    )
+  )
+  DJ (
+    url "https://www.gov.uk/foreign-travel-advice/djibouti/entry-requirements"
+    collectedAt "2026-12-30T14:26:12.081Z"
+    links ()
+  )
+  DM (
+    url "https://www.gov.uk/foreign-travel-advice/dominica/entry-requirements"
+    collectedAt "2026-12-30T14:26:11.210Z"
+    links (
+      "https://www.dominicahighcommission.co.uk/"
+      "https://nationalsecurity.gov.dm/divisions/immigration-division"
+    )
+  )
+  DO (
+    url "https://www.gov.uk/foreign-travel-advice/dominican-republic/entry-requirements"
+    collectedAt "2026-12-30T14:26:11.212Z"
+    links (
+      "https://www.dominicanembassy.org.uk/"
+      "https://migracion.gob.do/en/servicio/stay-extension/"
+      "https://migracion.gob.do/en/"
+    )
+  )
+  EC (
+    url "https://www.gov.uk/foreign-travel-advice/ecuador/entry-requirements"
+    collectedAt "2026-12-30T14:26:14.598Z"
+    links (
+      "https://serviciosdigitales.cancilleria.gob.ec/authentication"
+      "https://servicio.migracion.gob.ec/"
+    )
+  )
+  EG (
+    url "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements"
+    collectedAt "2026-12-30T14:26:14.597Z"
+    links (
+      "https://egyptconsulate.co.uk/"
+      "https://visa2egypt.gov.eg/eVisa/Home?VISTK=AMEV-QAST-XKKB-4X4J-LYML-KSS1-J4VF-B3V5-GO2U-AYIZ-4F82-1WR5-RW7O-0L87-4CZ8-9CFV"
+      "https://egyptconsulate.co.uk/visas/"
+      "https://visaonarrival.gov.eg/home/landing"
+    )
+  )
+  SV (
+    url "https://www.gov.uk/foreign-travel-advice/el-salvador/entry-requirements"
+    collectedAt "2026-12-30T14:26:14.596Z"
+    links (
+      "https://www.migracion.gob.sv/"
+    )
+  )
+  GQ (
+    url "https://www.gov.uk/foreign-travel-advice/equatorial-guinea/entry-requirements"
+    collectedAt "2026-12-30T14:26:15.129Z"
+    links (
+      "https://equatorialguinea-evisa.com/"
+    )
+  )
+  ER (
+    url "https://www.gov.uk/foreign-travel-advice/eritrea/entry-requirements"
+    collectedAt "2026-12-30T14:26:15.130Z"
+    links (
+      "https://www.eritreanembassyuk.org.uk/"
+    )
+  )
+  EE (
+    url "https://www.gov.uk/foreign-travel-advice/estonia/entry-requirements"
+    collectedAt "2026-12-30T14:26:15.233Z"
+    links (
+      "https://london.mfa.ee/"
+    )
+  )
+  SZ (
+    url "https://www.gov.uk/foreign-travel-advice/eswatini/entry-requirements"
+    collectedAt "2026-12-30T14:26:15.774Z"
+    links (
+      "https://www.gov.sz/index.php/services-sp-22242747/permits"
+    )
+  )
+  ET (
+    url "https://www.gov.uk/foreign-travel-advice/ethiopia/entry-requirements"
+    collectedAt "2026-12-30T14:26:15.766Z"
+    links (
+      "https://www.ethioembassy.org.uk/"
+      "https://www.evisa.gov.et/"
+    )
+  )
+  FK (
+    url "https://www.gov.uk/foreign-travel-advice/falkland-islands/entry-requirements"
+    collectedAt "2026-12-30T14:26:15.776Z"
+    links ()
+  )
+  FJ (
+    url "https://www.gov.uk/foreign-travel-advice/fiji/entry-requirements"
+    collectedAt "2026-12-30T14:26:17.020Z"
+    links (
+      "https://www.immigration.gov.fj/"
+    )
+  )
+  FI (
+    url "https://www.gov.uk/foreign-travel-advice/finland/entry-requirements"
+    collectedAt "2026-12-30T14:26:17.629Z"
+    links (
+      "https://finlandabroad.fi/web/gbr/frontpage"
+      "https://um.fi/press-releases/-/asset_publisher/ued5t2wDmr1C/content/rajoituksia-venajalle-rekisteroityjen-autojen-tuontiin/35732"
+    )
+  )
+  FR (
+    url "https://www.gov.uk/foreign-travel-advice/france/entry-requirements"
+    collectedAt "2026-12-30T14:26:18.606Z"
+    links (
+      "https://uk.ambafrance.org/Contact-Us-24150"
+    )
+  )
+  GF (
+    url "https://www.gov.uk/foreign-travel-advice/french-guiana/entry-requirements"
+    collectedAt "2026-12-30T14:26:20.162Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  PF (
+    url "https://www.gov.uk/foreign-travel-advice/french-polynesia/entry-requirements"
+    collectedAt "2026-12-30T14:26:19.384Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  GA (
+    url "https://www.gov.uk/foreign-travel-advice/gabon/entry-requirements"
+    collectedAt "2026-12-30T14:26:22.695Z"
+    links ()
+  )
+  GM (
+    url "https://www.gov.uk/foreign-travel-advice/the-gambia/entry-requirements"
+    collectedAt "2026-12-30T14:26:23.672Z"
+    links (
+      "https://gambiahc.org.uk/"
+      "https://gambiahc.org.uk/contact/"
+    )
+  )
+  GE (
+    url "https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements"
+    collectedAt "2026-12-30T14:26:23.224Z"
+    links (
+      "https://uk.mfa.gov.ge/en"
+      "https://new.geoconsul.gov.ge/en"
+      "https://geoconsul.gov.ge/en/entering-georgia"
+    )
+  )
+  DE (
+    url "https://www.gov.uk/foreign-travel-advice/germany/entry-requirements"
+    collectedAt "2026-12-30T14:26:23.225Z"
+    links (
+      "https://uk.diplo.de/uk-en/01/embassy/"
+      "https://uk.diplo.de/uk-en/02/visa/-/2449340"
+    )
+  )
+  GH (
+    url "https://www.gov.uk/foreign-travel-advice/ghana/entry-requirements"
+    collectedAt "2026-12-30T14:26:24.687Z"
+    links (
+      "https://www.ghanahighcommissionuk.com/"
+      "https://evisa.immigration.gov.gh/"
+      "https://gis.gov.gh/"
+      "https://home.gis.gov.gh/gis-forms/"
+    )
+  )
+  GI (
+    url "https://www.gov.uk/foreign-travel-advice/gibraltar/entry-requirements"
+    collectedAt "2026-12-30T14:26:24.201Z"
+    links ()
+  )
+  GR (
+    url "https://www.gov.uk/foreign-travel-advice/greece/entry-requirements"
+    collectedAt "2026-12-30T14:26:24.691Z"
+    links (
+      "https://www.mfa.gr/uk/en/the-embassy"
+      "https://www.mfa.gr/uk/en/visa.html?mission=lon"
+    )
+  )
+  GD (
+    url "https://www.gov.uk/foreign-travel-advice/grenada/entry-requirements"
+    collectedAt "2026-12-30T14:26:26.238Z"
+    links (
+      "https://grenada-highcommission.co.uk/"
+    )
+  )
+  GP (
+    url "https://www.gov.uk/foreign-travel-advice/guadeloupe/entry-requirements"
+    collectedAt "2026-12-30T14:26:25.215Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  GT (
+    url "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements"
+    collectedAt "2026-12-30T14:26:25.397Z"
+    links (
+      "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html"
+    )
+  )
+  GN (
+    url "https://www.gov.uk/foreign-travel-advice/guinea/entry-requirements"
+    collectedAt "2026-12-30T14:26:27.082Z"
+    links (
+      "https://www.paf.gov.gn/visa"
+    )
+  )
+  GW (
+    url "https://www.gov.uk/foreign-travel-advice/guinea-bissau/entry-requirements"
+    collectedAt "2026-12-30T14:26:27.460Z"
+    links ()
+  )
+  GY (
+    url "https://www.gov.uk/foreign-travel-advice/guyana/entry-requirements"
+    collectedAt "2026-12-30T14:26:27.106Z"
+    links (
+      "https://eservices.iss.gov.gy/visitor-visa?new=1"
+    )
+  )
+  HT (
+    url "https://www.gov.uk/foreign-travel-advice/haiti/entry-requirements"
+    collectedAt "2026-12-30T14:26:27.995Z"
+    links ()
+  )
+  HN (
+    url "https://www.gov.uk/foreign-travel-advice/honduras/entry-requirements"
+    collectedAt "2026-12-30T14:26:28.001Z"
+    links (
+      "https://hondurasembassyuk.com/"
+    )
+  )
+  HK (
+    url "https://www.gov.uk/foreign-travel-advice/hong-kong/entry-requirements"
+    collectedAt "2026-12-30T14:26:28.102Z"
+    links (
+      "https://www.fmprc.gov.cn/mfa_eng/wjb_663304/zwjg_665342/"
+      "https://www.immd.gov.hk/eng/contactus/index.html"
+    )
+  )
+  HU (
+    url "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements"
+    collectedAt "2026-12-30T14:26:31.198Z"
+    links (
+      "https://london.mfa.gov.hu/eng"
+    )
+  )
+  IS (
+    url "https://www.gov.uk/foreign-travel-advice/iceland/entry-requirements"
+    collectedAt "2026-12-30T14:26:31.198Z"
+    links (
+      "https://www.government.is/diplomatic-missions/embassy-of-iceland-in-london/"
+      "https://island.is/en/o/directorate-of-immigration"
+    )
+  )
+  IN (
+    url "https://www.gov.uk/foreign-travel-advice/india/entry-requirements"
+    collectedAt "2026-12-30T14:26:31.197Z"
+    links (
+      "https://www.hcilondon.gov.in/"
+      "https://www.hcilondon.gov.in/page/consular-jurisdiction/"
+      "https://boi.gov.in/boi/"
+      "https://indianvisaonline.gov.in/visa/index.html"
+      "https://indianvisaonline.gov.in/evisa/tvoa.html"
+      "https://www.hcilondon.gov.in/page/persons-of-pakistani-origin/"
+      "https://indianvisaonline.gov.in/"
+      "https://boi.gov.in/boi/contents/registration-authority/miscellaneous-services/medical-exigency"
+      "https://boi.gov.in/"
+    )
+  )
+  ID (
+    url "https://www.gov.uk/foreign-travel-advice/indonesia/entry-requirements"
+    collectedAt "2026-12-30T14:26:31.730Z"
+    links (
+      "https://kemlu.go.id/london/en"
+      "https://evisa.imigrasi.go.id/"
+      "https://www.imigrasi.go.id/wna/permohonan-visa-republik-indonesia"
+    )
+  )
+  IR (
+    url "https://www.gov.uk/foreign-travel-advice/iran/entry-requirements"
+    collectedAt "2026-12-30T14:26:32.334Z"
+    links (
+      "https://uk.mfa.gov.ir/en"
+      "https://london.mfa.ir/en"
+    )
+  )
+  IQ (
+    url "https://www.gov.uk/foreign-travel-advice/iraq/entry-requirements"
+    collectedAt "2026-12-30T14:26:31.729Z"
+    links (
+      "https://mofa.gov.iq/london/en/embassy-of-the-republic-of-iraq-in-london/"
+      "https://eservice.evisa.iq/"
+      "https://visit.gov.krd/"
+    )
+  )
+  IE (
+    url "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements"
+    collectedAt "2026-12-30T14:26:33.999Z"
+    links (
+      "https://www.ireland.ie/en/greatbritain/london/"
+    )
+  )
+  IL (
+    url "https://www.gov.uk/foreign-travel-advice/israel/entry-requirements"
+    collectedAt "2026-12-30T14:26:33.696Z"
+    links (
+      "https://embassies.gov.il/london/Pages/default.aspx"
+      "https://israel-entry.piba.gov.il/"
+    )
+  )
+  IT (
+    url "https://www.gov.uk/foreign-travel-advice/italy/entry-requirements"
+    collectedAt "2026-12-30T14:26:34.115Z"
+    links (
+      "https://amblondra.esteri.it/en/"
+      "https://questure.poliziadistato.it/"
+      "https://vistoperitalia.esteri.it/home/en"
+      "https://www.esteri.it/en/servizi-consolari-e-visti/ingressosoggiornoinitalia/condizioni_ingresso/"
+    )
+  )
+  JM (
+    url "https://www.gov.uk/foreign-travel-advice/jamaica/entry-requirements"
+    collectedAt "2026-12-30T14:26:36.307Z"
+    links (
+      "https://www.pica.gov.jm/"
+      "https://enterjamaica.com/"
+    )
+  )
+  JP (
+    url "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements"
+    collectedAt "2026-12-30T14:26:34.643Z"
+    links (
+      "https://www.uk.emb-japan.go.jp/itprtop_en/index.html"
+      "https://www.mofa.go.jp/j_info/visit/visa/long/index.html"
+    )
+  )
+  JO (
+    url "https://www.gov.uk/foreign-travel-advice/jordan/entry-requirements"
+    collectedAt "2026-12-30T14:26:34.643Z"
+    links (
+      "https://www.mfa.gov.jo/en/embassy/London"
+      "https://eservices.moi.gov.jo/MOI_EVISA/faces/Pages/Runnables/login.jsf"
+    )
+  )
+  KZ (
+    url "https://www.gov.uk/foreign-travel-advice/kazakhstan/entry-requirements"
+    collectedAt "2026-12-30T14:26:38.125Z"
+    links (
+      "https://www.gov.kz/memleket/entities/mfa-london?lang=en"
+      "https://www.gov.kz/memleket/entities/mfa/activities/3053?lang=en&parentId=3051"
+      "https://vmp.gov.kz/en/"
+    )
+  )
+  KE (
+    url "https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements"
+    collectedAt "2026-12-30T14:26:38.472Z"
+    links (
+      "https://www.kenyahighcom.org.uk/"
+      "https://immigration.go.ke/"
+    )
+  )
+  KI (
+    url "https://www.gov.uk/foreign-travel-advice/kiribati/entry-requirements"
+    collectedAt "2026-12-30T14:26:38.471Z"
+    links (
+      "https://www.mfa.gov.ki/immigration/"
+    )
+  )
+  XK (
+    url "https://www.gov.uk/foreign-travel-advice/kosovo/entry-requirements"
+    collectedAt "2026-12-30T14:26:39.692Z"
+    links ()
+  )
+  KW (
+    url "https://www.gov.uk/foreign-travel-advice/kuwait/entry-requirements"
+    collectedAt "2026-12-30T14:26:39.099Z"
+    links (
+      "https://www.e.gov.kw/sites/kgoenglish/Pages/Visitors/Visitors.aspx"
+    )
+  )
+  KG (
+    url "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/entry-requirements"
+    collectedAt "2026-12-30T14:26:39.696Z"
+    links (
+      "https://mfa.gov.kg/en/dm/vb"
+      "https://evisa.e-gov.kg/get_information.php?lng=en"
+      "https://www.evisa.e-gov.kg/"
+    )
+  )
+  LA (
+    url "https://www.gov.uk/foreign-travel-advice/laos/entry-requirements"
+    collectedAt "2026-12-30T14:26:40.958Z"
+    links (
+      "https://www.facebook.com/LaoEmbassyLondon/"
+      "https://immigration.gov.la/en/home"
+      "https://laoevisa.gov.la/index"
+      "https://immigration.gov.la/en/checkpoints/category/category/?limit=12&offset=0&category=international-border-checkpoint"
+      "https://immigration.gov.la/en/services/1"
+    )
+  )
+  LV (
+    url "https://www.gov.uk/foreign-travel-advice/latvia/entry-requirements"
+    collectedAt "2026-12-30T14:26:40.228Z"
+    links (
+      "https://www2.mfa.gov.lv/en/london"
+      "https://www.mfa.gov.lv/en/article/road-traffic-safety-directorate-informs-vehicles-registered-third-country-will-have-be-declared-use-road-traffic-latvia-1-january-2025"
+      "https://www.mfa.gov.lv/en/article/eu-sanctions-against-belarus-significantly-limit-opportunities-circumventing-sanctions-against-russia"
+    )
+  )
+  LB (
+    url "https://www.gov.uk/foreign-travel-advice/lebanon/entry-requirements"
+    collectedAt "2026-12-30T14:26:40.960Z"
+    links (
+      "https://www.lebanon-embassy.org/"
+    )
+  )
+  LS (
+    url "https://www.gov.uk/foreign-travel-advice/lesotho/entry-requirements"
+    collectedAt "2026-12-30T14:26:41.831Z"
+    links (
+      "https://www.gov.ls/directory/high-commission-of-the-kingdom-of-lesotho-great-britain/"
+    )
+  )
+  LR (
+    url "https://www.gov.uk/foreign-travel-advice/liberia/entry-requirements"
+    collectedAt "2026-12-30T14:26:41.830Z"
+    links (
+      "https://www.embassyofliberia.co.uk/"
+      "https://www.embassyofliberia.co.uk/consular-services/visa-application/"
+      "https://lis.gov.lr/service"
+    )
+  )
+  LY (
+    url "https://www.gov.uk/foreign-travel-advice/libya/entry-requirements"
+    collectedAt "2026-12-30T14:26:41.482Z"
+    links ()
+  )
+  LI (
+    url "https://www.gov.uk/foreign-travel-advice/liechtenstein/entry-requirements"
+    collectedAt "2026-12-30T14:26:42.769Z"
+    links (
+      "https://www.eda.admin.ch/countries/united-kingdom/en/home.html"
+      "https://www.llv.li/de/privatpersonen/migration-und-integration/einwanderung/visum"
+    )
+  )
+  LT (
+    url "https://www.gov.uk/foreign-travel-advice/lithuania/entry-requirements"
+    collectedAt "2026-12-30T14:26:42.587Z"
+    links (
+      "https://uk.mfa.lt/uk/en/"
+    )
+  )
+  LU (
+    url "https://www.gov.uk/foreign-travel-advice/luxembourg/entry-requirements"
+    collectedAt "2026-12-30T14:26:43.928Z"
+    links (
+      "https://londres.mae.lu/en/service_citoyens.html"
+    )
+  )
+  MO (
+    url "https://www.gov.uk/foreign-travel-advice/macao/entry-requirements"
+    collectedAt "2026-12-30T14:26:45.325Z"
+    links (
+      "https://www.macaotourism.gov.mo/en/travelessential/before-you-travel/entry-requirements"
+    )
+  )
+  MG (
+    url "https://www.gov.uk/foreign-travel-advice/madagascar/entry-requirements"
+    collectedAt "2026-12-30T14:26:45.326Z"
+    links (
+      "https://www.mdg-london.org/"
+    )
+  )
+  MW (
+    url "https://www.gov.uk/foreign-travel-advice/malawi/entry-requirements"
+    collectedAt "2026-12-30T14:26:44.452Z"
+    links (
+      "https://www.immigration.gov.mw/"
+    )
+  )
+  MY (
+    url "https://www.gov.uk/foreign-travel-advice/malaysia/entry-requirements"
+    collectedAt "2026-12-30T14:26:46.377Z"
+    links (
+      "https://www.kln.gov.my/web/gbr_london/"
+      "https://imigresen-online.imi.gov.my/mdac/main"
+    )
+  )
+  MV (
+    url "https://www.gov.uk/foreign-travel-advice/maldives/entry-requirements"
+    collectedAt "2026-12-30T14:26:45.847Z"
+    links (
+      "https://www.immigration.gov.mv/work-visa/"
+    )
+  )
+  ML (
+    url "https://www.gov.uk/foreign-travel-advice/mali/entry-requirements"
+    collectedAt "2026-12-30T14:26:46.797Z"
+    links (
+      "https://www.amba-mali.be/"
+      "https://diplomatiemdc.gouv.ml/vitrine/"
+    )
+  )
+  MT (
+    url "https://www.gov.uk/foreign-travel-advice/malta/entry-requirements"
+    collectedAt "2026-12-30T14:26:47.322Z"
+    links (
+      "https://foreigncms.gov.mt/en/Embassies/Hc_London/Pages/The-High-Commission.aspx"
+      "https://foreigncms.gov.mt/en/Embassies/Hc_London/Pages/Visa-Advice-for-Foreign-Nationals.aspx"
+      "https://identita.gov.mt/central-visa-unit-main-page/"
+    )
+  )
+  MH (
+    url "https://www.gov.uk/foreign-travel-advice/marshall-islands/entry-requirements"
+    collectedAt "2026-12-30T14:26:47.321Z"
+    links ()
+  )
+  MQ (
+    url "https://www.gov.uk/foreign-travel-advice/martinique/entry-requirements"
+    collectedAt "2026-12-30T14:26:48.022Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  MR (
+    url "https://www.gov.uk/foreign-travel-advice/mauritania/entry-requirements"
+    collectedAt "2026-12-30T14:26:50.059Z"
+    links (
+      "https://www.mauritania-embassy.uk/"
+      "https://anrpts.gov.mr/visa/requestvisa"
+    )
+  )
+  MU (
+    url "https://www.gov.uk/foreign-travel-advice/mauritius/entry-requirements"
+    collectedAt "2026-12-30T14:26:48.559Z"
+    links (
+      "https://mauritius-london.govmu.org/Pages/index.aspx"
+    )
+  )
+  YT (
+    url "https://www.gov.uk/foreign-travel-advice/mayotte/entry-requirements"
+    collectedAt "2026-12-30T14:26:48.551Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-unis"
+    )
+  )
+  MX (
+    url "https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements"
+    collectedAt "2026-12-30T14:26:50.961Z"
+    links (
+      "https://embamex.sre.gob.mx/reinounido/index.php/es/"
+      "https://www.inm.gob.mx/fmme/publico/en/solicitud.html"
+      "https://consulmex.sre.gob.mx/reinounido/index.php/es/extranjeros/visas"
+      "https://www.gob.mx/sre/acciones-y-programas/visas-para-extranjeros-8036"
+      "https://uk.usembassy.gov/visas/"
+      "https://embamex.sre.gob.mx/reinounido/index.php/en/"
+    )
+  )
+  FM (
+    url "https://www.gov.uk/foreign-travel-advice/federated-states-of-micronesia/entry-requirements"
+    collectedAt "2026-12-30T14:26:50.960Z"
+    links (
+      "https://visit-micronesia.fm/government-office/"
+    )
+  )
+  MD (
+    url "https://www.gov.uk/foreign-travel-advice/moldova/entry-requirements"
+    collectedAt "2026-12-30T14:26:50.885Z"
+    links (
+      "https://regatulunit.mfa.gov.md/en"
+      "https://mfa.gov.md/en/content/residence-and-work-permits"
+    )
+  )
+  MC (
+    url "https://www.gov.uk/foreign-travel-advice/monaco/entry-requirements"
+    collectedAt "2026-12-30T14:26:53.321Z"
+    links (
+      "https://embassy-to-uk.gouv.mc/en"
+      "https://monservicepublic.gouv.mc/en/themes/nationality-and-residency/residency/residents/residence-permit-and-travel"
+    )
+  )
+  MN (
+    url "https://www.gov.uk/foreign-travel-advice/mongolia/entry-requirements"
+    collectedAt "2026-12-30T14:26:51.832Z"
+    links (
+      "https://embassyofmongolia.co.uk/?lang=en"
+      "https://immigration.gov.mn/en/"
+    )
+  )
+  ME (
+    url "https://www.gov.uk/foreign-travel-advice/montenegro/entry-requirements"
+    collectedAt "2026-12-30T14:26:51.896Z"
+    links (
+      "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/united-kingdom-of-great-britain-and-northern-ireland"
+    )
+  )
+  MS (
+    url "https://www.gov.uk/foreign-travel-advice/montserrat/entry-requirements"
+    collectedAt "2026-12-30T14:26:53.846Z"
+    links (
+      "https://www.bing.com/ck/a?!&&p=7a38349244a9b3c5f047ee21bf4baad5511efcbc2762fa24e83f1d7eb7528c28JmltdHM9MTc3MzEwMDgwMA&ptn=3&ver=2&hsh=4&fclid=0978cef6-6916-60a4-3274-d89e68286169&u=a1aHR0cHM6Ly93d3cudHJhdmVsbW9udHNlcnJhdC5nb3YubXMv&ntb=1"
+    )
+  )
+  MA (
+    url "https://www.gov.uk/foreign-travel-advice/morocco/entry-requirements"
+    collectedAt "2026-12-30T14:26:53.848Z"
+    links (
+      "https://www.consulat.ma/en"
+    )
+  )
+  MZ (
+    url "https://www.gov.uk/foreign-travel-advice/mozambique/entry-requirements"
+    collectedAt "2026-12-30T14:26:53.952Z"
+    links (
+      "https://www.mozambiquehighcommission.org.uk/"
+      "https://evisa.gov.mz/"
+    )
+  )
+  MM (
+    url "https://www.gov.uk/foreign-travel-advice/myanmar/entry-requirements"
+    collectedAt "2026-12-30T14:26:54.475Z"
+    links (
+      "https://londonmyanmarembassy.com/"
+      "https://evisa.moip.gov.mm/"
+    )
+  )
+  NA (
+    url "https://www.gov.uk/foreign-travel-advice/namibia/entry-requirements"
+    collectedAt "2026-12-30T14:26:54.488Z"
+    links (
+      "https://www.namibiahc.org.uk/"
+      "https://eservices.mhaiss.gov.na/visaonarrival"
+      "https://www.namibiahc.org.uk/services-for-foreign-nationals.php"
+    )
+  )
+  NR (
+    url "https://www.gov.uk/foreign-travel-advice/naoero/entry-requirements"
+    collectedAt "2026-12-30T14:26:55.174Z"
+    links (
+      "https://www.nauru.gov.nr/"
+    )
+  )
+  NP (
+    url "https://www.gov.uk/foreign-travel-advice/nepal/entry-requirements"
+    collectedAt "2026-12-30T14:26:55.700Z"
+    links (
+      "https://uk.nepalembassy.gov.np/"
+      "https://nepaliport.immigration.gov.np/"
+      "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa"
+      "https://nepaliport.immigration.gov.np/onlinevisa-mission/application"
+      "https://www.immigration.gov.np/"
+    )
+  )
+  NL (
+    url "https://www.gov.uk/foreign-travel-advice/netherlands/entry-requirements"
+    collectedAt "2026-12-30T14:26:55.702Z"
+    links (
+      "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/united-kingdom/embassy-london"
+    )
+  )
+  NC (
+    url "https://www.gov.uk/foreign-travel-advice/new-caledonia/entry-requirements"
+    collectedAt "2026-12-30T14:26:56.393Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  NZ (
+    url "https://www.gov.uk/foreign-travel-advice/new-zealand/entry-requirements"
+    collectedAt "2026-12-30T14:26:56.935Z"
+    links (
+      "https://www.mfat.govt.nz/en/countries-and-regions/europe/united-kingdom/new-zealand-high-commission/"
+      "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/visa-waiver"
+      "https://www.immigration.govt.nz/new-zealand-visas"
+      "https://www.immigration.govt.nz/about-us/our-online-systems/visa-verification-service"
+      "https://www.immigration.govt.nz/new-zealand-visas/already-have-a-visa/my-situation-has-changed"
+    )
+  )
+  NI (
+    url "https://www.gov.uk/foreign-travel-advice/nicaragua/entry-requirements"
+    collectedAt "2026-12-30T14:26:56.936Z"
+    links (
+      "https://www.facebook.com/embaniclondon/"
+    )
+  )
+  NE (
+    url "https://www.gov.uk/foreign-travel-advice/niger/entry-requirements"
+    collectedAt "2026-12-30T14:26:56.932Z"
+    links (
+      "https://nigerconsulate.org.uk/"
+      "https://www.ambassade-niger-geneve.net/visas.html"
+    )
+  )
+  NG (
+    url "https://www.gov.uk/foreign-travel-advice/nigeria/entry-requirements"
+    collectedAt "2026-12-30T14:26:57.466Z"
+    links (
+      "https://portal.immigration.gov.ng/"
+    )
+  )
+  KP (
+    url "https://www.gov.uk/foreign-travel-advice/north-korea/entry-requirements"
+    collectedAt "2026-12-30T14:26:57.462Z"
+    links ()
+  )
+  MK (
+    url "https://www.gov.uk/foreign-travel-advice/north-macedonia/entry-requirements"
+    collectedAt "2026-12-30T14:26:57.564Z"
+    links (
+      "https://london.mfa.gov.mk/en"
+    )
+  )
+  NO (
+    url "https://www.gov.uk/foreign-travel-advice/norway/entry-requirements"
+    collectedAt "2026-12-30T14:26:58.930Z"
+    links (
+      "https://www.norway.no/en/uk"
+      "https://www.norway.no/en/uk/services-info/visitors-visa-res-permit/"
+    )
+  )
+  OM (
+    url "https://www.gov.uk/foreign-travel-advice/oman/entry-requirements"
+    collectedAt "2026-12-30T14:26:58.937Z"
+    links (
+      "https://www.fm.gov.om/london/"
+      "https://evisa.rop.gov.om/"
+    )
+  )
+  PK (
+    url "https://www.gov.uk/foreign-travel-advice/pakistan/entry-requirements"
+    collectedAt "2026-12-30T14:26:58.938Z"
+    links (
+      "https://www.phclondon.org/contactus"
+      "https://visa.nadra.gov.pk/visa-categories/"
+    )
+  )
+  PW (
+    url "https://www.gov.uk/foreign-travel-advice/palau/entry-requirements"
+    collectedAt "2026-12-30T14:27:00.160Z"
+    links (
+      "https://palauconsulate.org.uk/"
+    )
+  )
+  PS (
+    url "https://www.gov.uk/foreign-travel-advice/palestine/entry-requirements"
+    collectedAt "2026-12-30T14:27:00.508Z"
+    links (
+      "https://embassies.gov.il/london/Pages/default.aspx"
+      "https://israel-entry.piba.gov.il/"
+    )
+  )
+  PA (
+    url "https://www.gov.uk/foreign-travel-advice/panama/entry-requirements"
+    collectedAt "2026-12-30T14:26:59.471Z"
+    links (
+      "https://www.panamaembassy.co.uk/"
+      "https://panamaembassy.co.uk/"
+    )
+  )
+  PG (
+    url "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/entry-requirements"
+    collectedAt "2026-12-30T14:27:01.039Z"
+    links (
+      "https://www.pnghighcomm.org.uk/"
+      "https://ica.gov.pg/"
+    )
+  )
+  PY (
+    url "https://www.gov.uk/foreign-travel-advice/paraguay/entry-requirements"
+    collectedAt "2026-12-30T14:27:01.214Z"
+    links (
+      "https://www.mre.gov.py/embapar-reino-unido/"
+      "https://migraciones.gov.py/entrada-y-salida-del-pais/"
+      "https://www.mre.gov.py/index.php/tramites/visas/consultas-sobre-visas-de-entrada-al-paraguay"
+      "https://www.migraciones.gov.py/index.php/tramites/ingreso-y-salida-del-pais/requerimientos-migratorios-de-ingreso-y-salida-del-paraguay-de-menores"
+    )
+  )
+  PE (
+    url "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements"
+    collectedAt "2026-12-30T14:27:01.140Z"
+    links (
+      "https://www.gob.pe/migraciones"
+    )
+  )
+  PH (
+    url "https://www.gov.uk/foreign-travel-advice/philippines/entry-requirements"
+    collectedAt "2026-12-30T14:27:02.353Z"
+    links (
+      "https://londonpe.dfa.gov.ph/"
+    )
+  )
+  PN (
+    url "https://www.gov.uk/foreign-travel-advice/pitcairn-island/entry-requirements"
+    collectedAt "2026-12-30T14:27:02.450Z"
+    links (
+      "https://www.visitpitcairn.pn/visa-legal"
+      "https://www.immigration.pn/contact"
+      "https://www.immigration.pn/"
+    )
+  )
+  PL (
+    url "https://www.gov.uk/foreign-travel-advice/poland/entry-requirements"
+    collectedAt "2026-12-30T14:27:02.352Z"
+    links (
+      "https://www.gov.pl/web/unitedkingdom/embassy-london"
+    )
+  )
+  PT (
+    url "https://www.gov.uk/foreign-travel-advice/portugal/entry-requirements"
+    collectedAt "2026-12-30T14:27:03.783Z"
+    links (
+      "https://londres.embaixadaportugal.mne.gov.pt/en/the-embassy/contacts/embassy"
+    )
+  )
+  QA (
+    url "https://www.gov.uk/foreign-travel-advice/qatar/entry-requirements"
+    collectedAt "2026-12-30T14:27:03.293Z"
+    links (
+      "https://london.embassy.qa/en/"
+    )
+  )
+  RE (
+    url "https://www.gov.uk/foreign-travel-advice/reunion/entry-requirements"
+    collectedAt "2026-12-30T14:27:03.292Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  RO (
+    url "https://www.gov.uk/foreign-travel-advice/romania/entry-requirements"
+    collectedAt "2026-12-30T14:27:04.660Z"
+    links (
+      "https://londra.mae.ro/en/node/397"
+    )
+  )
+  RU (
+    url "https://www.gov.uk/foreign-travel-advice/russia/entry-requirements"
+    collectedAt "2026-12-30T14:27:04.309Z"
+    links (
+      "https://london.mid.ru/en/contact/"
+      "https://london.mid.ru/en/"
+      "https://russia-visacentre.com/en/visa/united-kingdom/russia"
+      "https://russia-visacentre.com/en/visa/united-kingdom/russia/visa-types/family-members-of-the-russian-citizens-visa"
+      "https://mfa.gov.by/en/press/news_mfa/e90f53f504e4694f.html"
+    )
+  )
+  RW (
+    url "https://www.gov.uk/foreign-travel-advice/rwanda/entry-requirements"
+    collectedAt "2026-12-30T14:27:04.313Z"
+    links (
+      "https://www.migration.gov.rw/our-services/visa-issued-under-special-arrangement"
+      "https://www.rwandainuk.gov.rw/services/service-details/visa-application"
+    )
+  )
+  WS (
+    url "https://www.gov.uk/foreign-travel-advice/samoa/entry-requirements"
+    collectedAt "2026-12-30T14:27:05.193Z"
+    links (
+      "https://samoaembassybelgium.com/visa-consular-services/"
+    )
+  )
+  SM (
+    url "https://www.gov.uk/foreign-travel-advice/san-marino/entry-requirements"
+    collectedAt "2026-12-30T14:27:05.199Z"
+    links (
+      "https://www.consolatosanmarino.uk/en/"
+      "https://www.consolatosanmarino.uk/en/uk-citizens/"
+      "https://www.esteri.sm/pub1/EsteriSM/en/Servizi-per-utenza/Informazioni-per-chi-visita-SMR.html"
+    )
+  )
+  ST (
+    url "https://www.gov.uk/foreign-travel-advice/sao-tome-and-principe/entry-requirements"
+    collectedAt "2026-12-30T14:27:05.192Z"
+    links (
+      "https://www.government.nl/topics/embassies-consulates-and-other-representations/overview-countries-and-regions/sao-tome-and-principe/embassy-of-the-democratic-republic-of-sao-tome-and-principe-brussel"
+    )
+  )
+  SA (
+    url "https://www.gov.uk/foreign-travel-advice/saudi-arabia/entry-requirements"
+    collectedAt "2026-12-30T14:27:06.029Z"
+    links (
+      "https://embassies.mofa.gov.sa/sites/uk/EN/Pages/default.aspx"
+      "https://visa.visitsaudi.com/"
+      "https://visa.mofa.gov.sa/"
+    )
+  )
+  SN (
+    url "https://www.gov.uk/foreign-travel-advice/senegal/entry-requirements"
+    collectedAt "2026-12-30T14:27:06.028Z"
+    links (
+      "https://senegal-embassy.uk/"
+    )
+  )
+  RS (
+    url "https://www.gov.uk/foreign-travel-advice/serbia/entry-requirements"
+    collectedAt "2026-12-30T14:27:05.721Z"
+    links ()
+  )
+  SC (
+    url "https://www.gov.uk/foreign-travel-advice/seychelles/entry-requirements"
+    collectedAt "2026-12-30T14:27:06.552Z"
+    links (
+      "https://mfa.gov.sc/seychelles-representation-abroad-diplomatic-missions-united-kingdom-northern-ireland/"
+    )
+  )
+  SL (
+    url "https://www.gov.uk/foreign-travel-advice/sierra-leone/entry-requirements"
+    collectedAt "2026-12-30T14:27:06.553Z"
+    links (
+      "https://www.slhc-uk.org/?page_id=60"
+    )
+  )
+  SG (
+    url "https://www.gov.uk/foreign-travel-advice/singapore/entry-requirements"
+    collectedAt "2026-12-30T14:27:07.078Z"
+    links (
+      "https://www.mfa.gov.sg/london"
+      "https://www.ica.gov.sg/"
+    )
+  )
+  SX (
+    url "https://www.gov.uk/foreign-travel-advice/sint-maarten/entry-requirements"
+    collectedAt "2026-12-30T14:27:07.599Z"
+    links (
+      "https://www.netherlandsandyou.nl/web/united-kingdom/about-us/contact-embassy-london"
+      "https://www.netherlandsworldwide.nl/caribbean-visa"
+    )
+  )
+  SK (
+    url "https://www.gov.uk/foreign-travel-advice/slovakia/entry-requirements"
+    collectedAt "2026-12-30T14:27:07.705Z"
+    links (
+      "https://www.mzv.sk/londyn-en"
+      "https://www.minv.sk/?residencies"
+    )
+  )
+  SI (
+    url "https://www.gov.uk/foreign-travel-advice/slovenia/entry-requirements"
+    collectedAt "2026-12-30T14:27:08.475Z"
+    links (
+      "https://www.gov.si/en/representations/embassy-london/"
+      "https://www.gov.si/en/representations/embassy-london/visa-information-of-the-embassy-london/"
+    )
+  )
+  SB (
+    url "https://www.gov.uk/foreign-travel-advice/solomon-islands/entry-requirements"
+    collectedAt "2026-12-30T14:27:09.002Z"
+    links (
+      "https://solomonislandsembassy.com/"
+      "https://immigration.gov.sb/visas/"
+    )
+  )
+  SO (
+    url "https://www.gov.uk/foreign-travel-advice/somalia/entry-requirements"
+    collectedAt "2026-12-30T14:27:09.001Z"
+    links (
+      "https://etas.gov.so/"
+    )
+  )
+  ZA (
+    url "https://www.gov.uk/foreign-travel-advice/south-africa/entry-requirements"
+    collectedAt "2026-12-30T14:27:09.176Z"
+    links (
+      "https://dirco.gov.za/uk/"
+      "https://www.dha.gov.za/index.php/immigration-services/types-of-visas"
+    )
+  )
+  GS (
+    url "https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands/entry-requirements"
+    collectedAt "2026-12-30T14:27:09.698Z"
+    links ()
+  )
+  KR (
+    url "https://www.gov.uk/foreign-travel-advice/south-korea/entry-requirements"
+    collectedAt "2026-12-30T14:27:09.812Z"
+    links (
+      "https://overseas.mofa.go.kr/gb-en/index.do"
+      "https://www.visa.go.kr/openPage.do?MENU_ID=10101&LANG_TYPE=EN"
+    )
+  )
+  SS (
+    url "https://www.gov.uk/foreign-travel-advice/south-sudan/entry-requirements"
+    collectedAt "2026-12-30T14:27:09.698Z"
+    links (
+      "https://embrss.org.uk/"
+      "https://evisa.gov.ss/"
+      "https://embrss.org.uk/immigration-and-passports/visa-information-requirements"
+    )
+  )
+  ES (
+    url "https://www.gov.uk/foreign-travel-advice/spain/entry-requirements"
+    collectedAt "2026-12-30T14:27:10.987Z"
+    links (
+      "https://www.exteriores.gob.es/Embajadas/londres/en/Paginas/index.aspx"
+      "https://sede.policia.gob.es/portalCiudadano/_en/tramites_extranjeria_tramite_prorrogaestancia_cortaduracion.php#"
+    )
+  )
+  LK (
+    url "https://www.gov.uk/foreign-travel-advice/sri-lanka/entry-requirements"
+    collectedAt "2026-12-30T14:27:10.986Z"
+    links (
+      "https://srilankahc.uk/"
+      "https://eservices.immigration.gov.lk/vs/home.php"
+      "https://www.immigration.gov.lk/index_e.php"
+    )
+  )
+  BL (
+    url "https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy/entry-requirements"
+    collectedAt "2026-12-30T14:27:10.985Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  MF (
+    url "https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy/entry-requirements"
+    collectedAt "2026-12-30T14:27:10.985Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  SH (
+    url "https://www.gov.uk/foreign-travel-advice/st-helena-ascension-and-tristan-da-cunha/entry-requirements"
+    collectedAt "2026-12-30T14:27:11.512Z"
+    links (
+      "https://www.ascension-visas.com/apply"
+      "https://www.ascension-visas.com/contact-us"
+    )
+  )
+  KN (
+    url "https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis/entry-requirements"
+    collectedAt "2026-12-30T14:27:12.382Z"
+    links (
+      "https://www.stkittsnevishcuk.gov.kn/"
+      "https://www.facebook.com/p/St-Kitts-Nevis-Immigration-Department-100064749728765/"
+      "https://www.knatravelform.kn/"
+    )
+  )
+  LC (
+    url "https://www.gov.uk/foreign-travel-advice/st-lucia/entry-requirements"
+    collectedAt "2026-12-30T14:27:12.383Z"
+    links (
+      "https://www.govt.lc/ministries/external-affairs-international-trade-and-civil-aviation/high-commission-for-saint-lucia"
+      "https://www.stlucia.org/en_UK/entry/"
+    )
+  )
+  PM (
+    url "https://www.gov.uk/foreign-travel-advice/st-pierre-and-miquelon/entry-requirements"
+    collectedAt "2026-12-30T14:27:13.252Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-unis"
+    )
+  )
+  VC (
+    url "https://www.gov.uk/foreign-travel-advice/st-vincent-and-the-grenadines/entry-requirements"
+    collectedAt "2026-12-30T14:27:12.907Z"
+    links (
+      "https://www.svghighcom.co.uk/site/Home.html"
+      "https://security.gov.vc/security/index.php?option=com_content&view=article&id=56&Itemid=112"
+    )
+  )
+  SD (
+    url "https://www.gov.uk/foreign-travel-advice/sudan/entry-requirements"
+    collectedAt "2026-12-30T14:27:12.907Z"
+    links (
+      "https://www.sudanembassy.org.uk/"
+      "https://www.sudanembassy.org.uk/visa-service/"
+    )
+  )
+  SR (
+    url "https://www.gov.uk/foreign-travel-advice/suriname/entry-requirements"
+    collectedAt "2026-12-30T14:27:13.774Z"
+    links (
+      "https://icf.sr/"
+    )
+  )
+  SE (
+    url "https://www.gov.uk/foreign-travel-advice/sweden/entry-requirements"
+    collectedAt "2026-12-30T14:27:14.997Z"
+    links (
+      "https://www.swedenabroad.se/en/embassies/united-kingdom-london/"
+    )
+  )
+  CH (
+    url "https://www.gov.uk/foreign-travel-advice/switzerland/entry-requirements"
+    collectedAt "2026-12-30T14:27:13.781Z"
+    links (
+      "https://www.eda.admin.ch/london"
+    )
+  )
+  SY (
+    url "https://www.gov.uk/foreign-travel-advice/syria/entry-requirements"
+    collectedAt "2026-12-30T14:27:15.517Z"
+    links ()
+  )
+  TW (
+    url "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements"
+    collectedAt "2026-12-30T14:27:15.524Z"
+    links (
+      "https://www.immigration.gov.tw/5475/"
+      "https://twac.immigration.gov.tw/faq"
+      "https://www.boca.gov.tw/cp-149-4486-7785a-2.html"
+      "https://www.roc-taiwan.org/ukedi_en/post/711.html"
+      "https://www.immigration.gov.tw/5475/5478/141386/127061/127076/"
+    )
+  )
+  TJ (
+    url "https://www.gov.uk/foreign-travel-advice/tajikistan/entry-requirements"
+    collectedAt "2026-12-30T14:27:15.525Z"
+    links (
+      "https://mfa.tj/en/london/contacts"
+      "https://consular.tj/"
+      "https://www.evisa.tj/index.evisa.html"
+      "https://old.consular.tj/visa.aspx"
+      "https://mfa.tj/en/london"
+      "https://old.consular.tj/Default_en.aspx"
+    )
+  )
+  TZ (
+    url "https://www.gov.uk/foreign-travel-advice/tanzania/entry-requirements"
+    collectedAt "2026-12-30T14:27:16.692Z"
+    links (
+      "https://uk.tzembassy.go.tz/contacts"
+      "https://visa.immigration.go.tz/guidelines"
+      "https://visa.immigration.go.tz/"
+    )
+  )
+  TH (
+    url "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements"
+    collectedAt "2026-12-30T14:27:16.693Z"
+    links (
+      "https://london.thaiembassy.org/en/index"
+    )
+  )
+  TL (
+    url "https://www.gov.uk/foreign-travel-advice/timor-leste/entry-requirements"
+    collectedAt "2026-12-30T14:27:16.692Z"
+    links (
+      "https://www.facebook.com/TimorLesteEmbassyUK/"
+      "https://www.migracao.gov.tl/html/sub0301.php"
+    )
+  )
+  TG (
+    url "https://www.gov.uk/foreign-travel-advice/togo/entry-requirements"
+    collectedAt "2026-12-30T14:27:17.218Z"
+    links (
+      "https://togohclondon.org/"
+      "https://voyage.gouv.tg/"
+    )
+  )
+  TO (
+    url "https://www.gov.uk/foreign-travel-advice/tonga/entry-requirements"
+    collectedAt "2026-12-30T14:27:18.090Z"
+    links (
+      "https://www.revenue.gov.to/immigration-and-general-services"
+    )
+  )
+  TT (
+    url "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/entry-requirements"
+    collectedAt "2026-12-30T14:27:17.216Z"
+    links (
+      "https://foreign.gov.tt/missions-consuls/tt-missions-abroad/diplomatic-missions/high-commission-london-united-kingdom/"
+      "https://nationalsecurity.gov.tt/divisions/immigrationdivision/"
+      "https://nationalsecurity.gov.tt/faq/how-to-apply-for-an-extension-of-stay-in-trinidad-and-tobago/"
+      "https://travel.gov.tt/en"
+    )
+  )
+  TN (
+    url "https://www.gov.uk/foreign-travel-advice/tunisia/entry-requirements"
+    collectedAt "2026-12-30T14:27:19.490Z"
+    links (
+      "https://consular.website/"
+    )
+  )
+  TR (
+    url "https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements"
+    collectedAt "2026-12-30T14:27:18.718Z"
+    links (
+      "https://london-emb.mfa.gov.tr/Mission"
+      "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa"
+    )
+  )
+  TM (
+    url "https://www.gov.uk/foreign-travel-advice/turkmenistan/entry-requirements"
+    collectedAt "2026-12-30T14:27:18.613Z"
+    links (
+      "https://uk.tmembassy.gov.tm/en"
+      "https://uk.tmembassy.gov.tm/en/consular-services/visa-info"
+      "https://uk.tmembassy.gov.tm/en/"
+    )
+  )
+  TC (
+    url "https://www.gov.uk/foreign-travel-advice/turks-and-caicos-islands/entry-requirements"
+    collectedAt "2026-12-30T14:27:20.012Z"
+    links ()
+  )
+  TV (
+    url "https://www.gov.uk/foreign-travel-advice/tuvalu/entry-requirements"
+    collectedAt "2026-12-30T14:27:20.708Z"
+    links ()
+  )
+  UG (
+    url "https://www.gov.uk/foreign-travel-advice/uganda/entry-requirements"
+    collectedAt "2026-12-30T14:27:20.015Z"
+    links (
+      "https://www.london.mofa.go.ug/"
+      "https://visas.immigration.go.ug/#/help/visa"
+      "https://visas.immigration.go.ug/#/apply"
+      "https://www.immigration.go.ug/services/east-african-tourist-visa"
+    )
+  )
+  UA (
+    url "https://www.gov.uk/foreign-travel-advice/ukraine/entry-requirements"
+    collectedAt "2026-12-30T14:27:21.232Z"
+    links (
+      "https://mfa.gov.ua/en/embassies/velika-britaniya"
+      "https://dpsu.gov.ua/en/poryadok-zapovnennya-immigracijnoyi-kartki"
+      "https://uk.mfa.gov.ua/en/consular-issues/4409-visa-requirements-for-foreigners-entering-ukraine"
+      "https://edinburgh.mfa.gov.ua/en"
+    )
+  )
+  AE (
+    url "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/entry-requirements"
+    collectedAt "2026-12-30T14:27:21.235Z"
+    links (
+      "https://www.mofa.gov.ae/en/missions/london"
+      "https://www.mofaic.gov.ae/en/missions/london"
+    )
+  )
+  US (
+    url "https://www.gov.uk/foreign-travel-advice/usa/entry-requirements"
+    collectedAt "2026-12-30T14:27:21.239Z"
+    links (
+      "https://uk.usembassy.gov/"
+      "https://uk.usembassy.gov/visas/"
+      "https://travel.state.gov/content/travel/en/us-visas.html"
+      "https://uk.usembassy.gov/embassy-consulates/"
+      "https://uk.usembassy.gov/visas/u-s-visa-and-travel-faqs/"
+    )
+  )
+  UY (
+    url "https://www.gov.uk/foreign-travel-advice/uruguay/entry-requirements"
+    collectedAt "2026-12-30T14:27:22.117Z"
+    links (
+      "https://mapaconsular.mrree.gub.uy/index.php?option=com_zoo&task=item&item_id=250"
+    )
+  )
+  UZ (
+    url "https://www.gov.uk/foreign-travel-advice/uzbekistan/entry-requirements"
+    collectedAt "2026-12-30T14:27:21.759Z"
+    links (
+      "https://www.uzembassy.uk/"
+    )
+  )
+  VU (
+    url "https://www.gov.uk/foreign-travel-advice/vanuatu/entry-requirements"
+    collectedAt "2026-12-30T14:27:21.763Z"
+    links (
+      "https://immigration.gov.vu/index.php"
+      "https://immigration.gov.vu/"
+    )
+  )
+  VE (
+    url "https://www.gov.uk/foreign-travel-advice/venezuela/entry-requirements"
+    collectedAt "2026-12-30T14:27:22.661Z"
+    links (
+      "https://mppre.gob.ve/en/venezuelan-embassies-in-the-world/"
+      "https://mppre.gob.ve/embajadas"
+      "https://mppre.gob.ve/embajadas/"
+    )
+  )
+  VN (
+    url "https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements"
+    collectedAt "2026-12-30T14:27:22.663Z"
+    links (
+      "https://vietnamembassy.org.uk/"
+      "https://vietnamembassy.org.uk/consular-services/visa/"
+      "https://evisa.xuatnhapcanh.gov.vn/vi_VN/web/guest/trang-chu-ttdt"
+      "https://xuatnhapcanh.gov.vn/"
+      "https://xuatnhapcanh.gov.vn/en"
+    )
+  )
+  WF (
+    url "https://www.gov.uk/foreign-travel-advice/wallis-and-futuna/entry-requirements"
+    collectedAt "2026-12-30T14:27:22.654Z"
+    links (
+      "https://uk.ambafrance.org/-Consulate-in-London-"
+      "https://france-visas.gouv.fr/en/royaume-uni"
+    )
+  )
+  EH (
+    url "https://www.gov.uk/foreign-travel-advice/western-sahara/entry-requirements"
+    collectedAt "2026-12-30T14:27:23.429Z"
+    links (
+      "https://www.consulat.ma/en"
+    )
+  )
+  YE (
+    url "https://www.gov.uk/foreign-travel-advice/yemen/entry-requirements"
+    collectedAt "2026-12-30T14:27:23.424Z"
+    links (
+      "https://www.yemenembassy.co.uk/"
+      "https://www.yemenembassy.co.uk/visa"
+    )
+  )
+  ZM (
+    url "https://www.gov.uk/foreign-travel-advice/zambia/entry-requirements"
+    collectedAt "2026-12-30T14:27:23.425Z"
+    links (
+      "https://www.facebook.com/zhclondon/"
+      "https://www.zambiaimmigration.gov.zm/"
+      "https://www.zambiaimmigration.gov.zm/kaza-univisa/"
+    )
+  )
+  ZW (
+    url "https://www.gov.uk/foreign-travel-advice/zimbabwe/entry-requirements"
+    collectedAt "2026-12-30T14:27:24.823Z"
+    links (
+      "https://www.facebook.com/zimembassylondon/"
+      "https://www.evisa.gov.zw/index.html"
+    )
+  )
+)

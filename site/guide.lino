@@ -7,3 +7,8 @@ surveyAccess: domesticCapital foreignCapital partner screening shareLimit invest
 surveyFiling: standard universal documentList feeList online signature payment certificate domesticDays foreignDays
 surveyOwnership: nameApproval identity shareholders ownership ownerDeadline ownerUpdates accounts directUpdates
 surveyAgent: recordSearch addressSearch
+companySteps: companyPlan capitalPlan ownersPlan filePlan
+soleSteps: solePlan tradingPlan soleTaxPlan filePlan
+nonprofitSteps: nonprofitPlan constitutionPlan exemptionPlan filePlan
+otherSteps: otherPlan mandatePlan operationsPlan filePlan
+agentSteps: assistedPlan mandateService handoverPlan

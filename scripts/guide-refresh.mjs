@@ -1,4 +1,5 @@
 /* global document, URL */
+import { documentText } from './guide-data.mjs';
 import { writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { build, snapshot, validate } from './guide-build.mjs';
@@ -146,7 +147,9 @@ export async function auditPage(browser, url) {
     .update(text.replace(/\s+/g, ' '))
     .digest('hex');
   return {
-    fee: url === registration && api ? incorporationFee(api.parts) : undefined,
+    ...(url === registration && api
+      ? { fee: incorporationFee(api.parts) }
+      : {}),
     method: api ? 'API' : 'DOM',
     digest,
     checkedAt: new Date().toISOString(),
@@ -195,7 +198,7 @@ export async function refresh() {
   guide.citizenship = await collectCitizenship();
   validate(guide);
   const checks = await withBrowser((browser) => audit(guide, browser));
-  await writeFile('source-checks.json', JSON.stringify(checks, null, 2));
+  await writeFile('source-checks.lino', documentText(checks));
   guide.checks = checks;
   const charge = checks[registration];
   if (charge?.fee) {

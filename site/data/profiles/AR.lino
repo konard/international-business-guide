@@ -1,0 +1,115 @@
+(
+  code "AR"
+  currency "ARS"
+  collectedAt "2026-12-30T14:23:09Z"
+  entities (
+    (
+      type "company"
+      name "Sociedad de responsabilidad limitada (SRL)"
+      steps (
+        "Agree the name, registered office, purpose and quotas. Fully subscribe capital and document management and contributions in the formation instrument."
+        "Present the instrument to the competent public registry within 20 days. Check signature authentication and local publication requirements."
+      )
+      assisted (
+        "Give a local lawyer the quota schedule and proposed managers. Confirm who will handle signature authentication, publication and the registry’s observations."
+      )
+      fee null
+      feeNote "Registry and publication costs vary by jurisdiction."
+      sources (
+        (
+          title "General Companies Act • Articles 4–11, 146–149 and 165"
+          url "https://www.argentina.gob.ar/normativa/nacional/ley-19550-25553/actualizacion"
+        )
+      )
+    )
+    (
+      type "sole"
+      name "Individual under Monotributo"
+      steps (
+        "Check current turnover and other eligibility limits. Obtain a CUIT, tax password and electronic tax address."
+        "Enter the ARCA portal, open Monotributo and complete enrolment. Check applicable provincial registrations separately."
+      )
+      assisted (
+        "Have an accountant verify eligibility and the correct category. Request a schedule for recurring tax and contribution payments."
+      )
+      fee 0
+      feeNote "Federal enrolment is free. Recurring payments are separate."
+      sources (
+        (
+          title "Inscribirme como monotributista"
+          url "https://www.argentina.gob.ar/servicio/inscribirme-como-monotributista"
+        )
+      )
+    )
+    (
+      type "nonprofit"
+      name "Asociación civil"
+      steps (
+        "Agree a public-interest purpose without profit distribution to members. Prepare a public formation instrument."
+        "Obtain state authorisation to operate and then register with the competent authority. Check the requirements for your registered office."
+      )
+      assisted (
+        "Ask a notary to prepare the public instrument and counsel to review governance. Retain both authorisation and registration evidence."
+      )
+      fee null
+      feeNote "Ask the local registry and notary for separate quotes."
+      sources (
+        (
+          title "Civil and Commercial Code • Articles 168–169"
+          url "https://www.argentina.gob.ar/normativa/nacional/ley-26994-235975/actualizacion"
+        )
+      )
+    )
+    (
+      type "other"
+      name "Sociedad anónima (SA)"
+      steps (
+        "Prepare the required public instrument, identifying the company, shareholders, capital and governance."
+        "Check publication and regulatory review for the registered office. Present the formation documents to the competent public registry."
+      )
+      assisted (
+        "Have a notary prepare the public instrument and a local adviser coordinate registration and publication."
+      )
+      fee null
+      feeNote "Costs depend on the registry and instrument."
+      sources (
+        (
+          title "General Companies Act • Articles 4–11, 146–149 and 165"
+          url "https://www.argentina.gob.ar/normativa/nacional/ley-19550-25553/actualizacion"
+        )
+      )
+    )
+  )
+  migration (
+    (
+      title "Before or after investing"
+      detail "The investor residence application can document a proposed or completed qualifying investment of your own assets. Prepare identity, lawful entry, address and criminal record evidence. Use the official RaDEX process."
+      sources (
+        (
+          title "Obtener una residencia temporaria como inversionista"
+          url "https://www.argentina.gob.ar/servicio/obtener-una-residencia-temporaria-como-inversionista"
+        )
+      )
+    )
+    (
+      title "Longer residence"
+      detail "Investor permission may run up to three years and be extended. Permanent residence requires separate admission by Migraciones, including proof of means and criminal record checks."
+      sources (
+        (
+          title "Migration Act • Articles 22–23"
+          url "https://www.argentina.gob.ar/normativa/nacional/ley-25871-92016/actualizacion"
+        )
+      )
+    )
+    (
+      title "Citizenship"
+      detail "The general statutory route for adults calls for two continuous years of legal residence immediately before applying, with no departures under the cited text. A separate qualifying investment provision depends on government criteria. Verify current implementation before relying on either route."
+      sources (
+        (
+          title "TEXTO ACTUALIZADO - Ley 346 - CIUDADANIA"
+          url "https://www.argentina.gob.ar/normativa/nacional/ley-346-48854/actualizacion"
+        )
+      )
+    )
+  )
+)

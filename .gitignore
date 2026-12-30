@@ -143,4 +143,4 @@ vite.config.ts.timestamp-*
 reports/
 
 .playwright-mcp/
-source-checks.json
+source-checks.lino

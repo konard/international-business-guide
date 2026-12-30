@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { citizenshipRows } from '../scripts/guide-citizenship.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'test-anywhere';
 import { parse } from 'yaml';
@@ -10,7 +12,8 @@ import {
   quote,
   rankOffers,
 } from '../site/model.js';
-import { translate } from '../site/messages.js';
+import { decode, encodeLine } from 'lino-objects-codec';
+import { translator } from '../site/messages.js';
 import { snapshot, validate } from '../scripts/guide-build.mjs';
 import { parseRates } from '../scripts/guide-rates.mjs';
 import { entrySurvey } from '../scripts/guide-entry.mjs';
@@ -147,9 +150,11 @@ describe('Guide sources and publication', () => {
       ...guide.rules.budget,
       ...Object.keys(guide.entry.economies.AO),
     ];
-    for (const key of keys) {
-      for (const lang of ['en', 'es']) {
-        assert.ok(translate(lang, key));
+    for (const lang of ['en', 'es']) {
+      const translate = translator(guide.messages, lang);
+      for (const key of keys) {
+        assert.ok(guide.messages[lang][key]);
+        assert.equal(translate(key), guide.messages[lang][key]);
       }
     }
     for (const item of guide.providers) {
@@ -184,6 +189,34 @@ describe('Guide sources and publication', () => {
     guide.es[step] = translation;
     guide.profiles.GB.entities[0].sources[0].url = 'javascript:alert(1)';
     assert.throws(() => validate(guide));
+  });
+  it('round trips every guide relation, including unknown amounts and bilingual text', async () => {
+    const guide = await snapshot();
+    const notation = encodeLine({ obj: guide });
+    assert.ok(notation.startsWith('('));
+    assert.deepEqual(decode({ notation }), guide);
+    assert.deepEqual(
+      Object.keys(guide.messages.es).sort(),
+      Object.keys(guide.messages.en).sort()
+    );
+  });
+  it('publishes constitutional summaries only while the exact linked provisions match', async () => {
+    const [source] = (await snapshot()).citizenship;
+    const { name, url } = source;
+    const record = {
+      ...source,
+      digest: createHash('sha256').update('["reviewed"]').digest('hex'),
+    };
+    const pages = [
+      {
+        facets: [{ name, url, count: 1 }],
+        collectedAt: source.collectedAt,
+        records: [{ name, text: 'reviewed' }],
+      },
+    ];
+    assert.deepEqual(citizenshipRows(pages, [record]), [record]);
+    pages[0].records[0].text = 'amended';
+    assert.throws(() => citizenshipRows(pages, [record]), /Review the changed/);
   });
   it('rejects incomplete inputs and unexpected archive data', async () => {
     assert.throws(
@@ -272,9 +305,9 @@ describe('Guide refresh and delivery', () => {
     );
     assert.ok(workflow.on.schedule[0].cron);
     const build = workflow.jobs['web-build'];
-    assert.ok(build.steps.some((step) => step.run === 'npm run guide:refresh'));
+    assert.ok(build.steps.some((step) => step.run === 'bun run guide:refresh'));
     assert.ok(
-      build.steps.some((step) => step.run?.includes('npm run guide:smoke'))
+      build.steps.some((step) => step.run?.includes('bun run guide:smoke'))
     );
     assert.equal(
       build.steps.find((step) => step.id === 'pages-artifact').with.path,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { readData, writeData } from './guide-data.mjs';
 import { strFromU8, unzipSync } from 'fflate';
 
 // This is a dated expert survey, never a current filing rule or quote.
@@ -127,9 +127,5 @@ export async function collectEntry(world) {
 }
 
 if (import.meta.main) {
-  const { default: world } = await import('../site/data/world.json', {
-    with: { type: 'json' },
-  });
-  const data = await collectEntry(world);
-  await writeFile('site/data/entry.json', `${JSON.stringify(data, null, 2)}\n`);
+  await writeData('entry', await collectEntry(await readData('world')));
 }

@@ -7,19 +7,21 @@ import {
   copyFile,
 } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { parseLinoCatalogs } from 'lino-i18n/browser';
+import { encodeLine } from 'lino-objects-codec';
+import { readData as data } from './guide-data.mjs';
 import { Parser } from 'links-notation';
 import { readTokens, resolveTokens, toCss } from '@link-foundation/ui/tokens';
 import { parseRates } from './guide-rates.mjs';
 
 const read = (path) => readFile(`site/${path}`, 'utf8');
-const data = async (name) => JSON.parse(await read(`data/${name}.json`));
 
 export async function snapshot() {
   const profiles = {};
   for (const file of (await readdir('site/data/profiles')).sort()) {
-    if (file.endsWith('.json')) {
-      const profile = JSON.parse(await read(`data/profiles/${file}`));
-      assert.equal(file, `${profile.code}.json`);
+    if (file.endsWith('.lino')) {
+      const profile = await data(`profiles/${file.slice(0, -5)}`);
+      assert.equal(file, `${profile.code}.lino`);
       profiles[profile.code] = profile;
     }
   }
@@ -29,6 +31,11 @@ export async function snapshot() {
   );
   return {
     rules,
+    messages: Object.fromEntries(
+      parseLinoCatalogs(await read('messages.lino')).map(
+        ({ locale, translations }) => [locale, translations]
+      )
+    ),
     profiles,
     es: {
       ...(await data('es/profiles')),
@@ -92,6 +99,18 @@ function validateProfile(profile, rules) {
 }
 
 function validateTranslations(guide) {
+  for (const group of [
+    'companySteps',
+    'soleSteps',
+    'nonprofitSteps',
+    'otherSteps',
+    'agentSteps',
+  ]) {
+    assert.ok(guide.rules[group].length >= 3);
+    for (const key of guide.rules[group]) {
+      assert.ok(guide.messages.en[key] && guide.messages.es[key], key);
+    }
+  }
   const strings = [
     ...guide.citizenship.map(({ detail }) => detail),
     ...[...guide.providers, ...guide.unverified].map(({ note }) => note),
@@ -221,22 +240,24 @@ export async function build(guide, directory = 'dist') {
   const tokens = resolveTokens(theme.sets, 'atlas');
   assert.deepEqual([...theme.diagnostics, ...tokens.diagnostics], []);
   await mkdir(directory, { recursive: true });
-  for (const file of [
-    'index.html',
-    'app.js',
-    'model.js',
-    'messages.js',
-    'harbor.svg',
-    'world.svg',
-    'atlas.svg',
-  ]) {
+  const bundle = await Bun.build({
+    entrypoints: ['site/app.js'],
+    target: 'browser',
+    outdir: directory,
+    minify: true,
+    define: { 'process.env.NODE_ENV': '"production"' },
+  });
+  if (!bundle.success) {
+    throw new AggregateError(bundle.logs, 'Unable to bundle Business Atlas');
+  }
+  for (const file of ['index.html', 'harbor.svg', 'world.svg', 'atlas.svg']) {
     await copyFile(`site/${file}`, `${directory}/${file}`);
   }
   await writeFile(
     `${directory}/style.css`,
     toCss(tokens) + (await read('style.css'))
   );
-  await writeFile(`${directory}/guide.json`, JSON.stringify(guide));
+  await writeFile(`${directory}/guide.lino`, encodeLine({ obj: guide }));
   console.log(
     `Built ${guide.world.length} destinations, ${Object.keys(guide.profiles).length} profiles and ${guide.providers.length} offers.`
   );

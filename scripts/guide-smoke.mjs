@@ -1,5 +1,6 @@
-/* global document, window, URL */
+/* global document, window, URL, localStorage */
 import assert from 'node:assert/strict';
+import { decode } from 'lino-objects-codec';
 import { readdir } from 'node:fs/promises';
 import { withBrowser } from './guide-browser.mjs';
 
@@ -118,6 +119,37 @@ async function mobile(page, choose, tab) {
   );
   await tab('Sources');
   assert.match(await page.innerText('#panel'), /Collected/);
+  assert.equal(
+    await page.locator('[download]').getAttribute('href'),
+    './guide.lino'
+  );
+  assert.deepEqual(
+    decode({
+      notation: await page.evaluate(() => localStorage.getItem('atlas')),
+    }),
+    { code: 'AO', language: 'en', currency: 'GBP', passport: 'ES' }
+  );
+  await tab('Business setup');
+  await choose('code', 'AT');
+  await choose('forms', { label: 'Gesellschaft mit beschränkter Haftung' });
+  await choose('authorities', { label: 'Commercial Register · Austria' });
+  assert.match(
+    await page.innerText('.steps'),
+    /Gesellschaft mit beschränkter Haftung/
+  );
+  await tab('Cost calculator');
+  assert.match(await page.innerText('#panel'), /Commercial Register/);
+  assert.match(
+    await page.innerText('#panel'),
+    /Gesellschaft mit beschränkter Haftung/
+  );
+  await tab('Business setup');
+  await choose('type', 'nonprofit');
+  assert.equal(await page.inputValue('#forms'), '');
+  assert.equal(await page.inputValue('#authorities'), '');
+  assert.match(await page.innerText('.steps'), /dissolution clause/);
+  await page.getByText('Use a provider', { exact: true }).click();
+  assert.match(await page.innerText('.steps'), /handover deadline/);
   await choose('code', 'GS');
   await choose('language', 'es');
   assert.ok(
