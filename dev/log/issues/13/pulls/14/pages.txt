@@ -1,0 +1,2 @@
+18264218498	sha256:53f1332b84f5db60483563d0290825cc26e05c0a2a83ec180d20d1abeaea846d
+ Curated sources checked: 478 of 486, 8 unavailable, 6 changed. Citizenship records: 184 retained with original dates.
