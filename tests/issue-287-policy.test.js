@@ -107,7 +107,7 @@ describe('issue 287 workflow coverage', () => {
           assert.ok(
             major < 7 ||
               major > 11 ||
-              (major === 11 && (minor > 0 || patch >= 4)),
+              (major === 11 && (minor > 0 || patch >= 25)),
             `${path}@${entry.version}`
           );
         }
@@ -122,4 +122,15 @@ describe('issue 287 workflow coverage', () => {
       }
     });
   }
+});
+
+it('keeps Deno on the same patched minimatch as npm', () => {
+  const lock = JSON.parse(read('deno.lock'));
+  const version = JSON.parse(read('package-lock.json')).packages[
+    'node_modules/minimatch'
+  ].version;
+  assert.deepEqual(
+    Object.keys(lock.npm).filter((key) => key.startsWith('minimatch@')),
+    [`minimatch@${version}`]
+  );
 });
