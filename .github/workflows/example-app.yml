@@ -105,6 +105,13 @@ jobs:
       - name: Trust the checkout inside the container
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
+      - name: Install unzip for setup-bun in the Playwright container
+        run: |
+          if ! command -v unzip >/dev/null; then
+            bash scripts/run-with-budget-warning.sh 120 "Ubuntu package index" apt-get update
+            bash scripts/run-with-budget-warning.sh 60 "Bun archive extractor" apt-get install --no-install-recommends -y unzip
+          fi
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:

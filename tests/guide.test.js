@@ -305,6 +305,16 @@ describe('Guide refresh and delivery', () => {
     );
     assert.ok(workflow.on.schedule[0].cron);
     const build = workflow.jobs['web-build'];
+    const setupBun = build.steps.findIndex(
+      (step) => step.uses === './.github/actions/setup-bun'
+    );
+    assert.ok(setupBun >= 0);
+    assert.ok(
+      build.steps
+        .slice(0, setupBun)
+        .some((step) => /apt-get install .*\bunzip\b/.test(step.run)),
+      'The Playwright container needs unzip before setup-bun'
+    );
     assert.ok(build.steps.some((step) => step.run === 'bun run guide:refresh'));
     assert.ok(
       build.steps.some((step) => step.run?.includes('bun run guide:smoke'))
