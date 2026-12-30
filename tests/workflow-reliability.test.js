@@ -595,6 +595,8 @@ function getManualReleaseContext({
   });
 
   context.cancelled = cancelled;
+  context.needs['test-compilation'].result = 'success';
+  context.needs['check-file-line-limits'].result = 'success';
   context.needs.lint.result = lintResult;
   context.needs.test = { result: testResult };
   return context;
@@ -678,6 +680,18 @@ describe('manual release quality gates', () => {
     expect(
       evaluateWorkflowIf(getMultilineIfExpression(instantReleaseJob), context)
     ).toBe(true);
+  });
+
+  it('requires both fast checks before an instant release can write', () => {
+    const workflow = readWorkflow('.github/workflows/release.yml');
+    const condition = getMultilineIfExpression(
+      getJobBlock(workflow, 'instant-release')
+    );
+    for (const job of ['test-compilation', 'check-file-line-limits']) {
+      const context = getManualReleaseContext({ releaseMode: 'instant' });
+      context.needs[job].result = 'skipped';
+      expect(evaluateWorkflowIf(condition, context)).toBe(false);
+    }
   });
 
   it('blocks an instant manual release after either quality gate fails', () => {

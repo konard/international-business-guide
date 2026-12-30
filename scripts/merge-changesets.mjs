@@ -21,7 +21,7 @@ import { join } from 'path';
 import { getChangesetDir, getJsRoot, parseJsRootConfig } from './js-paths.mjs';
 import {
   formatChangesetHeader,
-  getChangesetVersionTypeRegex,
+  parseChangesetText,
   readPackageInfo,
 } from './package-info.mjs';
 import { printUntrusted } from './github-actions-log.mjs';
@@ -124,30 +124,15 @@ function parseChangeset(filePath, packageName) {
     });
   }
 
-  // Extract version type - support both quoted and unquoted package names
-  const versionTypeRegex = getChangesetVersionTypeRegex(packageName, {
+  const parsed = parseChangesetText(content, packageName, {
     requireQuotes: false,
   });
-  const versionTypeMatch = content.match(versionTypeRegex);
-
-  if (!versionTypeMatch) {
+  if (!parsed) {
     throw new Error(
-      `Could not parse version type from ${filePath}. Expected a changeset header like ${formatChangesetHeader(
-        packageName,
-        'patch'
-      )} with version type major, minor, or patch.`
+      `Could not parse version type or description from ${filePath}. Expected a single bump for ${packageName} and a release note.`
     );
   }
-
-  // Extract description
-  const parts = content.split('---');
-  const description =
-    parts.length >= 3 ? parts.slice(2).join('---').trim() : '';
-
-  return {
-    type: versionTypeMatch[1],
-    description,
-  };
+  return parsed;
 }
 
 /**

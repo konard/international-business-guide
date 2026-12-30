@@ -71,11 +71,31 @@ export function getChangesetVersionTypeRegex(
   packageName,
   { requireQuotes = true } = {}
 ) {
-  const quotePattern = requireQuotes ? '[\'"]' : '[\'"]?';
-  return new RegExp(
-    `^${quotePattern}${escapeRegExp(packageName)}${quotePattern}:\\s+(major|minor|patch)\\s*$`,
-    'm'
-  );
+  const name = escapeRegExp(packageName);
+  const key = requireQuotes
+    ? `'${name}'|"${name}"`
+    : `'${name}'|"${name}"|${name}`;
+  return new RegExp(`^(?:${key}):[ \\t]+(major|minor|patch)[ \\t]*$`, 'm');
+}
+
+// These release scripts version one package. A valid line among unknown
+// packages, or a bump quoted in the body, cannot authorize that release.
+export function parseChangesetText(content, packageName, options) {
+  const header = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!header) {
+    return null;
+  }
+  const entries = header[1]
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*(?:#|$)/.test(line));
+  const match =
+    entries.length === 1 &&
+    entries[0].match(getChangesetVersionTypeRegex(packageName, options));
+  const description = content.slice(header[0].length).trim();
+  if (!match || !description.replace(/<!--[\s\S]*?(?:-->|$)/g, '').trim()) {
+    return null;
+  }
+  return { type: match[1], description };
 }
 
 /**

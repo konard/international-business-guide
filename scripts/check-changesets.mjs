@@ -20,10 +20,7 @@ import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { getChangesetDir, getJsRoot, parseJsRootConfig } from './js-paths.mjs';
-import {
-  getChangesetVersionTypeRegex,
-  readPackageInfo,
-} from './package-info.mjs';
+import { parseChangesetText, readPackageInfo } from './package-info.mjs';
 
 /**
  * Write output to GitHub Actions output file
@@ -39,43 +36,12 @@ function setOutput(name, value) {
 }
 
 /**
- * Extract frontmatter from a Markdown changeset file.
- * @param {string} content
- * @returns {string | null}
- */
-function extractChangesetFrontmatter(content) {
-  const frontmatterMatch = content.match(
-    /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/
-  );
-
-  return frontmatterMatch ? frontmatterMatch[1] : null;
-}
-
-/**
  * Check whether a file name can be a changeset candidate.
  * @param {string} file
  * @returns {boolean}
  */
 function isMarkdownChangesetCandidate(file) {
   return file.endsWith('.md') && file !== 'README.md';
-}
-
-/**
- * Check whether a Markdown file has valid changeset frontmatter.
- * @param {string} filePath
- * @param {RegExp} versionTypeRegex
- * @returns {boolean}
- */
-function hasValidChangesetFrontmatter(filePath, versionTypeRegex) {
-  try {
-    const content = readFileSync(filePath, 'utf-8');
-    const frontmatter = extractChangesetFrontmatter(content);
-
-    return frontmatter !== null && versionTypeRegex.test(frontmatter);
-  } catch (error) {
-    console.warn(`Warning: Failed to read ${filePath}: ${error.message}`);
-    return false;
-  }
 }
 
 /**
@@ -89,14 +55,15 @@ function countChangesetFiles(changesetDir, packageName) {
     return 0;
   }
 
-  const versionTypeRegex = getChangesetVersionTypeRegex(packageName, {
-    requireQuotes: false,
-  });
   const files = readdirSync(changesetDir);
   const changesetFiles = files.filter(
     (file) =>
       isMarkdownChangesetCandidate(file) &&
-      hasValidChangesetFrontmatter(join(changesetDir, file), versionTypeRegex)
+      parseChangesetText(
+        readFileSync(join(changesetDir, file), 'utf8'),
+        packageName,
+        { requireQuotes: false }
+      )
   );
 
   return changesetFiles.length;

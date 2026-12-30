@@ -14,10 +14,7 @@ import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
 
 import { getChangesetDir, getJsRoot, parseJsRootConfig } from './js-paths.mjs';
-import {
-  getChangesetVersionTypeRegex,
-  readPackageInfo,
-} from './package-info.mjs';
+import { parseChangesetText, readPackageInfo } from './package-info.mjs';
 import { printUntrusted } from './github-actions-log.mjs';
 import {
   getPrComparison,
@@ -104,41 +101,14 @@ function validateChangesetFile(filePath, packageName) {
   try {
     const content = readFileSync(filePath, 'utf-8');
 
-    // Check if changeset has a valid type (major, minor, or patch)
-    const versionTypeRegex = getChangesetVersionTypeRegex(packageName);
-    const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-    const versionTypeMatch = frontmatter?.[1].match(versionTypeRegex);
-
-    if (!versionTypeMatch) {
+    const parsed = parseChangesetText(content, packageName);
+    if (!parsed) {
       return {
         valid: false,
-        error: `Changeset must specify a version type: major, minor, or patch\nExpected format:\n---\n'${packageName}': patch\n---\n\nYour description here`,
+        error: `Expected one quoted package bump for '${packageName}' (major, minor or patch) and a non-empty description.`,
       };
     }
-
-    // Extract description (everything after the closing ---) and check it's not empty
-    const parts = content.split('---');
-    if (parts.length < 3) {
-      return {
-        valid: false,
-        error:
-          "Changeset must include a description of the changes (after the closing '---')",
-      };
-    }
-
-    const description = parts.slice(2).join('---').trim();
-    if (!description) {
-      return {
-        valid: false,
-        error: 'Changeset must include a non-empty description of the changes',
-      };
-    }
-
-    return {
-      valid: true,
-      type: versionTypeMatch[1],
-      description,
-    };
+    return { valid: true, ...parsed };
   } catch (error) {
     return {
       valid: false,

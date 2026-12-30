@@ -253,6 +253,15 @@ describe('PR changeset validation', () => {
     () =>
       fixture(({ git, write, commit, invoke }) => {
         write('index.js', 'export const value = 2;\n');
+        for (const invalid of [
+          fragment.replace('patch', "patch\n'other': major"),
+          fragment.replace('Fix fixture', '<!-- write a description -->'),
+          fragment.replace("'fixture'", '\'fixture"'),
+        ]) {
+          write('.changeset/a.md', invalid);
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(1);
+        }
         write('.changeset/a.md', fragment);
         write('.changeset/b.md', fragment);
         commit();
