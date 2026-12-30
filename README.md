@@ -1,6 +1,43 @@
-# js-ai-driven-development-pipeline-template
+# International Business Guide
 
-A comprehensive template for AI-driven JavaScript/TypeScript development with full CI/CD pipeline support.
+Business Atlas helps founders compare filing a business themselves with hiring an intermediary. Choose a destination, citizenship, language and currency. Explore registration steps, immigration options and dated sources, then build a budget that includes the time spent waiting for documents.
+
+![Business Atlas showing UK registration and an editable estimate](dev/log/issues/8/pulls/9/desktop.png)
+
+The [case study](dev/log/issues/8/pulls/9/README.md) explains the research, source checks and coverage. The guide includes 240 destinations. **22 have detailed instructions** for companies, individual businesses, nonprofits and additional structures. Other destinations use planning checklists and the available registry, survey, consular and nationality records. The interface and original guidance are available in English and Spanish.
+
+### Run the guide
+
+Use Node.js 24 and npm 10.9 or newer.
+
+```bash
+npm ci
+npm run guide:build
+node --test tests/guide.test.js
+npx playwright install chromium
+npm run guide:smoke
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local guide](http://127.0.0.1:8000/). The offline build uses the reviewed files in [site/data](site/data). The browser test serves that build on a simulated project Pages path and rejects unexpected network requests. Set `GUIDE_CHROMIUM` to an existing compatible Chromium executable to reuse it.
+
+### Refresh between releases
+
+Use **Actions → Example app → Run workflow**, select the revision and enable **Refresh international guide sources and publish on main**. A branch run produces the `business-guide` review artifact. Only `main` can publish Pages. The workflow also refreshes the guide on relevant pushes to `main` and every Wednesday at 05:23 UTC. Release tags and npm publishing are independent of this schedule. The universal app remains available under `example/`.
+
+For a local live build, run `npm run guide:refresh`. This downloads public data, checks the curated pages and writes `dist/guide.json` and `source-checks.json`. It leaves reviewed source files untouched. See [how to review a refresh](dev/log/issues/8/pulls/9/README.md#reviewing-a-refresh) before changing the baseline.
+
+### Interpreting results
+
+- Currency conversions use European Commission monthly accounting rates. Enter your own fare and living costs. Estimates with unknown charges are labelled as subtotals.
+- Rankings use the advertised price and known filing charges for the selected structure. Open each provider’s pricing and legal address evidence. A published address cannot rule out fraud. Confirm eligibility, taxes, licences and renewal prices before paying.
+- Check the dates and follow the links to the relevant authorities. Starting a company does not by itself establish a right to enter, work, reside or obtain citizenship.
+- Language suggestions use the browser’s language list. You choose citizenship explicitly. Preferences remain in local browser storage. Expenses and completed steps last only for the current page session.
+- The original guide, artwork and summaries are dedicated to the public domain under the [Unlicense](LICENSE). The source documents, indexes and third-party software retain their respective terms.
+
+## Development pipeline
+
+This project uses the js-ai-driven-development-pipeline-template. The following notes describe its retained example package and release tools.
 
 This repository publishes the real test package
 `@link-foundation/example-package-name` so the template release pipeline is
@@ -237,8 +274,8 @@ This design decouples PR validation from the need to pull changes from the defau
 
 ### Deploying the example app
 
-The `example-app.yml` workflow deploys the universal example app to GitHub
-Pages on every push to `main`. Before the first run on `main` in a new
+The `example-app.yml` workflow publishes the guide at the Pages root with the
+universal example at `example/`. Before the first run on `main` in a new
 repository created from this template, open **Settings → Pages** and set
 **Source = GitHub Actions**. This is a one-time manual step and cannot be
 configured from a workflow because the Pages source defaults to
@@ -254,7 +291,7 @@ the built example app in a headless Chromium via
 [`browser-commander`](https://www.npmjs.com/package/browser-commander) +
 Playwright and writes fresh screenshots to
 `docs/screenshots/example-app/example-app-{locale}-{theme}.png` on every
-push to `main` (and on `workflow_dispatch`). Any drift is committed back to
+matching push to `main` (and manual runs with guide refresh disabled). Any drift is committed back to
 `main` so README/site images never go stale between releases. Screenshot-only
 pushes do not match this workflow's path filter, while a protected-branch
 fallback PR remains eligible for its required checks. The job runs in the
