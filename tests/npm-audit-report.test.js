@@ -209,3 +209,24 @@ describe('independent npm audit evidence chains', () => {
     });
   }
 });
+
+it('rejects inconsistent severity totals even when npm exits successfully', () => {
+  const counts = {
+    info: 0,
+    low: 0,
+    moderate: 0,
+    high: 1,
+    critical: 0,
+    total: 1,
+  };
+  for (const vulnerabilities of [{}, JSON.parse(moderate).vulnerabilities]) {
+    expect(() =>
+      report(
+        JSON.stringify({
+          vulnerabilities,
+          metadata: { vulnerabilities: counts },
+        })
+      )
+    ).toThrow(/counts/);
+  }
+});

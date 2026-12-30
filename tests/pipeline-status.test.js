@@ -23,6 +23,20 @@ const gatedWorkflows = Object.fromEntries(
     readFileSync(`.github/workflows/${name}`, 'utf8').replaceAll('\r\n', '\n'),
   ])
 );
+it('requires affirmative evidence for the jobs selected in each workflow', () => {
+  for (const [name, source] of Object.entries(gatedWorkflows)) {
+    const gate = getJobBlock(source, 'pipeline-status');
+    const requirements = gate
+      .split('REQUIRED_SUCCESS_JOBS:')[1]
+      ?.split('GH_TOKEN:')[0];
+    expect(typeof requirements, name).toBe('string');
+    for (const job of listWorkflowJobs(source).filter(
+      (id) => id !== 'pipeline-status'
+    )) {
+      expect(requirements).toMatch(new RegExp(`(?<![\\w-])${job}(?![\\w-])`));
+    }
+  }
+});
 const scriptPath = fileURLToPath(
   new URL('../scripts/check-pipeline-status.sh', import.meta.url)
 );
@@ -197,6 +211,7 @@ describe('pipeline status gate', () => {
           context
         );
         expect(superseded.status).toBe(0);
+        expect(superseded.stdout).toContain('refs/pull/7/head is at');
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

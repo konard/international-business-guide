@@ -1,0 +1,11 @@
+### npm audit: `.`
+
+No advisories. This job fails at high and at moderate when a non-breaking fix exists.
+
+### npm audit: `examples/universal-app`
+
+No advisories. This job fails at high and at moderate when a non-breaking fix exists.
+
+### npm audit: `.github/actions/artifact-transport`
+
+No advisories. This job fails at high and at moderate when a non-breaking fix exists.

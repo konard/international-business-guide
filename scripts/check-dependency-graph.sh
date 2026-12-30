@@ -63,11 +63,15 @@ empty_graph() {
       .data.repository.dependencyGraphManifests.totalCount == 0)' >/dev/null
 }
 
+diagnostics="$(mktemp)"
+trap 'rm -f "$diagnostics"' EXIT
 state=unavailable
 response=""
 for attempt in $(seq 1 "$ATTEMPTS"); do
   status=0
-  response="$(gh api "repos/$REPO/dependency-graph/compare/$BASE...$HEAD" 2>&1)" || status=$?
+  response="$(gh api "repos/$REPO/dependency-graph/compare/$BASE...$HEAD" 2>"$diagnostics")" || status=$?
+  # A diagnostic is never a successful comparison payload.
+  if [ "$status" != 0 ]; then response="$response $(cat "$diagnostics")"; fi
   verdict="$(classify "$status" "$response")"
   debug "attempt $attempt/$ATTEMPTS: exit $status, verdict $verdict, answer: $response"
   if [ "$verdict" != retry ]; then

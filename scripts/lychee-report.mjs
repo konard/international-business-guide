@@ -1,21 +1,29 @@
 /** Require a real summary before either fallback can turn failures green. */
 export function validateLycheeReport(
   content,
-  hasFailures,
+  failureEvidence,
   checkerFailed = false
 ) {
   const heading = /^# (?:Link Checker Report|Summary)[ \t]*\r?$/m.test(content);
-  const errors =
-    /^\|[^|\r\n]*\bErrors[ \t]*\|[ \t]*\d+[ \t]*\|[ \t]*\r?$/m.test(content);
-  const reportedFailure =
-    /^\|[^|\r\n]*\b(?:Errors|Timeouts|Unknown)[ \t]*\|[ \t]*[1-9]\d*[ \t]*\|[ \t]*\r?$/m.test(
-      content
-    );
+  const counts = new Map();
+  for (const [, kind, count] of content.matchAll(
+    /^\|[^|\r\n]*\b(Errors|Timeouts|Unknown)[ \t]*\|[ \t]*(\d+)[ \t]*\|[ \t]*\r?$/gm
+  )) {
+    if (counts.has(kind)) {
+      throw new Error(`Duplicate Lychee count for ${kind}`);
+    }
+    counts.set(kind, Number(count));
+  }
+  const total = [...counts.values()].reduce((sum, value) => sum + value, 0);
+  // Summary-only callers can check presence. Both recovery paths pass the
+  // number of parsed details, before grouping repeated links.
   if (
     !heading ||
-    !errors ||
-    Boolean(hasFailures) !== reportedFailure ||
-    (checkerFailed && !hasFailures)
+    !counts.has('Errors') ||
+    (typeof failureEvidence === 'number'
+      ? failureEvidence !== total
+      : failureEvidence !== total > 0) ||
+    (checkerFailed && !failureEvidence)
   ) {
     throw new Error(
       'Lychee report is empty, malformed, or contains no evidence for the failed checker'

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "collectedAt": "2026-12-30T17:52:23.105Z",
+  "issueNumber": 10,
+  "prNumber": "11",
+  "branchName": "issue-10-88e9a52d2cc0",
+  "tool": "codex",
+  "sessionId": "01a2c7ea-9e15-7342-9c85-39f7e5dc0745",
+  "rawCommand": "/home/box/.nvm/versions/node/v26.15.1/bin/node /home/box/.bun/install/global/node_modules/@link-assistant/hive-mind/src/cli/solve.mjs https://github.com/konard/international-business-guide/issues/10 --development-log --deep-analysis --auto-merge --think high --attach-logs --verbose --no-tool-check --disable-report-issue --language en",
+  "developmentLogDirectory": "./dev/log/issues/10/pulls/11",
+  "caseStudyDirectory": "./docs/case-studies/issue-10",
+  "artifacts": {
+    "solveLog": "./dev/log/issues/10/pulls/11/sessions/01a2c7ea-9e15-7342-9c85-39f7e5dc0745/solve.log",
+    "solveLogRange": {
+      "startByte": 0,
+      "endByte": 1319156
+    },
+    "sessionFiles": [
+      "./dev/log/issues/10/pulls/11/sessions/01a2c7ea-9e15-7342-9c85-39f7e5dc0745/codex-01a2c7ea-9e15-7342-9c85-39f7e5dc0745.jsonl"
+    ]
+  }
+}

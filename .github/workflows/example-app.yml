@@ -149,6 +149,8 @@ jobs:
 
       - name: Collect guide sources and build
         if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.refresh_guide
+        env:
+          GUIDE_DEBUG: ${{ vars.GUIDE_DEBUG }}
         run: bun run guide:refresh
 
       - name: Assemble and test the Pages site
@@ -288,7 +290,7 @@ jobs:
           for attempt in {1..30}; do
             echo "Waiting for the packaged app (attempt ${attempt}/30)"
             if [[ -d examples/universal-app/out ]] &&
-              [[ -n "$(find examples/universal-app/out -mindepth 1 -print -quit)" ]]; then
+              [[ -n "$(find examples/universal-app/out -type f -name app.asar -size +0c -print -quit)" ]]; then
               find examples/universal-app/out -maxdepth 2 -mindepth 1 -print
               exit 0
             fi
@@ -403,6 +405,12 @@ jobs:
           persist-credentials: false
       - name: Trust the checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      # The pinned image ships Node 24.14.1, below node-gyp's engine floor.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '^24.15.0'
+          package-manager-cache: false
+
       - name: Install pinned GitHub CLI
         run: bash scripts/run-with-budget-warning.sh 120 "Pinned GitHub CLI setup" bash scripts/setup-preview-gh.sh
       - name: Check preview container tools
@@ -413,7 +421,7 @@ jobs:
     name: Regenerate Preview Images
     runs-on: ubuntu-24.04
     container:
-      # Keep this release in sync with the playwright package version below.
+      # Keep this release in sync with Playwright in the root lock.
       # Pinned by digest (a mutable tag is arbitrary code execution in a job
       # that holds contents: write). Re-resolve when bumping:
       #   docker buildx imagetools inspect mcr.microsoft.com/playwright:<tag>
@@ -449,6 +457,12 @@ jobs:
       - name: Trust the checkout
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
+      # The pinned image ships Node 24.14.1, below node-gyp's engine floor.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '^24.15.0'
+          package-manager-cache: false
+
       - name: Install pinned GitHub CLI
         run: bash scripts/run-with-budget-warning.sh 120 "Pinned GitHub CLI setup" bash scripts/setup-preview-gh.sh
 
@@ -456,14 +470,13 @@ jobs:
         run: bash scripts/check-preview-tools.sh
 
       - name: Install example app dependencies
-        run: bash scripts/run-with-budget-warning.sh 240 "Example app dependency install" npm ci --prefix examples/universal-app --no-audit --no-fund
+        run: bash scripts/run-with-budget-warning.sh 240 "Example app dependency install" npm ci --engine-strict --prefix examples/universal-app --no-audit --no-fund
 
-      # Deliberately installed outside the lockfile: these tools are only used
-      # by this preview-image job and both versions are pinned exactly.
+      # Reuse the guide lock for browser-commander and Playwright.
       - name: Install browser automation dependencies
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-        run: bash scripts/run-with-budget-warning.sh 150 "Browser automation dependency install" npm install --no-save --package-lock=false --no-audit --no-fund browser-commander@0.8.1 playwright@1.59.1 # zizmor: ignore[adhoc-packages]
+        run: bash scripts/run-with-budget-warning.sh 150 "Browser automation dependency install" npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Regenerate preview images
         id: regenerate
@@ -603,6 +616,13 @@ jobs:
       - name: Fail the run when a required job was cancelled or failed
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
+          REQUIRED_SUCCESS_JOBS: >-
+            web-build preview-tools
+            ${{ github.event_name != 'schedule' && !inputs.refresh_guide && 'desktop-package' || '' }}
+            ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || inputs.refresh_guide) && 'pages-prerequisite pages-deploy' || '' }}
+            ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.refresh_guide)) && 'preview-regen' || '' }}
+            ${{ github.event_name == 'workflow_dispatch' && !inputs.refresh_guide && vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true' && 'android-build' || '' }}
+            ${{ github.event_name == 'workflow_dispatch' && !inputs.refresh_guide && vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true' && 'ios-build' || '' }}
           GH_TOKEN: ${{ github.token }}
           RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           HEAD_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}

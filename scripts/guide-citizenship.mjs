@@ -32,19 +32,53 @@ function extractPage() {
 // The UN Women search index delivers server-rendered pages via HTTPS.
 // Parse the retrieved document at its original address with scripts and
 // subresources disabled, preserving all relative facet and paging links.
-async function readPage(browser, url) {
-  const response = await fetch(url, { redirect: 'error' });
-  if (!response.ok) {
-    throw new Error(`UN Women returned ${response.status} at ${url}`);
-  }
-  return visit(browser, url, extractPage, await response.text());
-}
-
-async function collectPages(browser) {
+export async function refreshCitizenship(
+  browser,
+  reviewed,
+  request = fetch,
+  report = console.warn
+) {
   const pages = [];
   let url = citizenship;
   while (url) {
-    const page = await readPage(browser, url);
+    const fetchPage = () =>
+      request(url, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(20000),
+        headers: {
+          'User-Agent':
+            'InternationalBusinessGuide/1.0 (+https://github.com/konard/international-business-guide)',
+        },
+      });
+    const response = await fetchPage().catch((error) => {
+      if (error.name !== 'TimeoutError') {
+        throw error;
+      }
+      report(`UN Women page ${pages.length + 1} timed out. Retrying once.`);
+      return fetchPage();
+    });
+    if (process.env.GUIDE_DEBUG === '1') {
+      console.error(
+        `UN Women page ${pages.length + 1}: HTTP ${response.status} at ${url}`
+      );
+    }
+    // A refusal before any observations can use the same dated records as
+    // the offline build. Never discard partial evidence of a text change.
+    if (
+      response.status === 403 &&
+      !pages.length &&
+      reviewed.length === 184 &&
+      reviewed.every((row) => /^[a-f0-9]{64}$/.test(row.digest))
+    ) {
+      report(
+        'UN Women returned HTTP 403. Retaining 184 reviewed citizenship records with their original dates. Recheck the index from an authorized network.'
+      );
+      return reviewed;
+    }
+    if (!response.ok) {
+      throw new Error(`UN Women returned ${response.status} at ${url}`);
+    }
+    const page = await visit(browser, url, extractPage, await response.text());
     if (
       !page.records.length ||
       page.records.some((r) => r.category !== 'Citizenship and Nationality')
@@ -58,7 +92,7 @@ async function collectPages(browser) {
     }
     url = page.next;
   }
-  return pages;
+  return citizenshipRows(pages, reviewed);
 }
 
 // Constitutional excerpts can predate later legislation. The catalogue notes
@@ -119,10 +153,8 @@ export function citizenshipRows(pages, countries) {
 }
 
 export async function collectCitizenship() {
-  return citizenshipRows(
-    await withBrowser(collectPages),
-    await readData('citizenship')
-  );
+  const reviewed = await readData('citizenship');
+  return withBrowser((browser) => refreshCitizenship(browser, reviewed));
 }
 
 if (import.meta.main) {

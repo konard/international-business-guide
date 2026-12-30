@@ -66,6 +66,23 @@ function vulnerabilitiesOf(report) {
   for (const vulnerability of vulnerabilities) {
     validateVulnerability(vulnerability, report.vulnerabilities);
   }
+  // npm counts affected packages before GHSA deduplication. A truncated
+  // findings map must never produce an all-clear summary.
+  if (report.metadata !== undefined) {
+    const counts = report.metadata?.vulnerabilities;
+    if (
+      counts?.total !== vulnerabilities.length ||
+      SEVERITIES.some(
+        (level) =>
+          counts[level] !==
+          vulnerabilities.filter((item) => item.severity === level).length
+      )
+    ) {
+      throw new Error(
+        'npm audit severity counts disagree with the findings map'
+      );
+    }
+  }
   const reachesAdvisory = (name, seen = new Set()) => {
     if (seen.has(name)) {
       return false;

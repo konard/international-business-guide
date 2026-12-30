@@ -1,0 +1,53 @@
+(
+  body "### Recent CI/CD runs on `main`
+
+| Workflow | Status | Conclusion | Commit | Run |
+| --- | --- | --- | --- | --- |
+| Rerun unacquired jobs | completed | success | `e919386` | [run](https://github.com/konard/international-business-guide/actions/runs/52794923656) |
+| npm_and_yarn in / for @changesets/cli - Update #1838307675 | completed | success | `e919386` | [run](https://github.com/konard/international-business-guide/actions/runs/52794084142) |
+| Example app | completed | failure | `e919386` | [run](https://github.com/konard/international-business-guide/actions/runs/52793831530) |
+| Broken Link Checker | completed | success | `e919386` | [run](https://github.com/konard/international-business-guide/actions/runs/52793831619) |
+| Checks and release | completed | failure | `e919386` | [run](https://github.com/konard/international-business-guide/actions/runs/52793831705) |
+| Security | completed | failure | `e919386` | [run](https://github.com/konard/international-business-guide/actions/runs/52793831538) |
+| Workflows | completed | success | `e919386` | [run](https://github.com/konard/international-business-guide/actions/runs/52793831657) |
+| JavaScript-first mixed-language example | completed | success | `4fdc30e` | [run](https://github.com/konard/international-business-guide/actions/runs/52759781181) |
+
+Use all the best practices from CI/CD templates (check full file tree to compare for all GitHub workflow and CI/CD scripts file), if the same issue is found in template report issue also in templates:
+
+- https://github.com/link-foundation/js-ai-driven-development-pipeline-template
+
+We should compare all files, so we don't have more CI/CD errors in the future and reuse all the best practices from these templates.
+
+Follow the CI/CD best practices collected in [https://github.com/link-assistant/hive-mind/blob/main/docs/CI-CD-BEST-PRACTICES.md](https://github.com/link-assistant/hive-mind/blob/main/docs/CI-CD-BEST-PRACTICES.md).
+
+Please plan and execute everything in this single pull request, you have unlimited time and context, as context auto-compacts and you can continue indefinitely, until it is each and every requirement fully addressed, and everything is totally done.
+
+---
+
+<details>
+<summary>Context collected by <code>/fix --ci-cd</code></summary>
+
+- **Repository:** [konard/international-business-guide](https://github.com/konard/international-business-guide)
+- **Default branch:** `main`
+- **Latest commit:** `e919386` ([commit](https://github.com/konard/international-business-guide/commit/e9193866bbdb1b400b1914d12d723537c8478b58)) — Merge pull request #9 from konard/issue-8-396c123c7f63
+- **CI/CD runs found:** 8 (3 not passing)
+
+**Detected languages**
+
+- **JavaScript** — 94.0%
+- **Shell** — 6.0%
+
+**Recommended CI/CD templates**
+
+Apply the best practices from these templates, in priority order (most-used language first):
+
+1. **JavaScript / TypeScript** — [link-foundation/js-ai-driven-development-pipeline-template](https://github.com/link-foundation/js-ai-driven-development-pipeline-template) _(detected: JavaScript)_
+
+Other detected languages without a dedicated template: Shell.
+
+</details>"
+  createdAt "2026-12-30T17:01:49Z"
+  title "Check for all false positives, false negatives, warnings and errors in CI/CD and fix them all"
+  updatedAt "2026-12-30T17:04:27Z"
+  url "https://github.com/konard/international-business-guide/issues/10"
+)

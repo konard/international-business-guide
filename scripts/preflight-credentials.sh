@@ -171,6 +171,23 @@ check_npm() {
   local token="${NPM_TOKEN:-}"
 
   printf 'npm:\n'
+  # A successful token probe cannot establish that a copied template
+  # is configured to publish this repository's package.
+  if [ -n "${EXPECTED_NPM_REPOSITORY:-}" ] && ! node_read '
+    import("./scripts/js-paths.mjs").then(paths => {
+      const path = paths.getPackageJsonPath({ jsRoot: paths.parseJsRootConfig() });
+      const pkg = JSON.parse(require("node:fs").readFileSync(path, "utf8"));
+      const repo = process.env.EXPECTED_NPM_REPOSITORY.toLowerCase();
+      const url = (pkg.repository?.url ?? pkg.repository ?? "").toLowerCase();
+      const target = url.replace(/^git\+/, "").replace(/\.git$/, "");
+      const inherited = pkg.name === "@link-foundation/example-package-name" &&
+        repo !== "link-foundation/js-ai-driven-development-pipeline-template";
+      if (!pkg.name || inherited || target !== "https://github.com/" + repo) process.exit(1);
+    });
+  '; then
+    bad "npm target mismatch: choose a package you own, set its name and repository URL (https://github.com/$EXPECTED_NPM_REPOSITORY) in package.json, update package-lock.json and pending changesets, then configure npm publishing for release.yml. Never supply credentials for the template package."
+    return
+  fi
   if [ -n "$oidc_url" ]; then
     check_npm_oidc "$oidc_url"
   elif [ -z "$token" ]; then

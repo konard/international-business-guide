@@ -1,0 +1,12 @@
+(
+  data (
+    repository (
+      dependencyGraphManifests (
+        totalCount 0
+      )
+      object (
+        __typename "Blob"
+      )
+    )
+  )
+)

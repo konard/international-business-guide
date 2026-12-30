@@ -190,3 +190,41 @@ itUnless(sandboxed, noPosixShell)(
     }
   }
 );
+
+it('uses a compatible Node before probing or installing preview dependencies', () => {
+  for (const name of ['preview-tools', 'preview-regen']) {
+    const { steps } = workflow.jobs[name];
+    const setup = steps.findIndex(
+      (step) => step.uses === 'actions/setup-node@v7'
+    );
+    expect(setup).toBeGreaterThan(-1);
+    expect(steps[setup].with['node-version']).toBe('^24.15.0');
+    expect(steps[setup].with['package-manager-cache']).toBe(false);
+    expect(
+      steps.findIndex((step) => step.run?.includes('check-preview-tools.sh'))
+    ).toBeGreaterThan(setup);
+  }
+  const writer = workflow.jobs['preview-regen'];
+  expect(
+    writer.steps.some((step) =>
+      step.run?.includes(
+        'npm ci --engine-strict --prefix examples/universal-app'
+      )
+    )
+  ).toBe(true);
+  expect(
+    writer.steps.some((step) => step.run?.includes('npm ci --ignore-scripts'))
+  ).toBe(true);
+});
+
+it('keeps the browser driver compatible with the preview image', async () => {
+  const { compareTools, toolPins } =
+    await import('../scripts/check-tool-freshness.mjs');
+  const pins = toolPins().filter(([name]) => name === 'browser-commander');
+  expect(pins).toEqual([['browser-commander', '0.8.1']]);
+  const [result] = await compareTools(pins, () =>
+    globalThis.Response.json({ name: 'browser-commander', version: '0.37.2' })
+  );
+  expect(result.status).toBe('constrained');
+  expect(result.reason).toContain('Playwright');
+});

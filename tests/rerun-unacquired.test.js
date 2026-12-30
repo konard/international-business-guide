@@ -143,6 +143,22 @@ describe('unacquired job detection', () => {
     });
   });
 
+  it('rejects missing, inconsistent or truncated attempt evidence', async () => {
+    for (const body of [
+      { jobs: [passed] },
+      { total_count: 2, jobs: [passed] },
+      { total_count: 0, jobs: [passed] },
+    ]) {
+      await assert.rejects(
+        listJobs(async () => body, {
+          repository: REPO,
+          runId: 100,
+          attempt: 1,
+        }),
+        /attempt jobs/
+      );
+    }
+  });
   it('follows pagination of the jobs API', async () => {
     const page1 = Array.from({ length: 100 }, (_, i) =>
       job(`j${i}`, 'success')
@@ -273,6 +289,15 @@ describe('rerun of runs that never got a runner', () => {
     expect(calls).not.toContain(RERUN);
   });
 
+  it('requires a matching latest run before rerunning', async () => {
+    for (const latest of [[], [{ id: 99 }], [{}]]) {
+      const { result, calls } = await decide(
+        runRoutes({ jobs: [notAcquired], latest })
+      );
+      expect(result.action).toBe('skip');
+      expect(calls).not.toContain(RERUN);
+    }
+  });
   it('reruns a later attempt that again found no runner', async () => {
     const run = { ...RUN, run_attempt: 2 };
     const routes = runRoutes({

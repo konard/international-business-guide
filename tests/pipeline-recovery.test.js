@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { it } from 'test-anywhere';
 import { itUnless, noPosixShell, sandboxed } from './helpers/skip.js';
-import { scanners } from '../scripts/security-scope.mjs';
+import { changes, scanners } from '../scripts/security-scope.mjs';
 import { archiveScanner } from '../scripts/check-secrets.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
@@ -64,9 +64,22 @@ it('routes scanner inputs and falls back to full analysis', () => {
     languages: ['javascript-typescript', 'actions'],
     dependencies: true,
   });
-  const workflow = parse(read('.github/workflows/security.yml'));
+  const source = read('.github/workflows/security.yml');
+  assert.doesNotMatch(source, /paths: [&*]/);
+  const workflow = parse(source);
   assert.deepEqual(workflow.on.push.paths, workflow.on.pull_request.paths);
   assert.ok(workflow.on.push.paths.includes('**.ts'));
+});
+it('rescans reruns even when the last green security check used this SHA', () => {
+  const head = 'a'.repeat(40);
+  const result = changes(
+    { GITHUB_EVENT_NAME: 'push', GITHUB_SHA: head },
+    (command) => {
+      assert.equal(command, 'gh');
+      return head;
+    }
+  );
+  assert.equal(result, null);
 });
 it('batches complete named archive members', () => {
   const inputs = [];

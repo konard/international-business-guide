@@ -433,7 +433,10 @@ describe('workflow reliability policy', () => {
     const imageVersion = previewRegenJob.match(
       /image:\s*mcr\.microsoft\.com\/playwright@sha256:[0-9a-f]{64} # v([0-9.]+)-noble/
     )?.[1];
-    const packageVersion = previewRegenJob.match(/playwright@([0-9.]+)/)?.[1];
+    const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+    const packageVersion = lock.packages['node_modules/playwright'].version;
+    expect(lock.packages[''].devDependencies.playwright).toBe(packageVersion);
+    expect(previewRegenJob).toContain('npm ci --ignore-scripts');
 
     expect(previewRegenJob).toContain('container:');
     expect(imageVersion).toBe('1.59.1');
@@ -525,6 +528,7 @@ describe('workflow artifact and writer reliability', () => {
     expect(desktopPackageJob).toContain('shell: bash');
     expect(desktopPackageJob).toContain('npm run example:desktop:package');
     expect(desktopPackageJob).toContain('find examples/universal-app/out');
+    expect(desktopPackageJob).toContain('-type f -name app.asar -size +0c');
     expect(desktopPackageJob).toContain(
       'Desktop package output was not created at examples/universal-app/out'
     );
@@ -540,6 +544,10 @@ describe('release workflow change gates', () => {
     const nonCodePullRequest = createTestJobContext();
 
     expect(evaluateWorkflowIf(testCondition, nonCodePullRequest)).toBe(false);
+    const fixtureChange = createTestJobContext({
+      outputs: { 'test-input-changed': 'true' },
+    });
+    expect(evaluateWorkflowIf(testCondition, fixtureChange)).toBe(true);
   });
 
   it('runs the slow test matrix for workflow changes after fast checks pass', () => {

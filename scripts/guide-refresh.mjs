@@ -227,7 +227,12 @@ export async function auditPage(browser, url) {
   };
 }
 
-export async function audit(guide, browser, read = auditPage) {
+export async function audit(
+  guide,
+  browser,
+  read = auditPage,
+  report = console.warn
+) {
   const observations = {};
   const check = async (url) => {
     try {
@@ -238,7 +243,7 @@ export async function audit(guide, browser, read = auditPage) {
       }
       observations[url] = check;
     } catch (error) {
-      console.warn(
+      report(
         `Could not check ${url} (${error.name}: ${error.message.split('\n')[0].slice(0, 160)})`
       );
       observations[url] = {

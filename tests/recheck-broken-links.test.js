@@ -337,6 +337,17 @@ itUnless(sandboxed)(
       expect(code).toBe(0);
       expect(existsSync(outputPath)).toBe(false);
       expect(requests).toBe(0);
+      writeFileSync(
+        reportPath,
+        `# Summary\n| Errors | 2 |\n- [ERROR] <http://127.0.0.1:${server.address().port}/healthy> | Connection reset\n`
+      );
+      await runRecheck({
+        LYCHEE_OUTPUT: reportPath,
+        RECOVERED_OUTPUT: path.join(dir, 'recovered.txt'),
+        GITHUB_OUTPUT: outputPath,
+      });
+      expect(requests).toBe(0);
+      expect(existsSync(outputPath)).toBe(false);
     } finally {
       server.close();
       rmSync(dir, { recursive: true, force: true });

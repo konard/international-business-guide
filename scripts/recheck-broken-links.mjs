@@ -340,7 +340,7 @@ async function main() {
   const options = extractLycheeRequestOptions(workflowText);
   const content = readFileSync(lycheeOutput, 'utf8');
   const failures = parseLycheeFailures(content);
-  validateLycheeReport(content, failures.length > 0);
+  validateLycheeReport(content, failures.length);
 
   const finalFailures = failures.filter(
     (failure) => !failure.retryable || !/^https?:\/\//i.test(failure.url)

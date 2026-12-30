@@ -6,7 +6,7 @@ export function scanners(files) {
   const all =
     !files ||
     files.some((file) =>
-      /^\.github\/(workflows\/security\.yml|codeql\/)|^scripts\/(security-scope|check-codeql-results)\.mjs$/.test(
+      /^\.github\/(workflows\/security\.yml|codeql\/)|^scripts\/(security-scope|check-codeql-results|check-stored-analysis)\.mjs$/.test(
         file
       )
     );
@@ -37,13 +37,10 @@ export function scanners(files) {
   return { languages, dependencies };
 }
 
-function changes() {
-  const {
-    GITHUB_EVENT_NAME: event,
-    BASE,
-    GITHUB_REPOSITORY: repo,
-  } = process.env;
-  const run = (cmd, ...args) => execFileSync(cmd, args, { encoding: 'utf8' });
+const exec = (cmd, ...args) => execFileSync(cmd, args, { encoding: 'utf8' });
+
+export function changes(env = process.env, run = exec) {
+  const { GITHUB_EVENT_NAME: event, BASE, GITHUB_REPOSITORY: repo } = env;
   try {
     let base = BASE;
     if (event === 'push') {
@@ -57,7 +54,7 @@ function changes() {
     } else if (event !== 'pull_request') {
       return null;
     }
-    if (!/^[a-f0-9]{40}$/.test(base)) {
+    if (!/^[a-f0-9]{40}$/.test(base) || base === env.GITHUB_SHA) {
       return null;
     }
     run('git', 'merge-base', '--is-ancestor', base, 'HEAD');

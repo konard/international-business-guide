@@ -417,6 +417,29 @@ describe('detect-code-changes event ranges', () => {
 });
 
 describe('example and experiment syntax triggers', () => {
+  for (const file of [
+    'examples/universal-app/compat/temp-rimraf/index.cjs',
+    'docs/case-studies/issue-3/original-format-release-notes.mjs',
+    'docs/case-studies/issue-33/README.md',
+  ]) {
+    itUnless(sandboxed)(
+      `runs tests for ${file} without requiring a changeset`,
+      () => {
+        const root = createChangeFixture(file, 'pull_request');
+        try {
+          const { outputs, result } = runDetectCodeChanges(
+            root,
+            'pull_request'
+          );
+          expect(result.status).toBe(0);
+          expect(outputs).toContain('test-input-changed=true');
+          expect(outputs).toContain('any-code-changed=false');
+        } finally {
+          rmSync(root, { force: true, recursive: true });
+        }
+      }
+    );
+  }
   for (const eventName of ['pull_request', 'push']) {
     for (const packageRoot of ['.', 'js']) {
       for (const file of [

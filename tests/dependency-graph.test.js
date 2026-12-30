@@ -19,6 +19,8 @@ if [[ "$2" == graphql ]]; then
 fi
 printf 'call\\n' >> "$CALLS"
 if [[ "$RECOVERY" == 1 && -s "$CALLS" && $(wc -l < "$CALLS") -gt 1 ]]; then echo "[]"; exit 0; fi
+if [[ "$ANSWER" == noisy ]]; then echo "warning" >&2; echo "[]"; exit 0; fi
+if [[ "$ANSWER" == stderr ]]; then echo "[]" >&2; exit 0; fi
 if [[ "$ANSWER" == enabled ]]; then echo "[]"; exit 0; fi
 if [[ "$ANSWER" == json:* ]]; then echo "\${ANSWER#json:}"; exit 0; fi
 printf '%s\\n' "$ANSWER" >&2
@@ -71,6 +73,10 @@ describe('dependency graph prerequisite', () => {
       );
     }
   );
+  itShell('uses only successful stdout as graph evidence', () => {
+    expect(probe('noisy').output).toContain('state=enabled');
+    expect(probe('stderr').status).toBe(1);
+  });
   itShell('requires the setting outside PRs', () => {
     const result = probe('gh: Forbidden (HTTP 403)', '--require');
     expect(result.status).toBe(1);

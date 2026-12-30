@@ -31,6 +31,7 @@ For a local live build, run `bun run guide:refresh`. This downloads public data,
 
 - Currency conversions use European Commission monthly accounting rates. Enter your own fare and living costs. Estimates with unknown charges are labelled as subtotals.
 - Rankings use the advertised price and known filing charges for the selected structure. Compare the UK company and French SARL and SAS lists, each with ten options. The guide labels addresses matched to a public registry and links to the underlying evidence. A published address cannot rule out fraud. Confirm eligibility, taxes, licences and renewal prices before paying.
+- If UN Women refuses the initial request with HTTP 403, the refresh reports this and retains the 184 reviewed records with their original dates. A partial or changed index fails the build. Set the Actions variable `GUIDE_DEBUG=1` for per-page status or `DEPENDENCY_GRAPH_DEBUG=1` for graph diagnostics. Both default to off.
 - Check the dates and follow the links to the relevant authorities. Starting a company does not by itself establish a right to enter, work, reside or obtain citizenship.
 - Language suggestions use the browser’s language list. You choose citizenship explicitly. Preferences remain in local browser storage. Expenses and completed steps last only for the current page session.
 - The original guide, artwork and summaries are dedicated to the public domain under the [Unlicense](LICENSE). The source documents, indexes and third-party software retain their respective terms.
@@ -39,9 +40,17 @@ For a local live build, run `bun run guide:refresh`. This downloads public data,
 
 This project uses the js-ai-driven-development-pipeline-template. The following notes describe its retained example package and release tools.
 
-This repository publishes the real test package
-`@link-foundation/example-package-name` so the template release pipeline is
-validated end to end with npm trusted publishing.
+The retained package still targets the template's npm scope. Before releasing,
+choose an owned package, update its name and GitHub HTTPS repository URL in
+`package.json`, refresh `package-lock.json` and update every pending changeset.
+Release Preflight blocks publication until the target matches this repository.
+Configure npm trusted publishing for `release.yml` and allow **npm publish**.
+Pages runs independently.
+
+Security also requires an administrator to enable **Dependency graph** in
+repository security settings and wait for manifest indexing. While the index
+is confirmed empty, PRs run the independent lock audits and report the missing
+dependency review. Main requires a working graph.
 
 ## Features
 
@@ -179,7 +188,7 @@ The release workflow uses [Changesets](https://github.com/changesets/changesets)
 > create a package that does not exist yet (the first publish fails with
 > `E404`, because a trusted publisher can only be configured for an existing
 > package). To bootstrap, add a repository secret named `NPM_TOKEN` (a
-> granular/automation token with publish access). The release workflow passes
+> granular token with publish access). The release workflow passes
 > it as `NODE_AUTH_TOKEN` automatically. Once the package exists and OIDC
 > trusted publishing is configured on npmjs.com, the token becomes optional and
 > can be removed.

@@ -444,13 +444,21 @@ describe('Guide refresh and delivery', () => {
     }
     guide.checks[urls[1]] = { digest: 'before' };
     const calls = [];
-    const checks = await audit(guide, null, (_browser, url) => {
-      calls.push(url);
-      if (url === urls[0]) {
-        throw new Error('offline');
-      }
-      return { digest: 'after', checkedAt: '2030-01-01T00:00:00Z' };
-    });
+    const warnings = [];
+    const checks = await audit(
+      guide,
+      null,
+      (_browser, url) => {
+        calls.push(url);
+        if (url === urls[0]) {
+          throw new Error('offline');
+        }
+        return { digest: 'after', checkedAt: '2030-01-01T00:00:00Z' };
+      },
+      (message) => warnings.push(message)
+    );
+    assert.equal(warnings.length, 1);
+    assert.ok(warnings[0].includes(urls[0]) && warnings[0].includes('offline'));
     assert.deepEqual(calls, urls);
     assert.ok(checks[urls[0]].unavailable);
     assert.ok(checks[urls[1]].changed);
@@ -488,4 +496,48 @@ describe('Guide refresh and delivery', () => {
     );
     assert.match(workflow.jobs['pages-deploy'].if, /refs\/heads\/main/);
   });
+});
+
+it('uses the entire dated baseline only for an initial UN Women refusal', async () => {
+  const { refreshCitizenship } =
+    await import('../scripts/guide-citizenship.mjs');
+  const { citizenship } = await snapshot();
+  const baseline = JSON.stringify(citizenship);
+  const messages = [];
+  const denied = async (_url, options) => {
+    assert.equal(options.redirect, 'error');
+    assert.ok(options.signal);
+    return new globalThis.Response(null, { status: 403 });
+  };
+  const rows = await refreshCitizenship(null, citizenship, denied, (message) =>
+    messages.push(message)
+  );
+  assert.equal(rows.length, 184);
+  assert.equal(JSON.stringify(rows), baseline);
+  assert.match(messages.join(' '), /403.*184.*dates/);
+  let attempts = 0;
+  const timeout = async () => {
+    attempts++;
+    throw Object.assign(new Error('timed out'), { name: 'TimeoutError' });
+  };
+  await assert.rejects(
+    refreshCitizenship(null, citizenship, timeout, (msg) => messages.push(msg)),
+    /timed out/
+  );
+  assert.equal(attempts, 2);
+  await assert.rejects(refreshCitizenship(null, [], denied), /403/);
+  await assert.rejects(
+    refreshCitizenship(
+      null,
+      citizenship,
+      async () => new globalThis.Response(null, { status: 404 })
+    ),
+    /404/
+  );
+  await assert.rejects(
+    refreshCitizenship(null, citizenship, async () => {
+      throw new Error('network');
+    }),
+    /network/
+  );
 });
