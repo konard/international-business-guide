@@ -193,7 +193,7 @@ describe('release-preflight probe behaviour (offline, curl stub)', () => {
         'audience=npm%3Aregistry.npmjs.org'
       );
       expect(readFileSync(join(fixtures, 'requests'), 'utf8')).toContain(
-        '/exchange/package/%40link-foundation%2Fexample-package-name'
+        '/exchange/package/%40konard%2Finternational-business-guide'
       );
       expect(stdout).not.toContain('private-fixture');
 
@@ -394,6 +394,41 @@ itUnless(sandboxed)(
     }
   }
 );
+itUnless(sandboxed)(
+  'probes only the matching target and rejects the template name even with a corrected URL',
+  async () => {
+    const fixtures = makeFixtures();
+    try {
+      const env = {
+        EXPECTED_NPM_REPOSITORY: 'konard/international-business-guide',
+        PREFLIGHT_MODE: 'release',
+        ACTIONS_ID_TOKEN_REQUEST_URL: OIDC_URL,
+      };
+      writeFileSync(
+        join(fixtures, 'package.json'),
+        JSON.stringify({
+          name: '@link-foundation/example-package-name',
+          repository: 'https://github.com/konard/international-business-guide',
+          version: '1.0.0',
+        })
+      );
+      const blocked = await runPreflight(
+        { ...env, JS_ROOT: fixtures },
+        fixtures
+      );
+      expect(blocked.code).toBe(1);
+      expect(blocked.stdout).not.toContain('refused credential');
+      expect(existsSync(join(fixtures, 'requests'))).toBe(false);
+      const result = await runPreflight(env, fixtures);
+      expect(result.code).toBe(0);
+      expect(result.stdout).toContain(
+        'npm OIDC identity and package mapping verified'
+      );
+    } finally {
+      rmSync(fixtures, { recursive: true, force: true });
+    }
+  }
+);
 describe('npm OIDC package exchange regression', () => {
   for (const exchangeStatus of [401, 403, 404, 429, 500, 0]) {
     itUnless(sandboxed)(
@@ -490,16 +525,16 @@ describe('npm OIDC package exchange regression', () => {
     [
       404,
       [
-        'npm has no package @link-foundation/example-package-name yet',
+        'npm could not find a public package @konard/international-business-guide (404)',
         'Add an NPM_TOKEN repository secret',
         'https://github.com/acme/widget/settings/secrets/actions',
-        'add a trusted publisher for acme/widget, workflow release.yml, at https://www.npmjs.com/package/@link-foundation/example-package-name/access',
+        'add a trusted publisher for acme/widget, workflow release.yml, at https://www.npmjs.com/package/@konard/international-business-guide/access',
       ],
     ],
     [
       200,
       [
-        'npm rejected the OIDC exchange for @link-foundation/example-package-name (404): add a trusted publisher for acme/widget',
+        'npm rejected the OIDC exchange for @konard/international-business-guide (404): add a trusted publisher for acme/widget',
       ],
     ],
     ['000', ['the package lookup answered 000']],
@@ -523,7 +558,7 @@ describe('npm OIDC package exchange regression', () => {
         }
         expect(stdout).toContain('::error::release-preflight: npm ');
         expect(readFileSync(join(fixtures, 'requests'), 'utf8')).toContain(
-          'https://registry.npmjs.org/%40link-foundation%2Fexample-package-name'
+          'https://registry.npmjs.org/%40konard%2Finternational-business-guide'
         );
       }
     );

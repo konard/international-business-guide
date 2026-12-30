@@ -1,5 +1,5 @@
 ---
-'@link-foundation/example-package-name': patch
+'@konard/international-business-guide': patch
 ---
 
 Make CI survive GitHub infrastructure failures:

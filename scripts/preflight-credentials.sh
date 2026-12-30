@@ -98,7 +98,7 @@ explain_npm_exchange_404() {
   status="${status##*"$NEWLINE"}"
   case "$status" in
     404)
-      bad "npm has no package ${name} yet, and npm configures trusted publishing only for published packages. Add an NPM_TOKEN repository secret (a granular token allowed to publish ${name}) at ${secrets} for the first release, then add a trusted publisher for ${repo}, workflow release.yml, at ${access} and delete the secret"
+      bad "npm could not find a public package ${name} (404). Confirm ownership of the npm scope and the package name. First publication requires a bootstrap token. Add an NPM_TOKEN repository secret (a granular token allowed to publish ${name}) at ${secrets} for the first release, then add a trusted publisher for ${repo}, workflow release.yml, at ${access} and delete the secret"
       ;;
     200)
       bad "npm rejected the OIDC exchange for ${name} (404): add a trusted publisher for ${repo}, workflow release.yml, at ${access}"
@@ -438,7 +438,7 @@ if [ "$n_fail" -gt 0 ]; then
   if [ "$MODE" = 'release' ]; then
     emit_annotations error "$failures"
     append_summary failed
-    printf '::error::release-preflight: refusing to release with %d refused credential(s)\n' "$n_fail"
+    printf '::error::release-preflight: refusing to release with %d failed preflight check(s)\n' "$n_fail"
     exit 1
   fi
   emit_annotations warning "$failures"

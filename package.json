@@ -1,7 +1,7 @@
 {
-  "name": "@link-foundation/example-package-name",
+  "name": "@konard/international-business-guide",
   "version": "0.11.31",
-  "description": "A JavaScript/TypeScript package template for AI-driven development",
+  "description": "Example library and CLI for the International Business Guide repository",
   "type": "module",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -64,7 +64,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/link-foundation/js-ai-driven-development-pipeline-template.git"
+    "url": "git+https://github.com/konard/international-business-guide.git"
   },
   "engines": {
     "node": ">=20.0.0"

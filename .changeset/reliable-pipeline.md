@@ -1,5 +1,5 @@
 ---
-'@link-foundation/example-package-name': patch
+'@konard/international-business-guide': patch
 ---
 
 Harden CI installs, security evidence, cache ownership and recovery of staged releases.
