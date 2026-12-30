@@ -57,6 +57,12 @@ async function exercise(browser) {
   await choose('type', 'company');
   await tab('Providers');
   assert.equal(await page.locator('.offer').count(), 10);
+  assert.doesNotMatch(
+    (await page.locator('.offer').allInnerTexts()).join(' '),
+    /Osome|Smart Formations/
+  );
+  assert.match(await page.innerText('#panel'), /Smart Formations/);
+  assert.match(await page.innerText('#panel'), /Companies House · 09595646/);
   const first = page.locator('.offer').first();
   const packagePrice = await first.locator('strong').innerText();
   assert.match(await first.innerText(), /Filing included/);

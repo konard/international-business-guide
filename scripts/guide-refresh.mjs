@@ -20,6 +20,9 @@ export function reviewSources(guide) {
   for (const offer of [...guide.providers, ...guide.unverified]) {
     links.add(offer.url);
     links.add(offer.addressUrl);
+    if (offer.registry) {
+      links.add(offer.registry.url);
+    }
   }
   Object.values(guide.references).forEach(({ url }) => links.add(url));
   return [...links];

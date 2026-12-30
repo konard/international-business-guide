@@ -204,6 +204,56 @@
     "digest": "d522953222690003433335b31549c90fbdf3ea310a821ed2dc37a4e78e3a57fd",
     "checkedAt": "2026-12-30T14:37:51.019Z"
   },
+  "https://find-and-update.company-information.service.gov.uk/company/04214713": {
+    "method": "DOM",
+    "digest": "28714693ccb72f0395d117816b4b444e0c38654f4d0a56364c25b986c1c49c72",
+    "checkedAt": "2026-12-30T15:00:32.618Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/05100477": {
+    "method": "DOM",
+    "digest": "9685342b3610713cc2a2efbc36eeae265c6c60bdd5dc9d0bcb2238534b0495db",
+    "checkedAt": "2026-12-30T15:00:35.942Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/05370296": {
+    "method": "DOM",
+    "digest": "91630dd4af9248caeb8a89436b5a585cb66c3f537f368f35be60190c8489bf2a",
+    "checkedAt": "2026-12-30T15:00:45.613Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/08683949": {
+    "method": "DOM",
+    "digest": "08dcfd657fb4df7a482045a472cde041bb21eceec81420857244519d54ef5763",
+    "checkedAt": "2026-12-30T15:00:25.261Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/09010176": {
+    "method": "DOM",
+    "digest": "685484916ee09fd45df93e8deb9e385bfccb231ebaa7cfc71403892e0c9c84da",
+    "checkedAt": "2026-12-30T15:00:22.097Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/09094616": {
+    "method": "DOM",
+    "digest": "0e18960e7e4cd900433cf6bfecc08bdbf4a64abfe310ffeabbb09292764a6c8c",
+    "checkedAt": "2026-12-30T15:00:29.322Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/09595646": {
+    "method": "DOM",
+    "digest": "5d45313b07b0adc579a4c648d769b3628cfa1c5cfc76dc7863ee09bb1bb5a73e",
+    "checkedAt": "2026-12-30T15:00:39.172Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/11952830": {
+    "method": "DOM",
+    "digest": "871d600d738d956f858bb0470a84d670c5b87f7b6326f1603246fa05f63993dc",
+    "checkedAt": "2026-12-30T15:00:52.031Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/12123095": {
+    "method": "DOM",
+    "digest": "914a4e3cf81fa6ede1645263e337569b2b49639f55063dc214097aebd5e98515",
+    "checkedAt": "2026-12-30T15:00:42.373Z"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/13656521": {
+    "method": "DOM",
+    "digest": "bd4e96b8e808911f285fb0aa4478b89f68d79ed499487a32ffb8386820df3450",
+    "checkedAt": "2026-12-30T15:00:48.807Z"
+  },
   "https://guichet.public.lu/en/citoyens/citoyennete/nationalite-luxembourgeoise/acquisition-recouvrement/naturalisation.html": {
     "method": "DOM",
     "digest": "99fbe48d79c7f834c78b21ab17dd0461829c1ea876883d5cc78ec8f6e12f2c81",
@@ -413,6 +463,11 @@
     "method": "DOM",
     "digest": "864c5849c0245550ae5f86b98958efdba6ff917bb41ec38cc93131a80af60144",
     "checkedAt": "2026-12-30T14:39:35.431Z"
+  },
+  "https://osome.com/uk/terms-of-business/": {
+    "method": "DOM",
+    "digest": "0b844fae125e99c618b226c7ab99bee7eeca210f34d490beb4248b2233a37cb7",
+    "checkedAt": "2026-12-30T15:01:16.276Z"
   },
   "https://qonto.com/fr/pricing/creation?select-toggle=micro": {
     "method": "DOM",

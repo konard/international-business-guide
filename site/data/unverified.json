@@ -26,5 +26,43 @@
     "note": "Standard package includes a nominee director for 12 months, address and secretary. The terms give a registered office for Statrys Singapore Pte. Ltd. We could not confirm one for the corporate services entity named on the offer.",
     "url": "https://statrys.com/sg/company-incorporation-services",
     "collectedAt": "2026-12-30T14:03:35Z"
+  },
+  {
+    "name": "Smart Formations",
+    "legalName": "Smart Registrations Limited",
+    "address": null,
+    "addressUrl": "https://www.smart-formations.co.uk/terms-and-conditions/",
+    "code": "GB",
+    "type": "company",
+    "currency": "GBP",
+    "price": 101.99,
+    "includesFiling": true,
+    "note": "The terms for Smart Registrations Limited give 27 Old Gloucester Street. Companies House lists 27 Old Gloucester Road with the same postcode. Confirm the registered office before relying on this offer.",
+    "url": "https://www.smart-formations.co.uk/",
+    "collectedAt": "2026-12-30T14:01:57Z",
+    "registry": {
+      "title": "Companies House · 12123095",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/12123095",
+      "collectedAt": "2026-12-30T15:00:42.373Z"
+    }
+  },
+  {
+    "name": "Osome",
+    "legalName": "Osome Ltd",
+    "address": null,
+    "addressUrl": "https://osome.com/uk/terms-of-business/",
+    "code": "GB",
+    "type": "company",
+    "currency": "GBP",
+    "price": 100,
+    "includesFiling": true,
+    "note": "The UK terms name 35 New Broad Street as the registered office of Osome Ltd. Companies House lists 86–90 Paul Street. Confirm the current terms and address with the company.",
+    "url": "https://osome.com/uk/register-a-company/",
+    "collectedAt": "2026-12-30T14:00:53Z",
+    "registry": {
+      "title": "Companies House · 11952830",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/11952830",
+      "collectedAt": "2026-12-30T15:00:52.031Z"
+    }
   }
 ]

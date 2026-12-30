@@ -192,6 +192,9 @@ function validateProviders(providers, unverified, destinations, rates, rules) {
   for (const item of [...providers, ...unverified]) {
     source({ ...item, title: item.name });
     https(item.addressUrl);
+    if (item.registry) {
+      source(item.registry);
+    }
     assert.ok(rules.entities.includes(item.type));
     assert.ok(
       destinations.has(item.code) && rates.rates[item.currency],

@@ -675,6 +675,7 @@ function providerRow(offer, index) {
       : null,
     el('p', '', local(offer.note)),
     el('p', 'address', icon('destination'), offer.address),
+    offer.registry ? sourceRow(offer.registry) : null,
     ...[...new Set([offer.addressUrl, offer.url])].map((url) => {
       const check = guide.checks[url];
       if (!check?.unavailable && !check?.changed) {
@@ -715,6 +716,8 @@ function providers() {
     ...excluded.map((offer) =>
       details(`${offer.name} · ${t('unverified')}`, [
         el('p', '', local(offer.note)),
+        sourceRow({ ...offer, title: t('evidence'), url: offer.addressUrl }),
+        offer.registry ? sourceRow(offer.registry) : null,
         sourceRow({ ...offer, title: t('pricing') }),
       ])
     ),
@@ -735,6 +738,9 @@ function sources() {
   for (const offer of [...guide.providers, ...guide.unverified].filter(
     ({ code }) => code === state.code
   )) {
+    if (offer.registry) {
+      add(offer.registry);
+    }
     add({ ...offer, title: `${offer.name} · ${t('pricing')}` });
     add({
       ...offer,

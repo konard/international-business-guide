@@ -11,7 +11,12 @@
     "includesFiling": false,
     "note": "Basic includes company documents. Supply your own registered office. Add VAT and the filing fee.",
     "url": "https://www.qualitycompanyformations.co.uk/",
-    "collectedAt": "2026-12-30T14:00:28Z"
+    "collectedAt": "2026-12-30T14:00:28Z",
+    "registry": {
+      "title": "Companies House · 09010176",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09010176",
+      "collectedAt": "2026-12-30T15:00:22.097Z"
+    }
   },
   {
     "name": "Quality Company Formations",
@@ -25,7 +30,12 @@
     "includesFiling": false,
     "note": "Add VAT and the filing fee. Supply suitable articles if you plan to seek charity status separately.",
     "url": "https://www.qualitycompanyformations.co.uk/formation-packages/guarantee/",
-    "collectedAt": "2026-12-30T14:01:56Z"
+    "collectedAt": "2026-12-30T14:01:56Z",
+    "registry": {
+      "title": "Companies House · 09010176",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09010176",
+      "collectedAt": "2026-12-30T15:00:22.097Z"
+    }
   },
   {
     "name": "Rapid Formations",
@@ -39,7 +49,12 @@
     "includesFiling": false,
     "note": "Basic online formation. Add VAT and the filing fee. Separate non-resident packages are available.",
     "url": "https://www.rapidformations.co.uk/",
-    "collectedAt": "2026-12-30T14:00:29Z"
+    "collectedAt": "2026-12-30T14:00:29Z",
+    "registry": {
+      "title": "Companies House · 08683949",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08683949",
+      "collectedAt": "2026-12-30T15:00:25.261Z"
+    }
   },
   {
     "name": "Rapid Formations",
@@ -53,7 +68,12 @@
     "includesFiling": false,
     "note": "Online incorporation for a company limited by guarantee. Add VAT and the filing fee.",
     "url": "https://www.rapidformations.co.uk/compare-packages/guarantee/",
-    "collectedAt": "2026-12-30T14:01:57Z"
+    "collectedAt": "2026-12-30T14:01:57Z",
+    "registry": {
+      "title": "Companies House · 08683949",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/08683949",
+      "collectedAt": "2026-12-30T15:00:25.261Z"
+    }
   },
   {
     "name": "Your Company Formations",
@@ -67,7 +87,12 @@
     "includesFiling": false,
     "note": "Digital package. Add VAT and the filing fee. Printed documents cost extra.",
     "url": "https://www.yourcompanyformations.co.uk/",
-    "collectedAt": "2026-12-30T14:00:30Z"
+    "collectedAt": "2026-12-30T14:00:30Z",
+    "registry": {
+      "title": "Companies House · 09094616",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09094616",
+      "collectedAt": "2026-12-30T15:00:29.322Z"
+    }
   },
   {
     "name": "Your Company Formations",
@@ -81,11 +106,16 @@
     "includesFiling": false,
     "note": "Includes the incorporation certificate, memorandum and articles. Add VAT and the filing fee.",
     "url": "https://www.yourcompanyformations.co.uk/packages/limited-by-guarantee/",
-    "collectedAt": "2026-12-30T14:01:59Z"
+    "collectedAt": "2026-12-30T14:01:59Z",
+    "registry": {
+      "title": "Companies House · 09094616",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09094616",
+      "collectedAt": "2026-12-30T15:00:29.322Z"
+    }
   },
   {
     "name": "Companies MadeSimple",
-    "legalName": "The Made Simple Group Ltd",
+    "legalName": "Made Simple Group Limited",
     "address": "20 Wenlock Road, London N1 7GU, UK",
     "addressUrl": "https://www.companiesmadesimple.com/terms-and-conditions",
     "code": "GB",
@@ -95,11 +125,16 @@
     "includesFiling": true,
     "note": "Promotional Privacy package with registered office. Add VAT. Check the current price and address renewal costs.",
     "url": "https://www.companiesmadesimple.com/",
-    "collectedAt": "2026-12-30T14:00:59Z"
+    "collectedAt": "2026-12-30T14:00:59Z",
+    "registry": {
+      "title": "Companies House · 04214713",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04214713",
+      "collectedAt": "2026-12-30T15:00:32.618Z"
+    }
   },
   {
     "name": "Companies MadeSimple",
-    "legalName": "The Made Simple Group Ltd",
+    "legalName": "Made Simple Group Limited",
     "address": "20 Wenlock Road, London N1 7GU, UK",
     "addressUrl": "https://www.companiesmadesimple.com/terms-and-conditions",
     "code": "GB",
@@ -109,12 +144,17 @@
     "includesFiling": true,
     "note": "Includes a printed certificate and digital memorandum and articles. Add VAT. Address privacy costs extra.",
     "url": "https://www.companiesmadesimple.com/packages/company-limited-by-guarantee",
-    "collectedAt": "2026-12-30T14:01:58Z"
+    "collectedAt": "2026-12-30T14:01:58Z",
+    "registry": {
+      "title": "Companies House · 04214713",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04214713",
+      "collectedAt": "2026-12-30T15:00:32.618Z"
+    }
   },
   {
     "name": "The Company Wizard",
     "legalName": "The Company Wizard Ltd",
-    "address": "1 Scarcroft Road, York YO23 1ND, UK",
+    "address": "First Floor, 1 Scarcroft Road, York YO23 1ND, UK",
     "addressUrl": "https://www.companywizard.co.uk/support/terms_and_conditions",
     "code": "GB",
     "type": "company",
@@ -123,12 +163,17 @@
     "includesFiling": true,
     "note": "Basic includes digital documents. Add VAT. Confirm the final amount as an older FAQ entry quotes a different filing fee.",
     "url": "https://www.companywizard.co.uk/support/company_formation_faqs",
-    "collectedAt": "2026-12-30T14:02:20Z"
+    "collectedAt": "2026-12-30T14:02:20Z",
+    "registry": {
+      "title": "Companies House · 05100477",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05100477",
+      "collectedAt": "2026-12-30T15:00:35.942Z"
+    }
   },
   {
     "name": "The Company Wizard",
     "legalName": "The Company Wizard Ltd",
-    "address": "1 Scarcroft Road, York YO23 1ND, UK",
+    "address": "First Floor, 1 Scarcroft Road, York YO23 1ND, UK",
     "addressUrl": "https://www.companywizard.co.uk/support/terms_and_conditions",
     "code": "GB",
     "type": "guarantee",
@@ -137,11 +182,16 @@
     "includesFiling": true,
     "note": "First-order price after a £3 discount. Add VAT. Confirm the full filing charge before ordering.",
     "url": "https://www.companywizard.co.uk/support/coform_limited_by_guarantee",
-    "collectedAt": "2026-12-30T14:03:15Z"
+    "collectedAt": "2026-12-30T14:03:15Z",
+    "registry": {
+      "title": "Companies House · 05100477",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05100477",
+      "collectedAt": "2026-12-30T15:00:35.942Z"
+    }
   },
   {
     "name": "Tide",
-    "legalName": "Tide Platform Limited",
+    "legalName": "Tide Platform Ltd",
     "address": "4th Floor, The Featherstone Building, 66 City Road, London EC1Y 2AL, UK",
     "addressUrl": "https://www.tide.co/company-registration/",
     "code": "GB",
@@ -151,21 +201,12 @@
     "includesFiling": true,
     "note": "Subsidised offer bundled with a Tide business account. Requires a UK-based business, photo ID and applicant over 18. Check account eligibility.",
     "url": "https://www.tide.co/company-registration/",
-    "collectedAt": "2026-12-30T14:00:40Z"
-  },
-  {
-    "name": "Smart Formations",
-    "legalName": "Smart Registrations Limited",
-    "address": "27 Old Gloucester Street, London WC1N 3AX, UK",
-    "addressUrl": "https://www.smart-formations.co.uk/terms-and-conditions/",
-    "code": "GB",
-    "type": "company",
-    "currency": "GBP",
-    "price": 101.99,
-    "includesFiling": true,
-    "note": "Starter package with filing. Add VAT. The registered office service is available on higher tiers.",
-    "url": "https://www.smart-formations.co.uk/",
-    "collectedAt": "2026-12-30T14:01:57Z"
+    "collectedAt": "2026-12-30T14:00:40Z",
+    "registry": {
+      "title": "Companies House · 09595646",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09595646",
+      "collectedAt": "2026-12-30T15:00:39.172Z"
+    }
   },
   {
     "name": "Coddan",
@@ -179,7 +220,12 @@
     "includesFiling": true,
     "note": "EasyForm includes a digital certificate, memorandum and model articles. Confirm VAT and additional officer charges.",
     "url": "https://www.coddan.co.uk/",
-    "collectedAt": "2026-12-30T14:01:54Z"
+    "collectedAt": "2026-12-30T14:01:54Z",
+    "registry": {
+      "title": "Companies House · 05370296",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05370296",
+      "collectedAt": "2026-12-30T15:00:45.613Z"
+    }
   },
   {
     "name": "Sleek",
@@ -193,21 +239,12 @@
     "includesFiling": true,
     "note": "Essential Formation includes a registered office for 12 months, director service address and first confirmation statement. Add VAT.",
     "url": "https://sleek.com/uk/company-incorporation/",
-    "collectedAt": "2026-12-30T14:01:33Z"
-  },
-  {
-    "name": "Osome",
-    "legalName": "Osome Ltd",
-    "address": "35 New Broad Street, London EC2M 1NH, UK",
-    "addressUrl": "https://osome.com/hk/terms-of-business/",
-    "code": "GB",
-    "type": "company",
-    "currency": "GBP",
-    "price": 100,
-    "includesFiling": true,
-    "note": "Basic for residents includes digital incorporation and share certificates. Check address and non-resident pricing separately.",
-    "url": "https://osome.com/uk/register-a-company/",
-    "collectedAt": "2026-12-30T14:00:53Z"
+    "collectedAt": "2026-12-30T14:01:33Z",
+    "registry": {
+      "title": "Companies House · 13656521",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/13656521",
+      "collectedAt": "2026-12-30T15:00:48.807Z"
+    }
   },
   {
     "name": "Osome",
@@ -459,7 +496,12 @@
     "includesFiling": true,
     "note": "CLGEssential for companies limited by guarantee. Add VAT and supply a suitable registered office.",
     "url": "https://www.coddan.co.uk/non-profit-company-formation-in-uk/company-limited-by-guarantee-formation-in-uk/",
-    "collectedAt": "2026-12-30T14:12:37Z"
+    "collectedAt": "2026-12-30T14:12:37Z",
+    "registry": {
+      "title": "Companies House · 05370296",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05370296",
+      "collectedAt": "2026-12-30T15:00:45.613Z"
+    }
   },
   {
     "name": "Offshore Company Corp",

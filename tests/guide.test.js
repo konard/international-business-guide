@@ -163,6 +163,15 @@ describe('Guide sources and publication', () => {
       10
     );
     assert.ok(guide.unverified.some((item) => item.name === 'Statrys'));
+    const disputed = guide.unverified.filter(({ code }) => code === 'GB');
+    assert.deepEqual(disputed.map(({ name }) => name).sort(), [
+      'Osome',
+      'Smart Formations',
+    ]);
+    for (const offer of disputed) {
+      assert.ok(guide.checks[offer.registry.url]);
+      assert.equal(offer.address, null);
+    }
     assert.equal(new Set(guide.rules.Schengen).size, 29);
     assert.ok(
       guide.visas.SO.links.some((url) => url === 'https://etas.gov.so/')
@@ -223,6 +232,9 @@ describe('Guide sources and publication', () => {
       assert.throws(() => incorporationFee([{ slug, body }]), /Review/);
     }
   });
+});
+
+describe('Guide refresh and delivery', () => {
   it('rechecks every unique curated source without renewing reviewed dates', async () => {
     const { audit, reviewSources } =
       await import('../scripts/guide-refresh.mjs');
