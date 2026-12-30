@@ -223,6 +223,11 @@ describe('Guide sources and publication', () => {
     const guide = await snapshot();
     const before = guide.providers[0].collectedAt;
     const urls = reviewSources(guide);
+    assert.deepEqual(Object.keys(guide.checks).sort(), [...urls].sort());
+    for (const record of Object.values(guide.checks)) {
+      assert.match(record.digest, /^[a-f0-9]{64}$/);
+      assert.ok(Number.isFinite(Date.parse(record.checkedAt)));
+    }
     guide.checks[urls[1]] = { digest: 'before' };
     const calls = [];
     const checks = await audit(guide, null, (_browser, url) => {

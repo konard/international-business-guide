@@ -43,6 +43,24 @@ export function incorporationFee(parts) {
 
 async function governmentApi(url) {
   const { origin, pathname } = new URL(url);
+  if (url === 'https://laws.e-gov.go.jp/law/325AC0000000147') {
+    const law = await fetch(
+      'https://laws.e-gov.go.jp/api/2/law_data/325AC0000000147',
+      {
+        signal: AbortSignal.timeout(15000),
+      }
+    );
+    if (law.ok) {
+      const record = await law.json();
+      if (
+        record.law_info?.law_id === '325AC0000000147' &&
+        record.revision_info?.law_title === '国籍法'
+      ) {
+        return record.law_full_text;
+      }
+    }
+    return null;
+  }
   if (origin !== 'https://www.gov.uk') {
     return null;
   }
@@ -60,13 +78,24 @@ async function governmentApi(url) {
 }
 
 async function pageText(browser, url) {
-  const extract = () =>
-    (document.querySelector('main') ?? document.body).innerText.slice(
-      0,
-      200000
-    );
+  const extract = () => {
+    const root = document.querySelector('main') ?? document.body;
+    // Some registries (e.g. PRH Finland) hide the server-rendered article
+    // until client code runs. Read the actual prose without enabling scripts.
+    const text =
+      root.innerText ||
+      Array.from(
+        root.querySelectorAll('h1,h2,p,li'),
+        (item) => item.textContent
+      ).join(' ');
+    return text.slice(0, 200000);
+  };
   try {
-    return await visit(browser, url, extract);
+    const text = await visit(browser, url, extract);
+    if (!text || text.length < 100) {
+      throw new Error('Empty document');
+    }
+    return text;
   } catch {
     // A browser navigation may fail on a transient HTTP error. Replay one
     // HTTPS response in the same scriptless browser. A redirect to another

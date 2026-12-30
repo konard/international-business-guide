@@ -31,7 +31,7 @@ export function visaLinks(html) {
   return parseLinks(candidates);
 }
 
-async function extract(url) {
+export async function extract(url) {
   const endpoint = url.replace('gov.uk/', 'gov.uk/api/content/');
   const response = await fetch(endpoint, {
     signal: AbortSignal.timeout(20000),
@@ -69,7 +69,9 @@ export async function collectVisas(world, previous = {}) {
   let refreshed = 0;
   for (let i = 0; i < urls.length; i += 3) {
     const batch = urls.slice(i, i + 3);
-    const rows = await Promise.allSettled(batch.map(extract));
+    const rows = await Promise.allSettled(
+      batch.map((url) => extract(url).catch(() => extract(url)))
+    );
     for (const [index, row] of rows.entries()) {
       const url = batch[index];
       if (row.status === 'fulfilled') {
