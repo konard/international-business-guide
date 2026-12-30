@@ -36,7 +36,7 @@
 // - docs/ folder (documentation)
 //
 // Outputs (written to GITHUB_OUTPUT):
-//   js-changed, docs-changed, any-code-changed
+//   js-changed, docs-changed, test-input-changed, any-code-changed
 
 import { execFileSync } from 'child_process';
 import { appendFileSync } from 'fs';
@@ -335,6 +335,16 @@ function detectChanges() {
       /\.(mjs|cjs|js)$/.test(file)
   );
   setOutput('js-changed', jsChanged ? 'true' : 'false');
+
+  // These paths are outside the release package but read by the Bun suite.
+  const testInputChanged = packageChangedFiles.some(
+    (file) =>
+      file.startsWith('examples/universal-app/') ||
+      file === 'docs/case-studies/issue-3/original-format-release-notes.mjs' ||
+      file === 'docs/case-studies/issue-33/README.md' ||
+      file === 'docs/case-studies/issue-33/ci-logs/release-24395209194.txt'
+  );
+  setOutput('test-input-changed', String(testInputChanged));
 
   const docsChanged = relevantChangedFiles.some((file) => file.endsWith('.md'));
   setOutput('docs-changed', docsChanged ? 'true' : 'false');

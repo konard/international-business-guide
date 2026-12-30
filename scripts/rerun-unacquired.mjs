@@ -136,14 +136,32 @@ export function classifyJobs(jobs, { gateJobs = GATE_JOBS } = {}) {
 /** Every job of one run attempt, following pagination. */
 export async function listJobs(request, { repository, runId, attempt }) {
   const jobs = [];
+  let total;
+  const ids = new Set();
   for (let page = 1; ; page++) {
     const body = await request(
       'GET',
       `/repos/${repository}/actions/runs/${runId}/attempts/${attempt}/jobs?per_page=100&page=${page}`
     );
-    const batch = body?.jobs ?? [];
+    const batch = body?.jobs;
+    total ??= body?.total_count;
+    if (
+      !Number.isSafeInteger(total) ||
+      total < 0 ||
+      body.total_count !== total ||
+      !Array.isArray(batch) ||
+      batch.length !== Math.min(100, total - jobs.length)
+    ) {
+      throw new Error('Incomplete attempt jobs response');
+    }
+    for (const job of batch) {
+      if (job.id !== undefined && ids.has(job.id)) {
+        throw new Error('Duplicate attempt jobs');
+      }
+      ids.add(job.id);
+    }
     jobs.push(...batch);
-    if (batch.length < 100 || jobs.length >= (body.total_count ?? 0)) {
+    if (jobs.length === total) {
       return jobs;
     }
   }
@@ -161,11 +179,14 @@ async function reasonToSkip(request, repository, run, maxAttempts) {
     'GET',
     `/repos/${repository}/actions/runs/${run.id}`
   );
-  if (current.status !== 'completed' || current.run_attempt > run.run_attempt) {
+  if (
+    current.status !== 'completed' ||
+    current.run_attempt !== run.run_attempt
+  ) {
     return `the run was already rerun (attempt ${current.run_attempt}, ${current.status})`;
   }
   if (!run.head_branch || !run.workflow_id) {
-    return '';
+    return 'cannot verify latest workflow run';
   }
   const query = new URLSearchParams({
     branch: run.head_branch,
@@ -176,10 +197,10 @@ async function reasonToSkip(request, repository, run, maxAttempts) {
     'GET',
     `/repos/${repository}/actions/workflows/${run.workflow_id}/runs?${query}`
   );
-  if (latest[0] && latest[0].id > run.id) {
+  if (latest?.[0]?.id > run.id) {
     return `newer run ${latest[0].id} of ${run.head_branch} supersedes it`;
   }
-  return '';
+  return latest?.[0]?.id === run.id ? '' : 'cannot verify latest workflow run';
 }
 
 /**

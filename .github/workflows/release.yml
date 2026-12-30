@@ -60,6 +60,7 @@ jobs:
     outputs:
       js-changed: ${{ steps.changes.outputs.js-changed }}
       docs-changed: ${{ steps.changes.outputs.docs-changed }}
+      test-input-changed: ${{ steps.changes.outputs.test-input-changed }}
       any-code-changed: ${{ steps.changes.outputs.any-code-changed }}
     steps:
       - uses: actions/checkout@v7
@@ -318,6 +319,7 @@ jobs:
       (
         github.event_name == 'push' ||
         needs.detect-changes.outputs.any-code-changed == 'true' ||
+        needs.detect-changes.outputs.test-input-changed == 'true' ||
         (
           github.event_name == 'workflow_dispatch' &&
           github.event.inputs.release_mode == 'instant'
@@ -1106,7 +1108,19 @@ jobs:
       - name: Fail the run when a required job was cancelled or failed
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
-          REQUIRED_SUCCESS_JOBS: ${{ github.event_name == 'push' && 'detect-changes test-compilation check-file-line-limits lint test validate-docs npm-audit' || '' }}
+          REQUIRED_SUCCESS_JOBS: >-
+            ${{ github.event_name == 'push' && 'detect-changes test-compilation check-file-line-limits lint test validate-docs npm-audit release-preflight release' || '' }}
+            ${{ github.event_name == 'pull_request' && 'detect-changes version-check docker-build' || '' }}
+            ${{ github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true' && 'changeset-check check-file-line-limits lint test' || '' }}
+            ${{ needs.detect-changes.outputs.js-changed == 'true' && 'test-compilation' || '' }}
+            ${{ needs.detect-changes.outputs.docs-changed == 'true' && 'validate-docs check-file-line-limits lint' || '' }}
+            ${{ needs.detect-changes.outputs.test-input-changed == 'true' && 'test' || '' }}
+            ${{ github.event_name == 'workflow_dispatch' && 'test-compilation check-file-line-limits lint' || '' }}
+            ${{ inputs.release_mode == 'instant' && 'test' || '' }}
+            ${{ inputs.release_mode == 'instant' && github.ref == 'refs/heads/main' && 'npm-audit release-preflight instant-release' || '' }}
+            ${{ inputs.release_mode == 'changeset-pr' && 'changeset-pr' || '' }}
+            ${{ (needs.release.outputs.published == 'true' || needs.instant-release.outputs.published == 'true') && 'docker-publish-config' || '' }}
+            ${{ needs.docker-publish-config.outputs.enabled == 'true' && 'docker-publish-build docker-publish' || '' }}
           GH_TOKEN: ${{ github.token }}
           RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           HEAD_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}

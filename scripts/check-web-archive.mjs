@@ -79,6 +79,12 @@ export { extractErrorsSection } from './lychee-report.mjs';
  *   unresolvable root-relative links, ...)
  */
 export function extractBrokenLinks(content) {
+  const { urls, others } = parseReport(content);
+  return { urls, others };
+}
+
+function parseReport(content) {
+  let count = 0;
   const section = [
     extractErrorsSection(content),
     extractErrorsSection(content, 'Timeouts'),
@@ -100,6 +106,7 @@ export function extractBrokenLinks(content) {
     if (!link) {
       continue;
     }
+    count++;
     if (/^https?:\/\//i.test(link)) {
       if (!urls.includes(link)) {
         urls.push(link);
@@ -109,7 +116,7 @@ export function extractBrokenLinks(content) {
     }
   }
 
-  return { urls, others };
+  return { urls, others, count };
 }
 
 /**
@@ -404,13 +411,15 @@ function readRequiredReport(lycheeOutput) {
   }
 
   const content = readFileSync(lycheeOutput, 'utf-8');
-  const { urls: extractedUrls, others: unarchivableLinks } =
-    extractBrokenLinks(content);
+  const {
+    urls: extractedUrls,
+    others: unarchivableLinks,
+    count,
+  } = parseReport(content);
   const checkerFailed =
     process.env.LYCHEE_EXIT_CODE !== undefined &&
     process.env.LYCHEE_EXIT_CODE !== '0';
-  const hasFailures = extractedUrls.length + unarchivableLinks.length > 0;
-  validateLycheeReport(content, hasFailures, checkerFailed);
+  validateLycheeReport(content, count, checkerFailed);
 
   return { extractedUrls, unarchivableLinks };
 }

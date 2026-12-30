@@ -290,7 +290,7 @@ jobs:
           for attempt in {1..30}; do
             echo "Waiting for the packaged app (attempt ${attempt}/30)"
             if [[ -d examples/universal-app/out ]] &&
-              [[ -n "$(find examples/universal-app/out -mindepth 1 -print -quit)" ]]; then
+              [[ -n "$(find examples/universal-app/out -type f -name app.asar -size +0c -print -quit)" ]]; then
               find examples/universal-app/out -maxdepth 2 -mindepth 1 -print
               exit 0
             fi
@@ -616,6 +616,13 @@ jobs:
       - name: Fail the run when a required job was cancelled or failed
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
+          REQUIRED_SUCCESS_JOBS: >-
+            web-build preview-tools
+            ${{ github.event_name != 'schedule' && !inputs.refresh_guide && 'desktop-package' || '' }}
+            ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || inputs.refresh_guide) && 'pages-prerequisite pages-deploy' || '' }}
+            ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.refresh_guide)) && 'preview-regen' || '' }}
+            ${{ github.event_name == 'workflow_dispatch' && !inputs.refresh_guide && vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true' && 'android-build' || '' }}
+            ${{ github.event_name == 'workflow_dispatch' && !inputs.refresh_guide && vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true' && 'ios-build' || '' }}
           GH_TOKEN: ${{ github.token }}
           RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           HEAD_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}

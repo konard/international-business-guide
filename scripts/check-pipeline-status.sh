@@ -5,7 +5,7 @@ set -euo pipefail
 : "${NEEDS_JSON:?NEEDS_JSON is required (pass toJSON(needs))}"
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-branch_name="${BRANCH_NAME:-main}"
+branch_name="${HEAD_REF:-${BRANCH_NAME:-main}}"
 git_remote="${GIT_REMOTE:-origin}"
 # The base repository advertises refs/pull/N/head even for fork branches.
 head_ref="${HEAD_REF:-refs/heads/${branch_name}}"

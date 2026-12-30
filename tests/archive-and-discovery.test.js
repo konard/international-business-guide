@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path';
 import { describe } from 'test-anywhere';
 import { itUnless, sandboxed } from './helpers/skip.js';
 
-describe('archive and test discovery boundaries', () => {
+describe('archive fallback evidence', () => {
   for (const content of [
     null,
     '',
@@ -22,6 +22,7 @@ describe('archive and test discovery boundaries', () => {
     '# Link Checker Report\n\n| Errors | broken |',
     'malformed report\n- [404] https://broken.example/recovered\n',
     '# Link Checker Report\n\n| Errors | 0 |\n- [404] https://broken.example/recovered\n',
+    '# Link Checker Report\n\n| Errors | 2 |\n- [404] https://broken.example/recovered\n',
     'unreadable-directory',
   ]) {
     itUnless(sandboxed)(
@@ -64,6 +65,9 @@ describe('archive and test discovery boundaries', () => {
       }
     );
   }
+});
+
+describe('archive and test discovery boundaries', () => {
   itUnless(sandboxed)(
     'pins the real hook arguments while keeping maintained source checked',
     () => {
