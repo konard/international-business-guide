@@ -160,7 +160,9 @@ describe('Guide sources and publication', () => {
     );
     assert.ok(guide.unverified.some((item) => item.name === 'Statrys'));
     assert.equal(new Set(guide.rules.Schengen).size, 29);
-    assert.ok(guide.visas.SO.links.includes('https://etas.gov.so/'));
+    assert.ok(
+      guide.visas.SO.links.some((url) => url === 'https://etas.gov.so/')
+    );
     validate(guide);
     const step = guide.profiles.GB.entities[0].steps[0];
     const translation = guide.es[step];

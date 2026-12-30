@@ -66,7 +66,12 @@ export function entrySurvey(archive, world) {
   const strings = strFromU8(member(book, 'xl/sharedStrings.xml'))
     .split('<si>')
     .slice(1)
-    .map((item) => item.split('</si>')[0].replace(/<[^>]+>/g, ''));
+    .map((item) =>
+      Array.from(
+        item.split('</si>')[0].matchAll(/<t(?: [^>]*)?>([^<]*)<\/t>/g),
+        (match) => match[1]
+      ).join('')
+    );
   const sheet = strFromU8(member(book, 'xl/worksheets/sheet2.xml'));
   const names = new Map(world.map(({ code, name }) => [name, code]));
   const economies = {};
