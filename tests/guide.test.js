@@ -169,10 +169,27 @@ describe('Guide sources and publication', () => {
         item.name
       );
     }
+    const firms = rankOffers(
+      guide.providers,
+      profile,
+      company,
+      guide.rates.rates
+    );
+    assert.equal(firms.length, 10);
     assert.equal(
-      rankOffers(guide.providers, profile, company, guide.rates.rates).length,
+      new Set(firms.map((row) => row.registry?.url).filter(Boolean)).size,
       10
     );
+    for (const type of ['company', 'other']) {
+      const french = rankOffers(
+        guide.providers,
+        guide.profiles.FR,
+        { type, fee: null },
+        guide.rates.rates
+      );
+      assert.equal(french.length, 10);
+      assert.equal(french.filter((row) => row.registry).length, 8);
+    }
     assert.ok(guide.unverified.some((item) => item.name === 'Statrys'));
     const disputed = guide.unverified.filter(({ code }) => code === 'GB');
     assert.deepEqual(disputed.map(({ name }) => name).sort(), [
@@ -310,6 +327,40 @@ describe('Passport and visa sources', () => {
 });
 
 describe('Guide refresh and delivery', () => {
+  it('checks active French offices by SIREN and rejects protected, missing or inactive records', async () => {
+    const { registeredOffice } = await import('../scripts/guide-refresh.mjs');
+    const siren = '123456789';
+    const companyRecord = {
+      siren,
+      nom_raison_sociale: 'EXAMPLE',
+      etat_administratif: 'A',
+      siege: { adresse: 'PUBLIC OFFICE' },
+    };
+    const data = {
+      results: [{ ...companyRecord, siren: '111111111' }, companyRecord],
+    };
+    assert.deepEqual(registeredOffice(data, siren), {
+      siren,
+      name: 'EXAMPLE',
+      address: 'PUBLIC OFFICE',
+    });
+    assert.throws(() => registeredOffice(data, '999999999'), /SIREN/);
+    for (const change of [
+      { siege: null },
+      { siege: { adresse: '[PROTÉGÉ]' } },
+      { etat_administratif: 'C' },
+    ]) {
+      assert.throws(
+        () =>
+          registeredOffice(
+            { results: [{ ...companyRecord, ...change }] },
+            siren
+          ),
+        /SIREN/
+      );
+    }
+  });
+
   it('rechecks every unique curated source without renewing reviewed dates', async () => {
     const { audit, reviewSources } =
       await import('../scripts/guide-refresh.mjs');

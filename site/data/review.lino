@@ -204,6 +204,11 @@
     digest "d522953222690003433335b31549c90fbdf3ea310a821ed2dc37a4e78e3a57fd"
     checkedAt "2026-12-30T14:37:51.019Z"
   )
+  "https://find-and-update.company-information.service.gov.uk/company/03479577" (
+    method "DOM"
+    digest "605f1edf20f37d7a7d6c90ba5072bfc5ed5b1121aedd6895fe2c3a2543d49521"
+    checkedAt "2026-12-30T15:48:18.774Z"
+  )
   "https://find-and-update.company-information.service.gov.uk/company/04214713" (
     method "DOM"
     digest "28714693ccb72f0395d117816b4b444e0c38654f4d0a56364c25b986c1c49c72"
@@ -253,6 +258,11 @@
     method "DOM"
     digest "bd4e96b8e808911f285fb0aa4478b89f68d79ed499487a32ffb8386820df3450"
     checkedAt "2026-12-30T15:00:48.807Z"
+  )
+  "https://find-and-update.company-information.service.gov.uk/company/15527316" (
+    method "DOM"
+    digest "7937bf69b7a5f220b1d3c54799650a7477ec6ffcd9dd4e7d18a6edaff3247859"
+    checkedAt "2026-12-30T15:48:09.781Z"
   )
   "https://guichet.public.lu/en/citoyens/citoyennete/nationalite-luxembourgeoise/acquisition-recouvrement/naturalisation.html" (
     method "DOM"
@@ -479,6 +489,46 @@
     digest "ba46011dcb05f661446786875cd1e823ec516c1ba9e0769e2f485b0b7d45cbf1"
     checkedAt "2026-12-30T14:40:49.419Z"
   )
+  "https://recherche-entreprises.api.gouv.fr/search?q=517403572&minimal=true&include=siege" (
+    method "API"
+    digest "47dd88cc802bea4d68694f36f715eadddf4727ac68b343ceb4f050b2772ef0d7"
+    checkedAt "2026-12-30T15:47:47.383Z"
+  )
+  "https://recherche-entreprises.api.gouv.fr/search?q=753107317&minimal=true&include=siege" (
+    method "API"
+    digest "74b164526169951d6dc15aa383c6b4b7e024d0d58900ff9b4c49c237887856bb"
+    checkedAt "2026-12-30T15:47:48.517Z"
+  )
+  "https://recherche-entreprises.api.gouv.fr/search?q=795018886&minimal=true&include=siege" (
+    method "API"
+    digest "148d7c903743b9ddd02fcaa706a0fcf1f03411ede196ceb2b63c8ecf0fea17ce"
+    checkedAt "2026-12-30T15:47:47.943Z"
+  )
+  "https://recherche-entreprises.api.gouv.fr/search?q=809015407&minimal=true&include=siege" (
+    method "API"
+    digest "259ec798a01460ca56e67afad966aacf060bfdb245250aa704e5fa748a56b629"
+    checkedAt "2026-12-30T15:48:28.932Z"
+  )
+  "https://recherche-entreprises.api.gouv.fr/search?q=812050474&minimal=true&include=siege" (
+    method "API"
+    digest "da7cb315bd54b367d3ae58447bb8f4160f1268fe9530841a67f90e337779c564"
+    checkedAt "2026-12-30T15:47:49.076Z"
+  )
+  "https://recherche-entreprises.api.gouv.fr/search?q=819489626&minimal=true&include=siege" (
+    method "API"
+    digest "fbba43ab73a26897a5fa599edb846a7d764da43a04e38a1570c38f3e8085fe22"
+    checkedAt "2026-12-30T15:47:50.993Z"
+  )
+  "https://recherche-entreprises.api.gouv.fr/search?q=820648830&minimal=true&include=siege" (
+    method "API"
+    digest "e3f264a438c04a64cd356ff50e71bfd38d3702ace14e38f9a3278b25a23dbf3f"
+    checkedAt "2026-12-30T15:47:46.821Z"
+  )
+  "https://recherche-entreprises.api.gouv.fr/search?q=828701557&minimal=true&include=siege" (
+    method "API"
+    digest "586628828b4f453c3ceee62b1e5591a1123251907ea1408879f99fad600d9ea6"
+    checkedAt "2026-12-30T15:47:50.426Z"
+  )
   "https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html" (
     method "DOM"
     digest "153eedce3044e4185fa0fe343b308cdc08e1dd69e9f5113245eac44f5ea802de"
@@ -553,6 +603,11 @@
     method "DOM"
     digest "34bf108725c2a800a6bf2cb6eb0ca6eb50d72097952e0b79a8debdfd3e8fa071"
     checkedAt "2026-12-30T14:41:28.480Z"
+  )
+  "https://thedocs.worldbank.org/en/doc/bc6351803cb0cd5ad4aba96b7e4aed8c-0540012024/original/B-Ready-Methodology-Handbook-Edition-2.pdf" (
+    method "PDF"
+    digest "1428d3a38859d5713a27fa26bab26fac4372aaeba2424f3ac3895f1fca3d7e30"
+    checkedAt "2026-12-30T15:35:50.852Z"
   )
   "https://unicount.eu/en/" (
     method "DOM"
@@ -803,6 +858,21 @@
     method "DOM"
     digest "f54d7f5df6dc13d800f19327daf9af365b03e9e81c2ae6adc5e7392155506fff"
     checkedAt "2026-12-30T14:39:04.698Z"
+  )
+  "https://www.duport.co.uk/register-a-limited-company" (
+    method "DOM"
+    digest "74c616904e14d4a66c2c10174f1a818a6121badaf54c273c885c2259c827ac19"
+    checkedAt "2026-12-30T15:48:13.379Z"
+  )
+  "https://www.duport.co.uk/sole-trader-registration" (
+    method "DOM"
+    digest "ac4bafd675492ebdb718c291ca46b1313509bfe1282822ed771d2c5b3b694152"
+    checkedAt "2026-12-30T15:48:23.022Z"
+  )
+  "https://www.duport.co.uk/terms-and-conditions" (
+    method "DOM"
+    digest "f6ff13fd079c06cab57a28d4a35e9924d1ac280b7915651e11e7cc18f2b9f47b"
+    checkedAt "2026-12-30T15:48:15.219Z"
   )
   "https://www.e-resident.gov.ee/start-a-company/" (
     method "DOM"
@@ -1275,6 +1345,16 @@
     digest "ee82835feee142382f9804e3b7c6e7d5daf6e35cddd43fb00a6d523803d9cc29"
     checkedAt "2026-12-30T14:40:25.263Z"
   )
+  "https://www.legalvision.fr/cabinet-formalites-juridiques/formalites-legales/immatriculation-de-societe/" (
+    method "DOM"
+    digest "85ac9bc3d851f055204ce4c177f266b8efac40cbcabfea7ef80d8c9133962aed"
+    checkedAt "2026-12-30T15:48:26.173Z"
+  )
+  "https://www.legalvision.fr/p/mentions-legales/" (
+    method "DOM"
+    digest "6994db8fd2c611a2fe861db70d620af92dbe436911755b872cd819b2001d3aec"
+    checkedAt "2026-12-30T15:48:28.371Z"
+  )
   "https://www.legalzoom.com/business/business-formation/llc-overview.html" (
     method "DOM"
     digest "a361484a5edea28a976437237ce3e8f6dffe4776de1cc25374f60a9c9cf6a73f"
@@ -1505,6 +1585,16 @@
     digest "fe87113615219f9f64d51b350eb14f31214052790c14b2890c77c868b6098481"
     checkedAt "2026-12-30T14:40:37.251Z"
   )
+  "https://www.theformationcompany.co.uk/basic-package" (
+    method "DOM"
+    digest "183ade77a96622e7e98d73a2b7b8cc1da24d9737b52f9decc55c794587ead32c"
+    checkedAt "2026-12-30T15:47:59.810Z"
+  )
+  "https://www.theformationcompany.co.uk/contact-us" (
+    method "DOM"
+    digest "d1f4d1bcf824329cccc1ac168960cac0223368bd49a032bb38b6279e2013f1c8"
+    checkedAt "2026-12-30T15:49:04.720Z"
+  )
   "https://www.tide.co/company-registration/" (
     method "DOM"
     digest "aee4be690976b7f9cf469a1b5c3e2220656cdf32c113b2165b65fd7c642aae2e"
@@ -1594,10 +1684,5 @@
     method "DOM"
     digest "188a7dc93db3041c5e9338687b4c16ca690e3d11a896c90595299c047253e507"
     checkedAt "2026-12-30T14:34:18.400Z"
-  )
-  "https://thedocs.worldbank.org/en/doc/bc6351803cb0cd5ad4aba96b7e4aed8c-0540012024/original/B-Ready-Methodology-Handbook-Edition-2.pdf" (
-    method "PDF"
-    digest "1428d3a38859d5713a27fa26bab26fac4372aaeba2424f3ac3895f1fca3d7e30"
-    checkedAt "2026-12-30T15:35:50.852Z"
   )
 )

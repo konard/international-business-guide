@@ -754,6 +754,11 @@
     note "The FAQ lists free formation without subscription, although plan cards mention a subscription. Confirm eligibility. Add registration, beneficial owner and publication costs."
     url "https://www.indy.fr/creation-sarl/"
     collectedAt "2026-12-30T14:15:39Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 820648830"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=820648830&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:26.175Z"
+    )
   )
   (
     name "Indy"
@@ -768,6 +773,11 @@
     note "The FAQ lists free formation without subscription, although plan cards mention a subscription. Confirm eligibility. Add registration, beneficial owner and publication costs."
     url "https://www.indy.fr/creation-sas/"
     collectedAt "2026-12-30T14:15:42Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 820648830"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=820648830&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:26.175Z"
+    )
   )
   (
     name "L-Expert-Comptable.com"
@@ -782,6 +792,11 @@
     note "Formation assistance with tailored articles. Further accounting optional. Registry, beneficial owner and publication costs remain payable."
     url "https://www.l-expert-comptable.com/crea/creation-sarl"
     collectedAt "2026-12-30T14:15:55Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 517403572"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=517403572&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:30.733Z"
+    )
   )
   (
     name "L-Expert-Comptable.com"
@@ -796,6 +811,11 @@
     note "Formation assistance with tailored articles. Further accounting optional. Registry, beneficial owner and publication costs remain payable."
     url "https://www.l-expert-comptable.com/crea/creation-sas"
     collectedAt "2026-12-30T14:15:53Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 517403572"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=517403572&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:30.733Z"
+    )
   )
   (
     name "Swapn"
@@ -810,6 +830,11 @@
     note "Formation paperwork and submission. Add registry, beneficial owner, publication and capital deposit charges. Check Tiime account requirements for advances."
     url "https://www.swapn.fr/tarifs"
     collectedAt "2026-12-30T14:15:53Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 795018886"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=795018886&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:33.042Z"
+    )
   )
   (
     name "Swapn"
@@ -824,6 +849,11 @@
     note "Formation paperwork and submission. Add registry, beneficial owner, publication and capital deposit charges. Check Tiime account requirements for advances."
     url "https://www.swapn.fr/tarifs"
     collectedAt "2026-12-30T14:15:53Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 795018886"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=795018886&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:33.042Z"
+    )
   )
   (
     name "Keobiz"
@@ -838,6 +868,11 @@
     note "Promotional formation package excludes official charges and publication. Check accounting commitment and add beneficial owner costs."
     url "https://www.keobiz.fr/creation-entreprise/sarl/"
     collectedAt "2026-12-30T14:16:11Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 753107317"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=753107317&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:37.292Z"
+    )
   )
   (
     name "Keobiz"
@@ -852,6 +887,11 @@
     note "Promotional formation package excludes official charges and publication. Check accounting commitment and add beneficial owner costs."
     url "https://www.keobiz.fr/creation-entreprise/sas/"
     collectedAt "2026-12-30T14:16:11Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 753107317"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=753107317&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:37.292Z"
+    )
   )
   (
     name "Ça Compte Pour Moi"
@@ -866,6 +906,11 @@
     note "Upfront charge credited against accounting subscriptions. Accounting contract required. Add registry, beneficial owner and publication charges. Address from legal imprint."
     url "https://www.cacomptepourmoi.fr/tarifs/creation-entreprise/"
     collectedAt "2026-12-30T14:16:09Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 812050474"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=812050474&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:35.862Z"
+    )
   )
   (
     name "Ça Compte Pour Moi"
@@ -880,6 +925,11 @@
     note "Upfront charge credited against accounting subscriptions. Accounting contract required. Add registry, beneficial owner and publication charges. Address from legal imprint."
     url "https://www.cacomptepourmoi.fr/tarifs/creation-entreprise/"
     collectedAt "2026-12-30T14:16:09Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 812050474"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=812050474&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:35.862Z"
+    )
   )
   (
     name "Shine"
@@ -894,6 +944,11 @@
     note "Partner formation service starts at this rate before VAT. Add account, capital deposit and statutory costs. Verify bundle price before ordering."
     url "https://www.shine.fr/creation-entreprise-sarl/"
     collectedAt "2026-12-30T14:15:42Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 828701557"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=828701557&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:27.597Z"
+    )
   )
   (
     name "Shine"
@@ -908,6 +963,11 @@
     note "Partner formation service starts at this rate before VAT. Add account, capital deposit and statutory costs. Verify bundle price before ordering."
     url "https://www.shine.fr/creation-entreprise/sas/"
     collectedAt "2026-12-30T14:15:44Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 828701557"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=828701557&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:27.597Z"
+    )
   )
   (
     name "Qonto"
@@ -922,6 +982,11 @@
     note "Required capital deposit service fee only. Formation included with a paid account. Add subscription, filing and publication costs."
     url "https://qonto.com/fr/pricing/creation?select-toggle=societes"
     collectedAt "2026-12-30T14:16:18Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 819489626"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=819489626&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:29.323Z"
+    )
   )
   (
     name "Qonto"
@@ -936,6 +1001,11 @@
     note "Required capital deposit service fee only. Formation included with a paid account. Add subscription, filing and publication costs."
     url "https://qonto.com/fr/pricing/creation?select-toggle=societes"
     collectedAt "2026-12-30T14:16:18Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 819489626"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=819489626&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:29.323Z"
+    )
   )
   (
     name "Legalstart"
@@ -964,6 +1034,11 @@
     note "Micro registration without a subscription, before VAT. Also bundled with Autonomie."
     url "https://www.indy.fr/creation-micro-entreprise/"
     collectedAt "2026-12-30T14:15:42Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 820648830"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=820648830&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:26.175Z"
+    )
   )
   (
     name "Shine"
@@ -978,6 +1053,11 @@
     note "Micro registration from €39 with four months of pro account included. Review renewal and exceptional official fees."
     url "https://www.shine.fr/declaration-auto-entrepreneur/"
     collectedAt "2026-12-30T14:15:44Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 828701557"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=828701557&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:27.597Z"
+    )
   )
   (
     name "Qonto"
@@ -992,6 +1072,11 @@
     note "Registration bundled with a twelve-month Basic account. Check tax and renewal terms."
     url "https://qonto.com/fr/pricing/creation?select-toggle=micro"
     collectedAt "2026-12-30T14:16:22Z"
+    registry (
+      title "Annuaire des Entreprises · SIREN 819489626"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=819489626&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:29.323Z"
+    )
   )
   (
     name "Clevver"
@@ -1202,5 +1287,100 @@
     note "Basic SARL first year includes filing. Confirm registered office and beneficial ownership costs. Renew from US$14,983 a year. Address for legal notices under the contract."
     url "https://www.offshorecompanycorp.com/services/company-formation/luxembourg"
     collectedAt "2026-12-30T14:20:26Z"
+  )
+  (
+    name "The Formation Company"
+    legalName "TheFormationCompany UK Limited"
+    address "27 Old Gloucester Street, London WC1N 3AX, UK"
+    addressUrl "https://www.theformationcompany.co.uk/contact-us"
+    code "GB"
+    type "company"
+    currency "GBP"
+    price 4.99
+    includesFiling false
+    url "https://www.theformationcompany.co.uk/basic-package"
+    collectedAt "2026-12-30T15:45:12.581Z"
+    registry (
+      url "https://find-and-update.company-information.service.gov.uk/company/15527316"
+      collectedAt "2026-12-30T15:45:15.322Z"
+      title "Companies House · 15527316"
+    )
+    note "Basic introductory price for new accounts. Later orders cost £9.99. Add VAT and the filing fee. Supply a UK registered office and confirm residence and ID requirements before ordering."
+  )
+  (
+    name "Duport"
+    legalName "Duport Associates Limited"
+    address "2nd Floor, 5 High Street, Westbury-on-Trym, Bristol BS9 3BY, UK"
+    addressUrl "https://www.duport.co.uk/terms-and-conditions"
+    code "GB"
+    currency "GBP"
+    includesFiling true
+    registry (
+      url "https://find-and-update.company-information.service.gov.uk/company/03479577"
+      collectedAt "2026-12-30T15:45:53.130Z"
+      title "Companies House · 03479577"
+    )
+    type "company"
+    price 244
+    url "https://www.duport.co.uk/register-a-limited-company"
+    collectedAt "2026-12-30T15:45:54.984Z"
+    note "First year with incorporation, address and website. The price includes VAT. Renewal costs £194 per year."
+  )
+  (
+    name "Duport"
+    legalName "Duport Associates Limited"
+    address "2nd Floor, 5 High Street, Westbury-on-Trym, Bristol BS9 3BY, UK"
+    addressUrl "https://www.duport.co.uk/terms-and-conditions"
+    code "GB"
+    currency "GBP"
+    includesFiling true
+    registry (
+      url "https://find-and-update.company-information.service.gov.uk/company/03479577"
+      collectedAt "2026-12-30T15:45:53.130Z"
+      title "Companies House · 03479577"
+    )
+    type "sole"
+    price 197
+    url "https://www.duport.co.uk/sole-trader-registration"
+    collectedAt "2026-12-30T15:45:57.184Z"
+    note "Annual package with Self Assessment registration, business name reservation and a website. Ask which company filings the name reservation entails. Direct HMRC enrolment is free."
+  )
+  (
+    name "LegalVision"
+    legalName "LVPRO SAS"
+    address "18 rue de Londres, 75009 Paris, France"
+    addressUrl "https://www.legalvision.fr/p/mentions-legales/"
+    code "FR"
+    type "company"
+    currency "EUR"
+    price null
+    includesFiling null
+    url "https://www.legalvision.fr/cabinet-formalites-juridiques/formalites-legales/immatriculation-de-societe/"
+    collectedAt "2026-12-30T15:45:31.671Z"
+    note "Registration and legal notice service by quote. Ask whether the provider accepts instructions directly or through counsel and request a breakdown of official fees."
+    registry (
+      title "Annuaire des Entreprises · SIREN 809015407"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=809015407&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:34.455Z"
+    )
+  )
+  (
+    name "LegalVision"
+    legalName "LVPRO SAS"
+    address "18 rue de Londres, 75009 Paris, France"
+    addressUrl "https://www.legalvision.fr/p/mentions-legales/"
+    code "FR"
+    type "other"
+    currency "EUR"
+    price null
+    includesFiling null
+    url "https://www.legalvision.fr/cabinet-formalites-juridiques/formalites-legales/immatriculation-de-societe/"
+    collectedAt "2026-12-30T15:45:31.671Z"
+    note "Registration and legal notice service by quote. Ask whether the provider accepts instructions directly or through counsel and request a breakdown of official fees."
+    registry (
+      title "Annuaire des Entreprises · SIREN 809015407"
+      url "https://recherche-entreprises.api.gouv.fr/search?q=809015407&minimal=true&include=siege"
+      collectedAt "2026-12-30T15:44:34.455Z"
+    )
   )
 )

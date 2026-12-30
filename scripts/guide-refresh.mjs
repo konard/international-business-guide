@@ -46,8 +46,33 @@ export function incorporationFee(parts) {
   return Number(costs[0][1]);
 }
 
+// Only the office, corporate name and active status corroborate a legal
+// notice. Ignore unrelated changes to staff counts and publication dates.
+export function registeredOffice({ results }, siren) {
+  const record = results?.find((item) => item.siren === siren);
+  const address = record?.siege?.adresse;
+  if (
+    !record?.nom_raison_sociale ||
+    record.etat_administratif !== 'A' ||
+    !address?.trim() ||
+    address.startsWith('[')
+  ) {
+    throw new Error(`Cannot confirm the registered office for SIREN ${siren}`);
+  }
+  return { siren, name: record.nom_raison_sociale, address };
+}
+
+const frenchRegister = 'https://recherche-entreprises.api.gouv.fr';
+
 async function governmentApi(url) {
-  const { origin, pathname } = new URL(url);
+  const { origin, pathname, searchParams } = new URL(url);
+  if (origin === frenchRegister) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) {
+      throw new Error(`French register returned HTTP ${response.status}`);
+    }
+    return registeredOffice(await response.json(), searchParams.get('q'));
+  }
   if (url === 'https://laws.e-gov.go.jp/law/325AC0000000147') {
     const law = await fetch(
       'https://laws.e-gov.go.jp/api/2/law_data/325AC0000000147',
@@ -124,7 +149,11 @@ async function pageText(browser, url) {
 }
 
 export async function auditPage(browser, url) {
-  const api = await governmentApi(url).catch(() => null);
+  // A missing register record must never fall back to an HTML check.
+  const register = new URL(url).origin === frenchRegister;
+  const api = register
+    ? await governmentApi(url)
+    : await governmentApi(url).catch(() => null);
   if (url.endsWith('.pdf')) {
     const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
     if (
@@ -141,7 +170,7 @@ export async function auditPage(browser, url) {
   const text = api ? JSON.stringify(api) : await pageText(browser, url);
   if (
     !text ||
-    text.length < 100 ||
+    (!register && text.length < 100) ||
     /just a moment|checking your browser|access denied|verify you are human/i.test(
       text.slice(0, 500)
     )

@@ -849,6 +849,7 @@ function providerRow(ctx, offer, index) {
       : null,
     el('p', '', local(offer.note)),
     el('p', 'address', icon('destination'), offer.address),
+    el('small', '', t(offer.registry ? 'matchedOffice' : 'publishedOffice')),
     offer.registry ? sourceRow(offer.registry) : null,
     ...[...new Set([offer.addressUrl, offer.url])].map((url) => {
       const check = guide.checks[url];

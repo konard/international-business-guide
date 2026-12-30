@@ -61,6 +61,13 @@ async function exercise(browser) {
   await choose('type', 'company');
   await tab('Providers');
   assert.equal(await page.locator('.offer').count(), 10);
+  assert.equal(
+    await page
+      .locator('.offer')
+      .getByText(/Address matched/)
+      .count(),
+    10
+  );
   assert.doesNotMatch(
     (await page.locator('.offer').allInnerTexts()).join(' '),
     /Osome|Smart Formations/
@@ -93,6 +100,16 @@ async function exercise(browser) {
 async function checkSchengen(page, choose, tab) {
   await choose('passport', 'ES');
   await choose('code', 'FR');
+  await tab('Providers');
+  assert.equal(await page.locator('.offer').count(), 10);
+  assert.equal(await page.locator('.offer').getByText(/SIREN/).count(), 8);
+  assert.equal(
+    await page
+      .locator('.offer')
+      .getByText(/published by the firm/)
+      .count(),
+    2
+  );
   await tab('Visas & citizenship');
   assert.match(await page.innerText('#panel'), /EU citizen/);
   assert.doesNotMatch(await page.innerText('#panel'), /90 days in any 180/);

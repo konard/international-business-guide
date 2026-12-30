@@ -30,7 +30,7 @@ For a local live build, run `bun run guide:refresh`. This downloads public data,
 ### Interpreting results
 
 - Currency conversions use European Commission monthly accounting rates. Enter your own fare and living costs. Estimates with unknown charges are labelled as subtotals.
-- Rankings use the advertised price and known filing charges for the selected structure. Open each provider’s pricing and legal address evidence. A published address cannot rule out fraud. Confirm eligibility, taxes, licences and renewal prices before paying.
+- Rankings use the advertised price and known filing charges for the selected structure. Compare the UK company and French SARL and SAS lists, each with ten options. The guide labels addresses matched to a public registry and links to the underlying evidence. A published address cannot rule out fraud. Confirm eligibility, taxes, licences and renewal prices before paying.
 - Check the dates and follow the links to the relevant authorities. Starting a company does not by itself establish a right to enter, work, reside or obtain citizenship.
 - Language suggestions use the browser’s language list. You choose citizenship explicitly. Preferences remain in local browser storage. Expenses and completed steps last only for the current page session.
 - The original guide, artwork and summaries are dedicated to the public domain under the [Unlicense](LICENSE). The source documents, indexes and third-party software retain their respective terms.
