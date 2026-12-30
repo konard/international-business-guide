@@ -6,12 +6,17 @@ import { tmpdir } from 'node:os';
 import { itUnless, sandboxed, noPosixShell } from './helpers/skip.js';
 
 const itShell = itUnless(sandboxed, noPosixShell);
-function probe(answer, mode = '', recovery = false) {
+function probe(answer, mode = '', recovery = false, graph = '') {
   const dir = mkdtempSync(join(tmpdir(), 'dependency-graph-'));
   try {
     writeFileSync(
       join(dir, 'gh'),
       `#!/usr/bin/env bash
+if [[ "$2" == graphql ]]; then
+  [[ -n "$GRAPH" ]] || exit 1
+  echo "$GRAPH"
+  exit 0
+fi
 printf 'call\\n' >> "$CALLS"
 if [[ "$RECOVERY" == 1 && -s "$CALLS" && $(wc -l < "$CALLS") -gt 1 ]]; then echo "[]"; exit 0; fi
 if [[ "$ANSWER" == enabled ]]; then echo "[]"; exit 0; fi
@@ -33,6 +38,7 @@ exit 1
           PATH: `${dir}:${process.env.PATH}`,
           REPO: 'owner/repo',
           ANSWER: answer,
+          GRAPH: graph,
           RECOVERY: recovery ? '1' : '0',
           CALLS: calls,
           GITHUB_OUTPUT: output,
@@ -80,6 +86,36 @@ describe('dependency graph prerequisite', () => {
       expect(pr.output).toContain('state=unavailable');
     }
   });
+  itShell(
+    'requires a readable lock and confirmed empty graph to warn on a bare PR denial',
+    () => {
+      const answer = 'gh: Forbidden (HTTP 403)';
+      const graph = (totalCount, object = { __typename: 'Blob' }) =>
+        JSON.stringify({
+          data: {
+            repository: { object, dependencyGraphManifests: { totalCount } },
+          },
+        });
+      const result = probe(answer, '', false, graph(0));
+      expect(result.status).toBe(0);
+      expect(result.output).toContain('enabled=false\nstate=empty');
+      expect(result.stdout).toContain('::warning::');
+      const required = probe(answer, '--require', false, graph(0));
+      expect(required.status).toBe(1);
+      expect(required.stdout).toContain('settings/security_analysis');
+      for (const response of [graph(1), graph(0, null), 'bad', '{}']) {
+        expect(probe(answer, '', false, response).status).toBe(1);
+      }
+      expect(
+        probe(
+          'gh: Resource not accessible by integration (HTTP 403)',
+          '',
+          false,
+          graph(0)
+        ).status
+      ).toBe(1);
+    }
+  );
   itShell(
     'retries ambiguous answers without diagnosing a disabled graph',
     () => {
