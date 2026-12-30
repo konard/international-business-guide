@@ -1,0 +1,15 @@
+(
+  html_url "https://github.com/advisories/GHSA-p9q2-3w37-w9wr"
+  summary "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation"
+  vulnerabilities (
+    (
+      first_patched_version "11.0.25"
+      package (
+        ecosystem "npm"
+        name "minimatch"
+      )
+      vulnerable_functions ()
+      vulnerable_version_range ">= 11.0.0, < 11.0.25"
+    )
+  )
+)
