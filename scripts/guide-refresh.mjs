@@ -8,6 +8,7 @@ import { collectEntry } from './guide-entry.mjs';
 import { collectRates } from './guide-rates.mjs';
 import { collectSchengen } from './guide-schengen.mjs';
 import { collectPortals } from './guide-portals.mjs';
+import { collectTravel } from './guide-travel.mjs';
 import { collectVisas } from './guide-visas.mjs';
 import { collectWorld } from './guide-world.mjs';
 import { visit, withBrowser } from './guide-browser.mjs';
@@ -26,6 +27,7 @@ export function reviewSources(guide) {
       links.add(offer.registry.url);
     }
   }
+  guide.offices.forEach(({ url }) => links.add(url));
   Object.values(guide.references).forEach(({ url }) => links.add(url));
   return [...links];
 }
@@ -109,6 +111,15 @@ async function governmentApi(url) {
 
 async function pageText(browser, url) {
   const extract = () => {
+    // Restrict the commercial guide digest to the chapter and its edition.
+    const chapter = document.querySelector('.ita-knowledge-product__body');
+    if (chapter) {
+      const date = document
+        .querySelector('.ita-knowledge-product__published time')
+        ?.getAttribute('datetime')
+        ?.slice(0, 10);
+      return date && chapter.innerText ? `${date} ${chapter.innerText}` : '';
+    }
     const root = document.querySelector('main') ?? document.body;
     // Some registries (e.g. PRH Finland) hide the server-rendered article
     // until client code runs. Read the actual prose without enabling scripts.
@@ -255,6 +266,7 @@ export async function refresh() {
   guide.schengen = await collectSchengen();
   guide.world = await collectWorld();
   guide.entry = await collectEntry(guide.world);
+  guide.travel = await collectTravel();
   guide.visas = await collectVisas(guide.world, guide.visas);
   guide.citizenship = await collectCitizenship();
   validate(guide);

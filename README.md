@@ -4,7 +4,7 @@ Business Atlas helps founders compare filing a business themselves with hiring a
 
 ![Business Atlas showing UK registration and an editable estimate](dev/log/issues/8/pulls/9/desktop.png)
 
-The [case study](dev/log/issues/8/pulls/9/README.md) explains the research, source checks and coverage. The guide includes 240 destinations. **22 have detailed instructions** for companies, individual businesses, nonprofits and additional structures. Other destinations use planning checklists and the available registry, survey, consular and nationality records. Where the local directory has entries, the planning checklist can carry a candidate authority and legal form into the calculator. The interface and original guidance are available in English and Spanish.
+The [case study](dev/log/issues/8/pulls/9/README.md) explains the research, source checks and coverage. The guide includes 240 destinations. **22 have detailed instructions** for companies, individual businesses, nonprofits and additional structures. Other destinations use planning checklists and the available registry, survey, consular and nationality records. The guide adds local business checks for 150 destinations and business travel links for US visitors to 153 destinations. Where the local directory has entries, the planning checklist can carry a candidate authority and legal form into the calculator. The interface and original guidance are available in English and Spanish.
 
 ### Run the guide
 

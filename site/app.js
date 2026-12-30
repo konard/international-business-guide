@@ -353,6 +353,12 @@ function sourceTools({ guide, state, countries, t, date }) {
         rows.push(item);
       }
     }
+    if (kinds.includes('visa') && state.passport === 'US') {
+      const chapter = guide.travel.find((record) => record.code === state.code);
+      if (chapter) {
+        rows.push({ ...chapter, title: t('usTravel') });
+      }
+    }
     if (kinds.includes('business')) {
       for (const { code, url } of guide.portals.portals) {
         if (code === state.code) {
@@ -627,6 +633,26 @@ function registryQuestions({ guide, state, t, sourceRow }) {
   ];
 }
 
+function marketSource({ office, t }) {
+  return { ...office, title: `${t('marketGuide')} · ${office.published}` };
+}
+
+function CommercialGuide(ctx) {
+  const { office, state, profile, t, sourceRow } = ctx;
+  if (!office || !['company', 'other'].includes(state.type)) {
+    return null;
+  }
+  return details(
+    t('marketSteps'),
+    [
+      el('p', '', office[state.language]),
+      el('small', '', t('marketScope')),
+      sourceRow(marketSource(ctx)),
+    ],
+    !profile
+  );
+}
+
 function Checklist(ctx) {
   const {
     state,
@@ -723,6 +749,7 @@ function Checklist(ctx) {
         )
       : el('p', 'intro', entity.name),
     list,
+    h(CommercialGuide, ctx),
     h(Survey, ctx),
     resources(
       [...(entity.sources ?? []), ...localSources(['business'])],
@@ -901,7 +928,9 @@ function Providers(ctx) {
   );
 }
 
-function Sources({ guide, state, profile, sourceRow, t, localSources, law }) {
+function Sources(ctx) {
+  const { guide, state, profile, sourceRow, t, localSources, law, office } =
+    ctx;
   const seen = new Map();
   const add = (item, collectedAt) =>
     seen.set(item.url, sourceRow(item, collectedAt));
@@ -927,6 +956,9 @@ function Sources({ guide, state, profile, sourceRow, t, localSources, law }) {
   localSources(['business', 'visa', 'citizenship']).forEach((source) =>
     add(source)
   );
+  if (office) {
+    add(marketSource(ctx));
+  }
   if (guide.visas[state.code]) {
     add({ ...guide.visas[state.code], title: t('fcdo') });
   }
@@ -1211,6 +1243,7 @@ function Atlas({ guide }) {
     offers,
     selected,
     law,
+    office: guide.offices.find((item) => item.code === code),
     setSection,
     update,
     ...format,

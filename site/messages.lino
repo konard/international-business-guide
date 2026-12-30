@@ -1,4 +1,8 @@
 en
+  marketSteps "Check local business conditions"
+  marketScope "This US government guide is written for American businesses. Check its publication date and verify the current rules for your own circumstances with the local authority."
+  marketGuide "US International Trade Administration · published"
+  usTravel "US International Trade Administration · business travel for US visitors"
   authorityChoice "Which authority should you contact?"
   formChoice "Which local form are you considering?"
   unresolved "Confirm with the registry"
@@ -200,6 +204,10 @@ en
   legal "Review these sources before acting. The collection date records when a page or index was consulted. A later retrieval does not renew legal guidance."
 
 es
+  marketSteps "Consulta las condiciones locales para tu actividad"
+  marketScope "Esta guía del Gobierno de EE. UU. se dirige a empresas estadounidenses. Consulta la fecha de publicación y confirma las reglas vigentes para tu caso con la autoridad local."
+  marketGuide "Administración de Comercio Internacional de EE. UU. · publicación"
+  usTravel "Administración de Comercio Internacional de EE. UU. · viajes de negocios para estadounidenses"
   authorityChoice "¿Con qué autoridad debes contactar?"
   formChoice "¿Qué forma jurídica local estás considerando?"
   unresolved "Consultar con el registro"

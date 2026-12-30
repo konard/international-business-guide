@@ -42,6 +42,18 @@
     "Hong Kong SAR" "HK"
     "Macao SAR" "MO"
   )
+  commercialMarkets (
+    burma "MM"
+    cabo-verde "CV"
+    congo-republic "CG"
+    cote-divoire "CI"
+    czech-republic "CZ"
+    democratic-republic-congo "CD"
+    kyrgyz-republic "KG"
+    sao-tome-and-principe "ST"
+    west-bank-and-gaza "PS"
+    hong-kong-macau "HK MO"
+  )
   migrationRoutes (
     self-employed-worker "self-employed workers"
     international-service-provider "international service providers"

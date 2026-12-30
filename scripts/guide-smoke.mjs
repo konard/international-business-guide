@@ -139,7 +139,16 @@ async function mobile(page, choose, tab) {
   await checkSchengen(page, choose, tab);
   await choose('code', 'AO');
   assert.match(await page.innerText('#panel'), /Constitutional provisions/);
+  assert.doesNotMatch(await page.innerText('#panel'), /business travel for US/);
+  await choose('passport', 'US');
+  assert.match(await page.innerText('#panel'), /business travel for US/);
+  await choose('passport', 'ES');
   await tab('Business setup');
+  assert.match(await page.innerText('#panel'), /commercial operations permit/);
+  assert.match(await page.innerText('#panel'), /published · 2024-02-01/);
+  await choose('language', 'es');
+  assert.match(await page.innerText('#panel'), /oficina de representación/);
+  await choose('language', 'en');
   assert.match(await page.innerText('#panel'), /World Bank/);
   assert.match(
     await page.innerText('.steps'),

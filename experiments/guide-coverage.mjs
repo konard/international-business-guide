@@ -9,6 +9,8 @@ const records = guide.world.map(({ name, code, authorities, forms }) => ({
   detailedStructures: guide.profiles[code]?.entities.length ?? 0,
   authorities: authorities.length,
   formNames: forms.length,
+  commercialGuide: guide.offices.some((row) => row.code === code),
+  usBusinessTravel: guide.travel.some((row) => row.code === code),
   survey: Boolean(guide.entry.economies[code]),
   entryPage: Boolean(guide.visas[code]),
   visaReferrals: guide.visas[code]?.links.length ?? 0,

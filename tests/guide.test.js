@@ -267,6 +267,47 @@ describe('Guide sources and publication', () => {
 });
 
 describe('Passport and visa sources', () => {
+  it('links the correct commercial chapters and rejects unknown travel markets', async () => {
+    const { businessTravel } = await import('../scripts/guide-travel.mjs');
+    const directory = 'https://www.trade.gov/country-commercial-guides/';
+    const sample = (...slugs) =>
+      businessTravel(
+        [slugs.map((name) => `<loc>${directory}${name}</loc>`).join('')],
+        '2026-12-30T10:00:00Z'
+      );
+    const rows = sample(
+      'business-travel-hong-kong-macau',
+      'suriname-business-travel',
+      'suriname-business-travel-0',
+      'italy-power-generation',
+      'el-salvador-business-travel',
+      'cote-divoire-business-travel-and-etiquette'
+    );
+    assert.deepEqual(
+      rows.map((row) => row.code),
+      ['CI', 'HK', 'MO', 'SR', 'SV']
+    );
+    assert.equal(rows[3].url, `${directory}suriname-business-travel-0`);
+    assert.throws(() => sample('unknown-business-travel'), /market/);
+    assert.throws(
+      () =>
+        sample(
+          'canada-business-travel',
+          'canada-business-travel-and-etiquette'
+        ),
+      /Ambiguous/
+    );
+    const guide = validate(await snapshot());
+    assert.ok(guide.travel.length >= 153);
+    assert.ok(guide.offices.length >= 150);
+    const office = (code) => guide.offices.find((row) => row.code === code);
+    assert.equal(office('MO').url, office('HK').url);
+    assert.notEqual(office('MO').en, office('HK').en);
+    assert.match(office('KE').en, /Registrar of Companies/);
+    assert.ok(guide.offices.every((row) => guide.checks[row.url]));
+    office('KE').es = '';
+    assert.throws(() => validate(guide), /KE/);
+  });
   it('distinguishes both visa annexes and the conditions on specific passports', async () => {
     const { annexRules } = await import('../scripts/guide-schengen.mjs');
     const { schengen, rules } = validate(await snapshot());

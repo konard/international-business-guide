@@ -47,6 +47,8 @@ export async function snapshot() {
     world: await data('world'),
     schengen: await data('schengen'),
     visas: await data('visas'),
+    offices: await data('offices'),
+    travel: await data('travel'),
     entry: await data('entry'),
     citizenship: await data('citizenship'),
     providers: await data('providers'),
@@ -184,7 +186,27 @@ export function validate(guide) {
   return guide;
 }
 
+function validateCommerce(guide, destinations) {
+  for (const records of [guide.offices, guide.travel]) {
+    const codes = new Set(records.map((row) => row.code));
+    assert.ok(codes.size >= 140 && codes.size === records.length);
+    for (const row of records) {
+      assert.ok(destinations.has(row.code));
+      source({ ...row, title: 'International Trade Administration' });
+    }
+  }
+  for (const row of guide.offices) {
+    assert.ok(row.en?.trim() && row.es?.trim() && row.es !== row.en, row.code);
+    assert.ok(
+      Number.isFinite(Date.parse(row.published)) &&
+        Date.parse(row.published) <= Date.parse(row.collectedAt),
+      row.code
+    );
+  }
+}
+
 function validateResearch(guide, destinations) {
+  validateCommerce(guide, destinations);
   source(guide.schengen);
   assert.equal(Object.keys(guide.schengen.rules).length, 168);
   for (const [code, rule] of Object.entries(guide.schengen.rules)) {
