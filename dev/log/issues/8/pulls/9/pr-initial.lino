@@ -1,0 +1,23 @@
+(
+  baseRefName "main"
+  body "## 🤖 AI-Powered Solution Draft
+
+This pull request is being automatically generated to solve issue #8.
+
+### 📋 Issue Reference
+Fixes #8
+
+### 🚧 Status
+**Work in Progress** - The AI assistant is currently analyzing and implementing the solution draft.
+
+### 📝 Implementation Details
+_Details will be added as the solution draft is developed..._
+
+---
+*This PR was created automatically by the AI issue solver*"
+  createdAt "2026-12-30T13:56:57Z"
+  headRefOid "eb508342e293ba99ba4bceb1874d8b76e71bb32f"
+  number 9
+  title "[WIP] Initial version of international business guide"
+  url "https://github.com/konard/international-business-guide/pull/9"
+)

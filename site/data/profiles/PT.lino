@@ -1,0 +1,123 @@
+(
+  code "PT"
+  currency "EUR"
+  collectedAt "2026-12-30T14:07:54Z"
+  entities (
+    (
+      type "company"
+      name "Sociedade por quotas (Lda.)"
+      steps (
+        "Select a multi-member or single-member quota company. Use Empresa Online with an activated Citizen Card digital signature or Chave Móvel Digital, or go to an Empresa na Hora counter."
+        "Choose the name and articles and complete payment. If beneficial ownership was omitted at formation, report it within 30 days."
+      )
+      assisted (
+        "A lawyer, notary or solicitor with a professional certificate can submit online. Ask about in-person authentication of handwritten signatures and assign responsibility for ownership reporting."
+      )
+      fee null
+      feeNote "Check the tariff for the articles and channel selected."
+      sources (
+        (
+          title "Empresa Online"
+          url "https://www.gov.pt/servicos/criar-uma-empresa-online"
+        )
+        (
+          title "Empresa na Hora"
+          url "https://www.gov.pt/servicos/criar-uma-empresa-na-hora"
+        )
+      )
+    )
+    (
+      type "sole"
+      name "Independent worker"
+      steps (
+        "Determine your first day of independent work, including any side activity."
+        "File the declaration of commencement with Finanças before starting or at latest on the stated start date. Keep the submission receipt."
+      )
+      assisted (
+        "Give an accountant the proposed start date and activity description. Review the declaration together before submission."
+      )
+      fee null
+      feeNote "Confirm any advisory costs before filing."
+      sources (
+        (
+          title "Opening tax activity"
+          url "https://www.gov.pt/servicos/abrir-atividade-nas-financas"
+        )
+      )
+    )
+    (
+      type "nonprofit"
+      name "Association"
+      steps (
+        "Identify the individuals or legal entities forming the association and agree its purpose."
+        "Use an Associação na Hora counter. Confirm identification and representation documents with the registry before attending."
+      )
+      assisted (
+        "Ask an adviser to prepare the proposed rules and check signatory authority for institutional members. Confirm attendance requirements directly with IRN."
+      )
+      fee null
+      feeNote "Ask IRN for the current counter tariff."
+      sources (
+        (
+          title "Associação na Hora"
+          url "https://www.gov.pt/servicos/criar-uma-associacao-na-hora"
+        )
+      )
+    )
+    (
+      type "other"
+      name "Sociedade anónima (S.A.)"
+      steps (
+        "Choose the share company form in Empresa Online. Prepare standard or custom articles and reserve the name."
+        "Proceed to payment within the reservation window. Check registry notices and respond to any correction request within five days."
+      )
+      assisted (
+        "Give the professional filer the shareholder details and chosen articles. Request proof of submission and designate who will handle registry corrections."
+      )
+      fee null
+      feeNote "Obtain a quote for registry costs and custom articles separately."
+      sources (
+        (
+          title "Empresa Online"
+          url "https://www.gov.pt/servicos/criar-uma-empresa-online"
+        )
+        (
+          title "Empresa na Hora"
+          url "https://www.gov.pt/servicos/criar-uma-empresa-na-hora"
+        )
+      )
+    )
+  )
+  migration (
+    (
+      title "Before moving"
+      detail "If subject to the self-employment residence visa requirement, document your proposed activity, resources and accommodation. A residence visa allows you to proceed to the residence permit application in Portugal."
+      sources (
+        (
+          title "Self-employed worker in Portugal - Migration and Home Affairs"
+          url "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-portugal_en"
+        )
+      )
+    )
+    (
+      title "After entry"
+      detail "Apply for the residence permit and keep evidence of legal residence. Permanent residence can become available after five years of temporary residence with basic Portuguese, sufficient resources, housing and an acceptable criminal record."
+      sources (
+        (
+          title "Self-employed worker in Portugal - Migration and Home Affairs"
+          url "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-portugal_en"
+        )
+      )
+    )
+    (
+      title "Citizenship"
+      detail "The general residence route listed on gov.pt requires seven years for nationals of an EU or Portuguese-speaking country and ten years for other nationalities. Check transitional provisions for earlier applications. Family routes differ."
+      sources (
+        (
+          title "Portuguese nationality applications"
+          url "https://www.gov.pt/servicos/pedir-a-nacionalidade-portuguesa"
+        )
+      )
+    )
+  )
+)

@@ -1,0 +1,88 @@
+(
+  methodology (
+    title "World Bank · B-READY 2025 · Methodology (PDF, p. 63)"
+    url "https://thedocs.worldbank.org/en/doc/bc6351803cb0cd5ad4aba96b7e4aed8c-0540012024/original/B-Ready-Methodology-Handbook-Edition-2.pdf"
+    collectedAt "2026-12-30T15:34:27.344Z"
+  )
+  mobility (
+    title "Your Europe · Work permits"
+    url "https://europa.eu/youreurope/citizens/work/work-abroad/work-permits/index_en.htm"
+    collectedAt "2026-12-30T14:01:56Z"
+  )
+  ukVisa (
+    title "GOV.UK · Check if you need a UK visa"
+    url "https://www.gov.uk/check-uk-visa"
+    collectedAt "2026-12-30T14:34:59Z"
+  )
+  area (
+    title "European Commission · Schengen area"
+    url "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en"
+    collectedAt "2026-12-30T14:34:15Z"
+  )
+  policy (
+    title "European Commission · Visa policy"
+    url "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en"
+    collectedAt "2026-12-30T14:34:25Z"
+  )
+  visas (
+    title "European Commission · Schengen visas"
+    url "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en"
+    collectedAt "2026-12-30T14:34:50Z"
+  )
+  SO (
+    title "Ministry of Commerce and Industry · eBusiness Somalia"
+    url "https://ebusiness.gov.so/"
+    collectedAt "2026-12-30T14:30:59Z"
+    code "SO"
+    kind "business"
+  )
+  PN (
+    title "Government of Pitcairn Islands · Laws and immigration directory"
+    url "https://www.government.pn/"
+    collectedAt "2026-12-30T14:31:00Z"
+    code "PN"
+    kind "business"
+  )
+  AQ (
+    title "GOV.UK · Visiting Antarctica"
+    url "https://www.gov.uk/guidance/visits-to-antarctica-how-to-apply-for-a-permit"
+    collectedAt "2026-12-30T14:34:59Z"
+    code "AQ"
+    kind "business"
+  )
+  KP (
+    title "GOV.UK · Democratic People's Republic of Korea sanctions: guidance"
+    url "https://www.gov.uk/government/publications/democratic-peoples-republic-of-korea-sanctions-guidance"
+    collectedAt "2026-12-30T14:36:18Z"
+    code "KP"
+    kind "business"
+  )
+  EH (
+    title "GOV.UK · UK help and services in Western Sahara"
+    url "https://www.gov.uk/world/western-sahara"
+    collectedAt "2026-12-30T14:34:59Z"
+    code "EH"
+    kind "business"
+  )
+  ER (
+    title "GOV.UK · UK help and services in Eritrea"
+    url "https://www.gov.uk/world/eritrea"
+    collectedAt "2026-12-30T14:34:59Z"
+    code "ER"
+    kind "business"
+  )
+  GS (
+    title "GOV.UK · South Georgia and South Sandwich Islands (British Overseas Territory) travel advice · British passport holders"
+    url "https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands"
+    collectedAt "2026-12-30T14:35:30Z"
+    code "GS"
+    kind "business"
+  )
+  IO (
+    title "GOV.UK · British Indian Ocean Territory travel advice · British passport holders"
+    url "https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory"
+    collectedAt "2026-12-30T14:35:30Z"
+    code "IO"
+    kind "business"
+  )
+)

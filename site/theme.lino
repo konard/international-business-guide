@@ -1,0 +1,11 @@
+(atlas: theme
+  (token color.ink '#122D36')
+  (token color.muted '#536A70')
+  (token color.line '#DCE5E5')
+  (token color.background '#F5F8F8')
+  (token color.action '#00695D')
+  (token color.tint '#E1F3EE')
+  (token color.sky '#E2F3F3')
+  (token color.paper '#FFFFFF')
+  (token shape.card 18px)
+  (token shape.control 10px))

@@ -1,0 +1,123 @@
+(
+  code "NO"
+  currency "NOK"
+  collectedAt "2026-12-30T14:18:57Z"
+  entities (
+    (
+      type "company"
+      name "Private limited company (AS)"
+      steps (
+        "Prepare the memorandum and articles, deposit at least NOK 30,000 share capital and obtain confirmation."
+        "File through Altinn with supporting documents, required signatures and capital confirmation. Check the alternative identification process where applicable."
+      )
+      assisted (
+        "Agree who prepares the articles and who certifies the capital. Ask the filing adviser to check signature and identity requirements for foreign participants."
+      )
+      fee 6825
+      feeNote "Online registration. Share capital is separate."
+      sources (
+        (
+          title "Altinn • Register an AS"
+          url "https://info.altinn.no/en/start-and-run-business/planning-starting/registration-of-the-enterprise/starting-and-registering-a-private-limited-company-as/"
+        )
+      )
+    )
+    (
+      type "sole"
+      name "Sole proprietorship"
+      steps (
+        "Select a name and identify the activity and business address. Check whether you need registration in the Register of Business Enterprises as well."
+        "Submit the registration through Altinn and retain your organisation number."
+      )
+      assisted (
+        "Ask an accountant which registers apply. If you lack a Norwegian identity number, review D-number and identity verification steps before authorising preparation."
+      )
+      fee 2185
+      feeNote "Electronic registration in the Central Coordinating Register alone. Combined electronic registration costs NOK 3,883."
+      sources (
+        (
+          title "Altinn • Sole proprietorship"
+          url "https://info.altinn.no/en/start-and-run-business/planning-starting/registration-of-the-enterprise/starting-and-registering-a-sole-proprietorship"
+        )
+      )
+    )
+    (
+      type "nonprofit"
+      name "Association"
+      steps (
+        "At least two founders agree statutes and document their founding decision and board election."
+        "Submit registration through Altinn and obtain an organisation number. Check eligibility for the NGO register and commercial filing duties."
+      )
+      assisted (
+        "Have an adviser check that meeting minutes document the elected board. Confirm which register applies to income-generating activities."
+      )
+      fee 0
+      feeNote "Central Coordinating Register and NGO register only. Commercial registration may cost extra."
+      sources (
+        (
+          title "Altinn • Associations"
+          url "https://info.altinn.no/en/start-and-run-business/planning-starting/registration-of-the-enterprise/starting-registrering-an-association"
+        )
+      )
+    )
+    (
+      type "other"
+      name "General partnership (ANS or DA)"
+      steps (
+        "Choose joint or divided liability and sign the partnership agreement. Specify each share of liability for a DA."
+        "Submit the agreement with the registration through Altinn and secure the required signatures."
+      )
+      assisted (
+        "Have a lawyer check liability allocations and departure provisions. Verify each partner’s identity documentation with the filer."
+      )
+      fee 3883
+      feeNote "Electronic registration."
+      sources (
+        (
+          title "Altinn • General partnerships"
+          url "https://info.altinn.no/en/start-and-run-business/planning-starting/registration-of-the-enterprise/starting-and-registering-a-general-partnership-ans-da/"
+        )
+        (
+          title "Altinn • ANS and DA liability"
+          url "https://info.altinn.no/en/start-and-run-business/planning-starting/choosing-legal-structure/general-partnerships-ansda"
+        )
+      )
+    )
+  )
+  migration (
+    (
+      title "Before choosing an entity"
+      detail "The skilled self-employed route generally requires your own sole proprietorship and excludes limited companies. Show your qualifications, why your presence is necessary, expected profit and required licences."
+      sources (
+        (
+          title "UDI • Skilled workers and the self-employed"
+          url "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        )
+      )
+    )
+    (
+      title "After launch"
+      detail "Work only in the approved business. This route can grant permits for one year at a time. Permanent residence may be possible after three qualifying years if other conditions are met."
+      sources (
+        (
+          title "UDI • Skilled workers and the self-employed"
+          url "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        )
+      )
+    )
+    (
+      title "Citizenship"
+      detail "The standard rule counts eight years in Norway within the previous eleven under qualifying permissions. Check permanent residence requirements and exceptions for your circumstances."
+      sources (
+        (
+          title "Nationality Act §7"
+          url "https://lovdata.no/dokument/NL/lov/2005-06-10-51"
+        )
+        (
+          title "UDI • Norwegian citizenship"
+          url "https://www.udi.no/en/want-to-apply/citizenship/citizenship-for-people-who-hold-a-residence-permit-in-norway/"
+        )
+      )
+    )
+  )
+)

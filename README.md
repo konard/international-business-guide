@@ -1,6 +1,43 @@
-# js-ai-driven-development-pipeline-template
+# International Business Guide
 
-A comprehensive template for AI-driven JavaScript/TypeScript development with full CI/CD pipeline support.
+Business Atlas helps founders compare filing a business themselves with hiring an intermediary. Choose a destination, citizenship, language and currency. Explore registration steps, immigration options and dated sources, then build a budget that includes the time spent waiting for documents.
+
+![Business Atlas showing UK registration and an editable estimate](dev/log/issues/8/pulls/9/desktop.png)
+
+The [case study](dev/log/issues/8/pulls/9/README.md) explains the research, source checks and coverage. The guide includes 240 destinations. **22 have detailed instructions** for companies, individual businesses, nonprofits and additional structures. Other destinations use planning checklists and the available registry, survey, consular and nationality records. The guide adds local business checks for 150 destinations and business travel links for US visitors to 153 destinations. Where the local directory has entries, the planning checklist can carry a candidate authority and legal form into the calculator. The interface and original guidance are available in English and Spanish.
+
+### Run the guide
+
+Use Bun 1.x for the guide and tests. The existing package toolchain uses Node.js 24 and npm 10.9 or newer.
+
+```bash
+npm ci
+bun run guide:build
+bun test tests/guide.test.js
+npx playwright install chromium
+bun run guide:smoke
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local guide](http://127.0.0.1:8000/). Bun bundles the React interface. The offline build uses the reviewed Links Notation files in [site/data](site/data). The browser test serves that build on a simulated project Pages path and rejects unexpected network requests. Set `GUIDE_CHROMIUM` to an existing compatible Chromium executable to reuse it.
+
+### Refresh between releases
+
+Use **Actions → Example app → Run workflow**, select the revision and enable **Refresh international guide sources and publish on main**. A branch run produces the `business-guide` review artifact. Only `main` can publish Pages. The workflow also refreshes the guide on relevant pushes to `main` and every Wednesday at 05:23 UTC. Release tags and npm publishing are independent of this schedule. The universal app remains available under `example/`.
+
+For a local live build, run `bun run guide:refresh`. This downloads public data, checks the curated pages and writes `dist/guide.lino` and `source-checks.lino`. It leaves reviewed source files untouched. See [how to review a refresh](dev/log/issues/8/pulls/9/README.md#reviewing-a-refresh) before changing the baseline.
+
+### Interpreting results
+
+- Currency conversions use European Commission monthly accounting rates. Enter your own fare and living costs. Estimates with unknown charges are labelled as subtotals.
+- Rankings use the advertised price and known filing charges for the selected structure. Compare the UK company and French SARL and SAS lists, each with ten options. The guide labels addresses matched to a public registry and links to the underlying evidence. A published address cannot rule out fraud. Confirm eligibility, taxes, licences and renewal prices before paying.
+- Check the dates and follow the links to the relevant authorities. Starting a company does not by itself establish a right to enter, work, reside or obtain citizenship.
+- Language suggestions use the browser’s language list. You choose citizenship explicitly. Preferences remain in local browser storage. Expenses and completed steps last only for the current page session.
+- The original guide, artwork and summaries are dedicated to the public domain under the [Unlicense](LICENSE). The source documents, indexes and third-party software retain their respective terms.
+
+## Development pipeline
+
+This project uses the js-ai-driven-development-pipeline-template. The following notes describe its retained example package and release tools.
 
 This repository publishes the real test package
 `@link-foundation/example-package-name` so the template release pipeline is
@@ -169,7 +206,7 @@ The GitHub Actions workflow (`.github/workflows/release.yml`) implements a fast-
 
 **Slow checks** (only run after all fast checks pass):
 
-7. **Test matrix**: 3 runtimes × 3 OS = 9 test combinations
+7. **Test matrix**: Bun on Ubuntu 24.04
 8. **Broken link checks**: Validates all links in Markdown/HTML files (separate workflow)
 
 **Release** (on merge to main):
@@ -191,16 +228,15 @@ explicit budget via `scripts/run-with-budget-warning.sh`, which warns at
 70% of the budget and fails the step with exit code 124 when it expires.
 See [CI-TIMEOUT-BUDGETS.md](docs/CI-TIMEOUT-BUDGETS.md).
 
-Individual tests are also capped inside supported runners:
-`npm test` runs `node --test --test-timeout=30000`, and the CI Bun
-runner uses `bun test --timeout 30000`. Both bound a _single test_, not
-the suite, which is why the suite budget above exists. Deno does not
-provide a single global per-test timeout flag, so Deno tests are
-protected by their step budget and the matrix job backstop.
+CI runs the full suite with `bun test --timeout 30000`. The flag bounds
+each test. A separate step budget bounds total execution.
 
 See [BEST-PRACTICES.md](docs/BEST-PRACTICES.md) for detailed explanations of each practice.
 
 #### Hosted Runner Capacity
+
+Automatic tests and desktop packaging run on Linux. The manual example
+workflow still offers cross-platform packages.
 
 GitHub sometimes cannot hand out a hosted runner, most often macOS arm64. It
 then gives up with "The job was not acquired by Runner of type hosted even
@@ -218,11 +254,6 @@ annotations before treating it as a runner shortage:
   branch supersedes. `workflow_run` only fires for this file on the default
   branch.
 
-The macOS legs stay required: a release is only published when every runtime
-on every OS passed. If a fork does not need macOS to release, it can mark the
-leg `continue-on-error`, at the cost of `needs.test.result` reporting success
-when that leg fails.
-
 #### Robust Changeset Handling
 
 The CI/CD pipeline is designed to handle concurrent PRs gracefully:
@@ -237,8 +268,8 @@ This design decouples PR validation from the need to pull changes from the defau
 
 ### Deploying the example app
 
-The `example-app.yml` workflow deploys the universal example app to GitHub
-Pages on every push to `main`. Before the first run on `main` in a new
+The `example-app.yml` workflow publishes the guide at the Pages root with the
+universal example at `example/`. Before the first run on `main` in a new
 repository created from this template, open **Settings → Pages** and set
 **Source = GitHub Actions**. This is a one-time manual step and cannot be
 configured from a workflow because the Pages source defaults to
@@ -254,7 +285,7 @@ the built example app in a headless Chromium via
 [`browser-commander`](https://www.npmjs.com/package/browser-commander) +
 Playwright and writes fresh screenshots to
 `docs/screenshots/example-app/example-app-{locale}-{theme}.png` on every
-push to `main` (and on `workflow_dispatch`). Any drift is committed back to
+matching push to `main` (and manual runs with guide refresh disabled). Any drift is committed back to
 `main` so README/site images never go stale between releases. Screenshot-only
 pushes do not match this workflow's path filter, while a protected-branch
 fallback PR remains eligible for its required checks. The job runs in the

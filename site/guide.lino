@@ -1,0 +1,16 @@
+EU: AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE
+routes: direct assisted
+entities: company sole nonprofit guarantee other
+budget: filing agent outbound inbound nights accommodation days living visa translation address insurance transport tax other
+Schengen: AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH
+surveyAccess: domesticCapital domesticUpfront foreignCapital foreignUpfront partner screening shareLimit investment managers board hiring staff sector dividends currencyAccount
+surveyFiling: standard universal documentList feeList criminalRecords operatingLicence online signature payment certificate
+surveyOwnership: nameApproval identity shareholders ownership ownerName ownerId ownerBirth ownerAddress ownerVerification ownerDeadline ownerUpdates accounts directUpdates
+surveyAgent: recordSearch idSearch directorSearch addressSearch
+surveyCosts: domesticDays domesticCost foreignDays foreignCost
+registryQuestions: partner screening criminalRecords operatingLicence currencyAccount ownerDeadline
+companySteps: companyPlan capitalPlan ownersPlan filePlan
+soleSteps: solePlan tradingPlan soleTaxPlan filePlan
+nonprofitSteps: nonprofitPlan constitutionPlan exemptionPlan filePlan
+otherSteps: otherPlan mandatePlan operationsPlan filePlan
+agentSteps: assistedPlan mandateService handoverPlan
