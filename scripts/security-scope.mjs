@@ -6,14 +6,14 @@ export function scanners(files) {
   const all =
     !files ||
     files.some((file) =>
-      /^\.github\/(workflows\/security\.yml|codeql\/)|^scripts\/(security-scope|check-codeql-results|check-stored-analysis)\.mjs$/.test(
+      /^\.github\/(workflows\/security\.yml|codeql\/)|^scripts\/(security-scope|github-api|check-codeql-results|check-stored-analysis)\.mjs$/.test(
         file
       )
     );
   const dependencies =
     all ||
     files.some((file) =>
-      /(^|\/)(package(-lock)?\.json|npm-shrinkwrap\.json|\.npmrc|[^/]*\.lock|bun\.lockb|pnpm-lock\.yaml)$|^scripts\/(npm-audit-report|check-deprecated-packages|check-dependency-graph)\.|^\.github\/workflows\/npm-lock-audit\.yml$/.test(
+      /(^|\/)(package(-lock)?\.json|npm-shrinkwrap\.json|\.npmrc|[^/]*\.lock|bun\.lockb|pnpm-lock\.yaml)$|^scripts\/(run-with-budget-warning|npm-audit-report|check-deprecated-packages|check-dependency-graph)\.|^\.github\/workflows\/npm-lock-audit\.yml$/.test(
         file
       )
     );
@@ -72,13 +72,48 @@ export function changes(env = process.env, run = exec) {
     return null;
   }
 }
+// A successful job with a missing output must not silently deselect a scanner.
+export function verifySelection(needs, event) {
+  const { dependencies, languages } = needs.scope.outputs;
+  const selected = JSON.parse(languages);
+  if (
+    !['true', 'false'].includes(dependencies) ||
+    !Array.isArray(selected) ||
+    !selected.every((language) =>
+      ['actions', 'javascript-typescript'].includes(language)
+    )
+  ) {
+    throw new Error('Missing or invalid security scan selection');
+  }
+  if (dependencies === 'true') {
+    const { enabled, state } = needs['dependency-graph'].outputs;
+    if (enabled === 'true' && state === 'enabled') {
+      return;
+    }
+    if (
+      event !== 'pull_request' ||
+      enabled !== 'false' ||
+      !['disabled', 'empty'].includes(state)
+    ) {
+      throw new Error('Missing or inconsistent dependency graph evidence');
+    }
+  }
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const { languages, dependencies } = scanners(changes());
-  appendFileSync(
-    process.env.GITHUB_OUTPUT,
-    `languages=${JSON.stringify(languages)}\ndependencies=${dependencies}\n`
-  );
+  if (process.argv[2] === '--verify') {
+    verifySelection(
+      JSON.parse(process.env.NEEDS_JSON),
+      process.env.GITHUB_EVENT_NAME
+    );
+  } else {
+    const { languages, dependencies } = scanners(changes());
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      `languages=${JSON.stringify(languages)}\ndependencies=${dependencies}\n`
+    );
+  }
 }

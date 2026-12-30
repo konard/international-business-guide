@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { itUnless, sandboxed, noPosixShell } from './helpers/skip.js';
 
 const itShell = itUnless(sandboxed, noPosixShell);
-function probe(answer, mode = '', recovery = false, graph = '') {
+function probe(answer, mode = '', recovery = false, graph = '', body = '') {
   const dir = mkdtempSync(join(tmpdir(), 'dependency-graph-'));
   try {
     writeFileSync(
@@ -23,6 +23,7 @@ if [[ "$ANSWER" == noisy ]]; then echo "warning" >&2; echo "[]"; exit 0; fi
 if [[ "$ANSWER" == stderr ]]; then echo "[]" >&2; exit 0; fi
 if [[ "$ANSWER" == enabled ]]; then echo "[]"; exit 0; fi
 if [[ "$ANSWER" == json:* ]]; then echo "\${ANSWER#json:}"; exit 0; fi
+if [[ -n "$BODY" ]]; then echo "$BODY"; fi
 printf '%s\\n' "$ANSWER" >&2
 exit 1
 `,
@@ -41,6 +42,8 @@ exit 1
           REPO: 'owner/repo',
           ANSWER: answer,
           GRAPH: graph,
+          BODY: body,
+          GITHUB_STEP_SUMMARY: join(dir, 'summary'),
           RECOVERY: recovery ? '1' : '0',
           CALLS: calls,
           GITHUB_OUTPUT: output,
@@ -73,6 +76,26 @@ describe('dependency graph prerequisite', () => {
       );
     }
   );
+  itShell(
+    'does not mistake uncertain wording or unrelated errors for a disabled graph',
+    () => {
+      for (const reason of [
+        'gh: Cannot determine whether the dependency graph is disabled (HTTP 403)',
+        'gh: Dependency graph is disabled (HTTP 401)',
+        'gh: Dependency graph is disabled (HTTP 403)\npermission denied',
+      ]) {
+        expect(probe(reason).status).toBe(1);
+      }
+    }
+  );
+  itShell('rejects a contradictory REST error body', () => {
+    const diagnostic = 'gh: Dependency graph is disabled (HTTP 403)';
+    const check = (message, status = '403') =>
+      probe(diagnostic, '', false, '', JSON.stringify({ message, status }));
+    expect(check('Dependency graph is disabled').status).toBe(0);
+    expect(check('Forbidden').status).toBe(1);
+    expect(check('Dependency graph is disabled', '401').status).toBe(1);
+  });
   itShell('uses only successful stdout as graph evidence', () => {
     expect(probe('noisy').output).toContain('state=enabled');
     expect(probe('stderr').status).toBe(1);
@@ -106,6 +129,9 @@ describe('dependency graph prerequisite', () => {
       expect(result.status).toBe(0);
       expect(result.output).toContain('enabled=false\nstate=empty');
       expect(result.stdout).toContain('::warning::');
+      const recovered = probe(answer, '--require', true, graph(0));
+      expect(recovered.status).toBe(0);
+      expect(recovered.output).toContain('state=enabled');
       const required = probe(answer, '--require', false, graph(0));
       expect(required.status).toBe(1);
       expect(required.stdout).toContain('settings/security_analysis');
@@ -163,6 +189,7 @@ itShell('validates a single complete comparison before enabling review', () => {
     'null',
     'bad',
     JSON.stringify([{ ...change, version: 1 }]),
+    JSON.stringify([{ ...change, manifest: ' ' }]),
   ]) {
     const result = probe(`json:${input}`);
     expect(result.calls).toBe(2);

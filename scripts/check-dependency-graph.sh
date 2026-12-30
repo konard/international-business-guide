@@ -13,7 +13,7 @@
 # `state=enabled|disabled|empty|unavailable` to GITHUB_OUTPUT.
 # Optional: DEPENDENCY_GRAPH_ATTEMPTS (default 3),
 # DEPENDENCY_GRAPH_RETRY_SECONDS (default 10) and DEPENDENCY_GRAPH_DEBUG=1,
-# which prints every raw API answer.
+# which prints the attempt, exit status and decision without response bodies.
 set -euo pipefail
 BASE="${1:?base commit is required}"
 HEAD="${2:?head commit is required}"
@@ -28,20 +28,35 @@ debug() {
 
 # Prints enabled, disabled, unavailable or retry for one answer of `gh api`.
 classify() {
-  local status="$1" response="$2"
+  local status="$1" response="$2" diagnostic="$3"
   if [ "$status" = 0 ]; then
     if jq -se 'length == 1 and (.[0] | type == "array" and all(.[];
       type == "object" and (.change_type == "added" or .change_type == "removed")
-      and ([.manifest, .ecosystem, .name, .version] | all(type == "string"))))' <<< "$response" >/dev/null 2>&1; then
+      and ([.manifest, .ecosystem, .name, .version] | all(type == "string" and test("[^[:space:]]")))))' <<< "$response" >/dev/null 2>&1; then
       echo enabled
     else
       echo retry
     fi
-  elif printf '%s' "$response" | grep -Eqi 'rate limit|\(HTTP (429|5[0-9][0-9])\)|unexpected end of JSON input|connection reset|timed? out'; then
+  elif grep -Eqi 'rate limit|\(HTTP (429|5[0-9][0-9])\)|unexpected end of JSON input|connection reset|timed? out' <<< "$response $diagnostic"; then
     echo retry
-  elif printf '%s' "$response" | grep -Eqi 'dependency graph (is|has been) (disabled|not enabled)'; then
-    echo disabled
-  elif printf '%s' "$response" | grep -Eq '\(HTTP 4[0-9][0-9]\)'; then
+  elif [[ "$diagnostic" == *'(HTTP 403)' ]]; then
+    # Only a complete 403 message can authorize skipping PR review. When
+    # gh also returns a REST body it must agree with the CLI diagnostic.
+    local message="${diagnostic#gh: }"
+    message="${message% (HTTP 403)}"
+    if [[ "$diagnostic" != "gh: $message (HTTP 403)" ]] ||
+       { [ -n "$response" ] && ! jq -se --arg message "$message" \
+         'length == 1 and .[0].message == $message and (.[0].status | tostring) == "403"' \
+         <<< "$response" >/dev/null 2>&1; }; then
+      echo unavailable
+    elif [[ "${message,,}" =~ ^(the\ )?dependency\ graph\ (is|has\ been)\ (disabled|not\ enabled)(\ for\ this\ repository)?\.?$ ]]; then
+      echo disabled
+    elif [ "$message" = Forbidden ] && empty_graph; then
+      echo empty
+    else
+      echo unavailable
+    fi
+  elif grep -Eq '\(HTTP 4[0-9][0-9]\)' <<< "$diagnostic"; then
     echo unavailable
   else
     echo retry
@@ -70,10 +85,15 @@ response=""
 for attempt in $(seq 1 "$ATTEMPTS"); do
   status=0
   response="$(gh api "repos/$REPO/dependency-graph/compare/$BASE...$HEAD" 2>"$diagnostics")" || status=$?
-  # A diagnostic is never a successful comparison payload.
-  if [ "$status" != 0 ]; then response="$response $(cat "$diagnostics")"; fi
-  verdict="$(classify "$status" "$response")"
-  debug "attempt $attempt/$ATTEMPTS: exit $status, verdict $verdict, answer: $response"
+  verdict="$(classify "$status" "$response" "$(cat "$diagnostics")")"
+  debug "attempt $attempt/$ATTEMPTS: exit $status, verdict $verdict"
+  # A just-enabled graph may still be indexing the first lockfile.
+  if [ "$verdict" = empty ] && [ "$attempt" -lt "$ATTEMPTS" ]; then
+    echo "No indexed manifests yet. Checking again in ${RETRY_SECONDS}s."
+    sleep "$RETRY_SECONDS"
+    RETRY_SECONDS=$((RETRY_SECONDS * 2))
+    continue
+  fi
   if [ "$verdict" != retry ]; then
     state="$verdict"
     break
@@ -84,10 +104,6 @@ for attempt in $(seq 1 "$ATTEMPTS"); do
     RETRY_SECONDS=$((RETRY_SECONDS * 2))
   fi
 done
-
-if [ "$state" = unavailable ] && [[ "$response" == *"gh: Forbidden (HTTP 403)" ]] && empty_graph; then
-  state=empty
-fi
 
 enabled=false
 [ "$state" = enabled ] && enabled=true
@@ -108,10 +124,13 @@ else
   message="Could not tell whether the dependency graph of $REPO is enabled: \
 the GitHub API could not confirm access. Check \"Dependency graph\" at $SETTINGS \
 and verify that the workflow token has repository contents access. \
-Set DEPENDENCY_GRAPH_DEBUG=1 to print every answer."
+Set DEPENDENCY_GRAPH_DEBUG=1 to trace each attempt."
 fi
 if [ "$state" = unavailable ] || [ "$MODE" = "--require" ]; then
   echo "::error::$message"
   exit 1
 fi
 echo "::warning::$message Skipping dependency review for this pull request."
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  printf '### Dependency review unavailable\n\n%s\n\nThe npm lock audits run independently.\n' "$message" >> "$GITHUB_STEP_SUMMARY"
+fi
