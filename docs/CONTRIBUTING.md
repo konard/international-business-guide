@@ -285,10 +285,10 @@ including optional platform-specific packages.
 
 Deno reads its own install-script policy from `deno.json`; npm's decision does
 not apply to it. Its version-pinned denial keeps the unused PTY build off.
-Every CI runtime leg pins Node 24 and installs the root and
-`.github/actions/artifact-transport` locks with `npm ci`. The Deno leg also
-prepares its frozen module graph with `deno test -A --parallel --no-run --frozen`
-before the timed suite, which still runs every test within its existing budget.
+The Linux test job uses Node 24 to install the root and
+`.github/actions/artifact-transport` locks with `npm ci` and runs the suite with Bun.
+For local Deno tests, prepare the frozen module graph with
+`deno test -A --parallel --no-run --frozen`.
 
 `bash scripts/check-mjs-syntax.sh` checks all tracked `.js`, `.mjs` and `.cjs`
 files recursively, including shipped examples and local actions. Historical
@@ -317,7 +317,7 @@ archive suggestions and final failure step. Empty scans and missing reports fail
 Read-only jobs share a cancellation group for PR synchronize events. Push jobs
 use per-commit groups and other events use per-run groups. Writers retain the
 shared repository queue with cancellation disabled. Each default-branch push
-runs the full runtime matrix, and Pipeline Status requires explicit success for
+runs the full Bun suite, and Pipeline Status requires explicit success for
 its required checks. Pull requests compare the tested synthetic merge with its
 first parent. Push change detection compares the full event range and uses the
 tracked tree when that range is unavailable. The detector never narrows a run

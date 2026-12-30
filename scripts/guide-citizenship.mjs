@@ -41,13 +41,21 @@ export async function refreshCitizenship(
   const pages = [];
   let url = citizenship;
   while (url) {
-    const response = await request(url, {
-      redirect: 'error',
-      signal: AbortSignal.timeout(20000),
-      headers: {
-        'User-Agent':
-          'InternationalBusinessGuide/1.0 (+https://github.com/konard/international-business-guide)',
-      },
+    const fetchPage = () =>
+      request(url, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(20000),
+        headers: {
+          'User-Agent':
+            'InternationalBusinessGuide/1.0 (+https://github.com/konard/international-business-guide)',
+        },
+      });
+    const response = await fetchPage().catch((error) => {
+      if (error.name !== 'TimeoutError') {
+        throw error;
+      }
+      report(`UN Women page ${pages.length + 1} timed out. Retrying once.`);
+      return fetchPage();
     });
     if (process.env.GUIDE_DEBUG === '1') {
       console.error(

@@ -498,6 +498,7 @@ jobs:
       - name: Probe every release credential
         env:
           PREFLIGHT_MODE: release
+          EXPECTED_NPM_REPOSITORY: ${{ github.repository }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
           DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}

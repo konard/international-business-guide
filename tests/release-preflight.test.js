@@ -369,6 +369,31 @@ describe('release-preflight npm token diagnostics', () => {
   );
 });
 
+itUnless(sandboxed)(
+  'blocks inherited publishing targets before requesting credentials',
+  async () => {
+    expect(WORKFLOW).toContain(
+      'EXPECTED_NPM_REPOSITORY: ${{ github.repository }}'
+    );
+    const fixtures = makeFixtures();
+    try {
+      const result = await runPreflight(
+        {
+          PREFLIGHT_MODE: 'release',
+          EXPECTED_NPM_REPOSITORY: 'acme/widget',
+          ACTIONS_ID_TOKEN_REQUEST_URL: OIDC_URL,
+          NPM_TOKEN: 'fixture-token',
+        },
+        fixtures
+      );
+      expect(result.code).toBe(1);
+      expect(result.stdout).toContain('choose a package you own');
+      expect(existsSync(join(fixtures, 'requests'))).toBe(false);
+    } finally {
+      rmSync(fixtures, { recursive: true, force: true });
+    }
+  }
+);
 describe('npm OIDC package exchange regression', () => {
   for (const exchangeStatus of [401, 403, 404, 429, 500, 0]) {
     itUnless(sandboxed)(

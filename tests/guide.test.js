@@ -515,6 +515,16 @@ it('uses the entire dated baseline only for an initial UN Women refusal', async 
   assert.equal(rows.length, 184);
   assert.equal(JSON.stringify(rows), baseline);
   assert.match(messages.join(' '), /403.*184.*dates/);
+  let attempts = 0;
+  const timeout = async () => {
+    attempts++;
+    throw Object.assign(new Error('timed out'), { name: 'TimeoutError' });
+  };
+  await assert.rejects(
+    refreshCitizenship(null, citizenship, timeout, (msg) => messages.push(msg)),
+    /timed out/
+  );
+  assert.equal(attempts, 2);
   await assert.rejects(refreshCitizenship(null, [], denied), /403/);
   await assert.rejects(
     refreshCitizenship(
