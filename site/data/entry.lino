@@ -9,13 +9,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -24,6 +33,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount true
       sector true
       online true
       payment true
@@ -32,9 +43,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 15
+      domesticCost 11000
       foreignDays 15
+      foreignCost 11000
     )
     AM (
       nameApproval true
@@ -42,13 +57,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -57,6 +81,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -65,9 +91,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 3
+      domesticCost 1500
       foreignDays 6.5
+      foreignCost 1500
     )
     AZ (
       nameApproval true
@@ -75,13 +105,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -90,6 +129,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -98,9 +139,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 5
+      domesticCost 18
       foreignDays 7
+      foreignCost 50
     )
     BH (
       nameApproval true
@@ -108,13 +153,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront true
       shareLimit true
       screening true
       investment true
@@ -123,6 +177,8 @@
       hiring true
       staff true
       partner true
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -131,9 +187,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch true
       domesticDays 65
+      domesticCost 500
       foreignDays 72
+      foreignCost 600
     )
     BD (
       nameApproval true
@@ -141,13 +201,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -156,6 +225,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount true
       sector true
       online true
       payment true
@@ -164,9 +235,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch false
+      directorSearch false
       addressSearch false
       domesticDays 32.5
+      domesticCost 22344.5
       foreignDays 43
+      foreignCost 22344.5
     )
     BB (
       nameApproval true
@@ -174,13 +249,22 @@
       shareholders false
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -189,6 +273,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -197,9 +283,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch false
       domesticDays 30
+      domesticCost 780
       foreignDays 30
+      foreignCost 3030
     )
     BE (
       nameApproval true
@@ -207,13 +297,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -222,6 +321,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -230,9 +331,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 10
+      domesticCost 1500
       foreignDays 10
+      foreignCost 1500
     )
     BJ (
       nameApproval true
@@ -240,13 +345,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -255,6 +369,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount true
       sector false
       online true
       payment true
@@ -263,9 +379,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 3
+      domesticCost 22000
       foreignDays 5
+      foreignCost 22000
     )
     BT (
       nameApproval true
@@ -273,13 +393,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening true
       investment true
@@ -288,6 +417,8 @@
       hiring true
       staff true
       partner true
+      dividends true
+      currencyAccount false
       sector true
       online true
       payment true
@@ -296,9 +427,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 28
+      domesticCost 10050
       foreignDays 34.5
+      foreignCost 11550
     )
     BA (
       nameApproval true
@@ -306,13 +441,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit true
       screening false
       investment false
@@ -321,6 +465,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -329,9 +475,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 56
+      domesticCost 105
       foreignDays 66
+      foreignCost 115
     )
     BW (
       nameApproval true
@@ -339,13 +489,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -354,6 +513,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -362,9 +523,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 20
+      domesticCost 2410
       foreignDays 48
+      foreignCost 5680
     )
     BG (
       nameApproval true
@@ -372,13 +537,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening true
       investment false
@@ -387,6 +561,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -395,9 +571,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 21
+      domesticCost 223.5
       foreignDays 30
+      foreignCost 273.5
     )
     BF (
       nameApproval true
@@ -405,13 +585,22 @@
       shareholders true
       accounts false
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline false
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates false
       domesticCapital true
+      domesticUpfront true
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening true
       investment false
@@ -420,6 +609,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount true
       sector true
       online false
       payment false
@@ -428,9 +619,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 7
+      domesticCost 63500
       foreignDays 10
+      foreignCost 83500
     )
     CV (
       nameApproval true
@@ -438,13 +633,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -453,6 +657,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment false
@@ -461,9 +667,13 @@
       documentList false
       feeList false
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 19
+      domesticCost 23875
       foreignDays 19
+      foreignCost 23875
     )
     KH (
       nameApproval true
@@ -471,13 +681,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -486,6 +705,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -494,9 +715,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 40
+      domesticCost 2760000
       foreignDays 45
+      foreignCost 2760000
     )
     CM (
       nameApproval false
@@ -504,13 +729,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard false
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -519,6 +753,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount true
       sector true
       online false
       payment false
@@ -527,9 +763,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 20
+      domesticCost 174626
       foreignDays 21
+      foreignCost 424626
     )
     CA (
       nameApproval true
@@ -537,13 +777,22 @@
       shareholders false
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -552,6 +801,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -560,9 +811,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 5
+      domesticCost 500
       foreignDays 25
+      foreignCost 550
     )
     CF (
       nameApproval true
@@ -570,13 +825,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence true
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -585,6 +849,8 @@
       hiring false
       staff true
       partner false
+      dividends false
+      currencyAccount true
       sector false
       online false
       payment false
@@ -593,9 +859,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 20
+      domesticCost 311000
       foreignDays 20
+      foreignCost 311000
     )
     TD (
       nameApproval true
@@ -603,13 +873,22 @@
       shareholders true
       accounts false
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -618,6 +897,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -626,9 +907,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 10
+      domesticCost 255851
       foreignDays 10
+      foreignCost 393701
     )
     CO (
       nameApproval true
@@ -636,13 +921,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -651,6 +945,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount true
       sector true
       online true
       payment true
@@ -659,9 +955,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 9
+      domesticCost 1496315
       foreignDays 12
+      foreignCost 2000000
     )
     CD (
       nameApproval true
@@ -669,13 +969,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening false
       investment false
@@ -684,6 +993,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment false
@@ -692,9 +1003,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch true
       domesticDays 17.5
+      domesticCost 282500
       foreignDays 22.5
+      foreignCost 381750
     )
     CG (
       nameApproval true
@@ -702,13 +1017,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard false
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront true
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -717,6 +1041,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -725,9 +1051,13 @@
       documentList true
       feeList false
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 15
+      domesticCost 962373
       foreignDays 15
+      foreignCost 962373
     )
     CR (
       nameApproval true
@@ -735,13 +1065,22 @@
       shareholders true
       accounts false
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -750,6 +1089,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -758,9 +1099,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 29
+      domesticCost 440744
       foreignDays 60
+      foreignCost 592562
     )
     CI (
       nameApproval true
@@ -768,13 +1113,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -783,6 +1137,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment false
@@ -791,9 +1147,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 21
+      domesticCost 45000
       foreignDays 21
+      foreignCost 45000
     )
     HR (
       nameApproval true
@@ -801,13 +1161,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress false
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -816,6 +1185,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -824,9 +1195,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 16
+      domesticCost 85.5
       foreignDays 17
+      foreignCost 85.5
     )
     CY (
       nameApproval true
@@ -834,13 +1209,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -849,6 +1233,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -857,9 +1243,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 11.5
+      domesticCost 1920
       foreignDays 11.5
+      foreignCost 1750
     )
     CZ (
       nameApproval true
@@ -867,13 +1257,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -882,6 +1281,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -890,9 +1291,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 12
+      domesticCost 13000
       foreignDays 19
+      foreignCost 20000
     )
     EC (
       nameApproval true
@@ -900,13 +1305,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -915,6 +1329,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment false
@@ -923,9 +1339,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 30
+      domesticCost 0
       foreignDays 60
+      foreignCost 110
     )
     SV (
       nameApproval true
@@ -933,13 +1353,22 @@
       shareholders false
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard false
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -948,6 +1377,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -956,9 +1387,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch false
+      directorSearch false
       addressSearch true
       domesticDays 30
+      domesticCost 1596
       foreignDays 30
+      foreignCost 1708
     )
     GQ (
       nameApproval true
@@ -966,13 +1401,22 @@
       shareholders true
       accounts false
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates false
       domesticCapital true
+      domesticUpfront true
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -981,6 +1425,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment false
@@ -989,9 +1435,13 @@
       documentList false
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 40
+      domesticCost 1306000
       foreignDays 30
+      foreignCost 1306000
     )
     EE (
       nameApproval true
@@ -999,13 +1449,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress false
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening false
       investment false
@@ -1014,6 +1473,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -1022,9 +1483,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 8
+      domesticCost 200
       foreignDays 10
+      foreignCost 200
     )
     SZ (
       nameApproval true
@@ -1032,13 +1497,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth null
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1047,6 +1521,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -1055,9 +1531,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch false
+      directorSearch false
       addressSearch false
       domesticDays 13
+      domesticCost 645
       foreignDays 13
+      foreignCost 645
     )
     GM (
       nameApproval true
@@ -1065,13 +1545,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline false
+      ownerVerification false
       ownerUpdates false
       standard true
       universal true
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1080,6 +1569,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -1088,9 +1579,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 10
+      domesticCost 34500
       foreignDays 10
+      foreignCost 34500
     )
     GE (
       nameApproval true
@@ -1098,13 +1593,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1113,6 +1617,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -1121,9 +1627,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 1.5
+      domesticCost 200
       foreignDays 2
+      foreignCost 210
     )
     GH (
       nameApproval true
@@ -1131,13 +1641,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening true
       investment true
@@ -1146,6 +1665,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1154,9 +1675,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 14
+      domesticCost 1500
       foreignDays 21
+      foreignCost 21000
     )
     GR (
       nameApproval true
@@ -1164,13 +1689,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1179,6 +1713,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -1187,9 +1723,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 4
+      domesticCost 35
       foreignDays 7
+      foreignCost 35
     )
     HK (
       nameApproval true
@@ -1197,13 +1737,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1212,6 +1761,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1220,9 +1771,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 10.5
+      domesticCost 3920
       foreignDays 10.5
+      foreignCost 3920
     )
     HU (
       nameApproval true
@@ -1230,13 +1785,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId false
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -1245,6 +1809,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -1253,9 +1819,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 20
+      domesticCost 105000
       foreignDays 20
+      foreignCost 300000
     )
     IS (
       nameApproval true
@@ -1263,13 +1833,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit true
       screening true
       investment false
@@ -1278,6 +1857,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1286,9 +1867,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 5.5
+      domesticCost 137150
       foreignDays 92
+      foreignCost 170250
     )
     ID (
       nameApproval true
@@ -1296,13 +1881,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal false
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront true
       shareLimit true
       screening false
       investment true
@@ -1311,6 +1905,8 @@
       hiring true
       staff false
       partner true
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment true
@@ -1319,9 +1915,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 34
+      domesticCost 5800000
       foreignDays 34
+      foreignCost 10800000
     )
     IE (
       nameApproval true
@@ -1329,13 +1929,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -1344,6 +1953,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1352,9 +1963,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 21
+      domesticCost 50
       foreignDays 21
+      foreignCost 50
     )
     IL (
       nameApproval true
@@ -1362,13 +1977,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1377,6 +2001,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1385,9 +2011,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 7
+      domesticCost 2497
       foreignDays 10
+      foreignCost 4912
     )
     IT (
       nameApproval true
@@ -1395,13 +2025,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -1410,6 +2049,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -1418,9 +2059,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 12.5
+      domesticCost 3950
       foreignDays 12.5
+      foreignCost 4350
     )
     JM (
       nameApproval true
@@ -1428,13 +2073,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1443,6 +2097,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -1451,9 +2107,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 10
+      domesticCost 30500
       foreignDays 14
+      foreignCost 30500
     )
     JO (
       nameApproval true
@@ -1461,13 +2121,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening true
       investment true
@@ -1476,6 +2145,8 @@
       hiring true
       staff true
       partner true
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment true
@@ -1484,9 +2155,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 14
+      domesticCost 390
       foreignDays 20
+      foreignCost 5000
     )
     KZ (
       nameApproval true
@@ -1494,13 +2169,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress false
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening false
       investment false
@@ -1509,6 +2193,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1517,9 +2203,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 1
+      domesticCost 0
       foreignDays 10
+      foreignCost 5886
     )
     KR (
       nameApproval false
@@ -1527,13 +2217,22 @@
       shareholders false
       accounts false
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1542,6 +2241,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1550,9 +2251,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 4
+      domesticCost 373900
       foreignDays 4
+      foreignCost 373900
     )
     KG (
       nameApproval true
@@ -1560,13 +2265,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening false
       investment false
@@ -1575,6 +2289,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1583,9 +2299,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 6
+      domesticCost 1619
       foreignDays 6
+      foreignCost 1619
     )
     LA (
       nameApproval true
@@ -1593,13 +2313,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening false
       investment false
@@ -1608,6 +2337,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -1616,9 +2347,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 52
+      domesticCost 625000
       foreignDays 59.5
+      foreignCost 650000
     )
     LV (
       nameApproval false
@@ -1626,13 +2361,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress false
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening false
       investment false
@@ -1641,6 +2385,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -1649,9 +2395,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 12
+      domesticCost 130
       foreignDays 16.5
+      foreignCost 130
     )
     LS (
       nameApproval true
@@ -1659,13 +2409,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening false
       investment true
@@ -1674,6 +2433,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -1682,9 +2443,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 23
+      domesticCost 1030
       foreignDays 21
+      foreignCost 1130
     )
     MG (
       nameApproval false
@@ -1692,13 +2457,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1707,6 +2481,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -1715,9 +2491,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch false
       domesticDays 7
+      domesticCost 861000
       foreignDays 7
+      foreignCost 1018000
     )
     MY (
       nameApproval true
@@ -1725,13 +2505,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment true
@@ -1740,6 +2529,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1748,9 +2539,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 8.5
+      domesticCost 1305
       foreignDays 8.5
+      foreignCost 1305
     )
     ML (
       nameApproval true
@@ -1758,13 +2553,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening false
       investment false
@@ -1773,6 +2577,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -1781,9 +2587,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 15
+      domesticCost 289000
       foreignDays 15
+      foreignCost 289000
     )
     MT (
       nameApproval true
@@ -1791,13 +2601,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -1806,6 +2625,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -1814,9 +2635,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 13
+      domesticCost 255
       foreignDays 20
+      foreignCost 255
     )
     MU (
       nameApproval true
@@ -1824,13 +2649,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment true
@@ -1839,6 +2673,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -1847,9 +2683,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 5
+      domesticCost 5000
       foreignDays 10
+      foreignCost 13700
     )
     MX (
       nameApproval true
@@ -1857,13 +2697,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -1872,6 +2721,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -1880,9 +2731,13 @@
       documentList true
       feeList false
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 29
+      domesticCost 24000
       foreignDays 30
+      foreignCost 24000
     )
     MD (
       nameApproval true
@@ -1890,13 +2745,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1905,6 +2769,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -1913,9 +2779,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 6.5
+      domesticCost 1585.5
       foreignDays 6.5
+      foreignCost 1585.5
     )
     ME (
       nameApproval true
@@ -1923,13 +2793,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -1938,6 +2817,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment false
@@ -1946,9 +2827,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 20
+      domesticCost 49
       foreignDays 34.5
+      foreignCost 125
     )
     MA (
       nameApproval true
@@ -1956,13 +2841,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -1971,6 +2865,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -1979,9 +2875,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 20
+      domesticCost 2850
       foreignDays 30
+      foreignCost 2850
     )
     NA (
       nameApproval true
@@ -1989,13 +2889,22 @@
       shareholders true
       accounts false
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening false
       investment false
@@ -2004,6 +2913,8 @@
       hiring false
       staff false
       partner false
+      dividends true
+      currencyAccount false
       sector true
       online false
       payment false
@@ -2012,9 +2923,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch false
       domesticDays 64.5
+      domesticCost 812.5
       foreignDays 65
+      foreignCost 1317.5
     )
     NP (
       nameApproval true
@@ -2022,13 +2937,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName false
+      ownerId false
+      ownerBirth false
+      ownerAddress false
       ownerDeadline true
+      ownerVerification true
       ownerUpdates false
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening true
       investment true
@@ -2037,6 +2961,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -2045,9 +2971,13 @@
       documentList true
       feeList true
       recordSearch null
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 15
+      domesticCost 22750
       foreignDays 32.5
+      foreignCost 140000
     )
     NZ (
       nameApproval true
@@ -2055,13 +2985,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -2070,6 +3009,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2078,9 +3019,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 5
+      domesticCost 129
       foreignDays 5
+      foreignCost 129
     )
     MK (
       nameApproval true
@@ -2088,13 +3033,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2103,6 +3057,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2111,9 +3067,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 8
+      domesticCost 75
       foreignDays 12
+      foreignCost 1352
     )
     PK (
       nameApproval true
@@ -2121,13 +3081,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -2136,6 +3105,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2144,9 +3115,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch true
       domesticDays 5
+      domesticCost 10575
       foreignDays 7
+      foreignCost 10575
     )
     PG (
       nameApproval true
@@ -2154,13 +3129,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -2169,6 +3153,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2177,9 +3163,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 57
+      domesticCost 470
       foreignDays 89
+      foreignCost 2500
     )
     PY (
       nameApproval true
@@ -2187,13 +3177,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2202,6 +3201,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -2210,9 +3211,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch false
       domesticDays 58
+      domesticCost 3150000
       foreignDays 120
+      foreignCost 3180967
     )
     PE (
       nameApproval true
@@ -2220,13 +3225,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline false
+      ownerVerification false
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2235,6 +3249,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment true
@@ -2243,9 +3259,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 31
+      domesticCost 1500
       foreignDays 51
+      foreignCost 1500
     )
     PH (
       nameApproval true
@@ -2253,13 +3273,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront true
       shareLimit true
       screening false
       investment true
@@ -2268,6 +3297,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment true
@@ -2276,9 +3307,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 53
+      domesticCost 55740.5
       foreignDays 77.5
+      foreignCost 90165
     )
     PL (
       nameApproval true
@@ -2286,13 +3321,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress false
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening true
       investment false
@@ -2301,6 +3345,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2309,9 +3355,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 12.5
+      domesticCost 560
       foreignDays 22.5
+      foreignCost 625
     )
     PT (
       nameApproval true
@@ -2319,13 +3369,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2334,6 +3393,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2342,9 +3403,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 30
+      domesticCost 360
       foreignDays 45
+      foreignCost 410
     )
     RO (
       nameApproval true
@@ -2352,13 +3417,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -2367,6 +3441,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2375,9 +3451,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 30
+      domesticCost 128
       foreignDays 30
+      foreignCost 128
     )
     RW (
       nameApproval true
@@ -2385,13 +3465,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2400,6 +3489,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2408,9 +3499,13 @@
       documentList true
       feeList false
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 1
+      domesticCost 0
       foreignDays 1
+      foreignCost 0
     )
     WS (
       nameApproval true
@@ -2418,13 +3513,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline false
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -2433,6 +3537,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment false
@@ -2441,9 +3547,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 23
+      domesticCost 800
       foreignDays 32
+      foreignCost 825
     )
     SN (
       nameApproval true
@@ -2451,13 +3561,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2466,6 +3585,8 @@
       hiring true
       staff false
       partner true
+      dividends false
+      currencyAccount true
       sector true
       online false
       payment false
@@ -2474,9 +3595,13 @@
       documentList true
       feeList false
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch false
       domesticDays 20
+      domesticCost 157075
       foreignDays 20
+      foreignCost 275000
     )
     RS (
       nameApproval true
@@ -2484,13 +3609,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress false
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2499,6 +3633,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2507,9 +3643,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 5
+      domesticCost 5900
       foreignDays 5
+      foreignCost 5950
     )
     SC (
       nameApproval true
@@ -2517,13 +3657,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId false
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -2532,6 +3681,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment null
@@ -2540,9 +3691,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch false
       domesticDays 2
+      domesticCost 1000
       foreignDays 1.5
+      foreignCost 1000
     )
     SL (
       nameApproval true
@@ -2550,13 +3705,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2565,6 +3729,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment false
@@ -2573,9 +3739,13 @@
       documentList true
       feeList false
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 25
+      domesticCost 250
       foreignDays 25
+      foreignCost 2430
     )
     SG (
       nameApproval true
@@ -2583,13 +3753,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening false
       investment false
@@ -2598,6 +3777,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2606,9 +3787,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 1
+      domesticCost 315
       foreignDays 1
+      foreignCost 315
     )
     SK (
       nameApproval true
@@ -2616,13 +3801,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -2631,6 +3825,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2639,9 +3835,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 16.5
+      domesticCost 214
       foreignDays 20
+      foreignCost 284
     )
     SI (
       nameApproval false
@@ -2649,13 +3849,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal false
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening true
       investment false
@@ -2664,6 +3873,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2672,9 +3883,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 30
+      domesticCost 314
       foreignDays 33
+      foreignCost 314
     )
     SS (
       nameApproval true
@@ -2682,13 +3897,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard false
       universal null
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -2697,6 +3921,8 @@
       hiring false
       staff true
       partner true
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment false
@@ -2705,9 +3931,13 @@
       documentList false
       feeList false
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 11
+      domesticCost 2000000
       foreignDays 10.5
+      foreignCost 11500000
     )
     ES (
       nameApproval true
@@ -2715,13 +3945,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening true
       investment false
@@ -2730,6 +3969,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2738,9 +3979,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 16
+      domesticCost 1650
       foreignDays 30
+      foreignCost 1825
     )
     SE (
       nameApproval true
@@ -2748,13 +3993,22 @@
       shareholders false
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress false
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening false
       investment false
@@ -2763,6 +4017,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2771,9 +4027,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 35
+      domesticCost 2600
       foreignDays 35
+      foreignCost 2600
     )
     TW (
       nameApproval true
@@ -2781,13 +4041,22 @@
       shareholders true
       accounts false
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront true
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront true
       shareLimit false
       screening true
       investment false
@@ -2796,6 +4065,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2804,9 +4075,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 35
+      domesticCost 1300
       foreignDays 51
+      foreignCost 1300
     )
     TJ (
       nameApproval true
@@ -2814,13 +4089,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2829,6 +4113,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -2837,9 +4123,13 @@
       documentList true
       feeList false
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch false
       domesticDays 10.5
+      domesticCost 0
       foreignDays 15
+      foreignCost 0
     )
     TZ (
       nameApproval true
@@ -2847,13 +4137,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening false
       investment true
@@ -2862,6 +4161,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2870,9 +4171,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch true
       domesticDays 21
+      domesticCost 494000
       foreignDays 13
+      foreignCost 1726800
     )
     TL (
       nameApproval true
@@ -2880,13 +4185,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2895,6 +4209,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -2903,9 +4219,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 30
+      domesticCost 0
       foreignDays 30
+      foreignCost 0
     )
     TG (
       nameApproval true
@@ -2913,13 +4233,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates false
       domesticCapital true
+      domesticUpfront true
+      criminalRecords true
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -2928,6 +4257,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -2936,9 +4267,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 3
+      domesticCost 28250
       foreignDays 3
+      foreignCost 34250
     )
     TO (
       nameApproval true
@@ -2946,13 +4281,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -2961,6 +4305,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -2969,9 +4315,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 37
+      domesticCost 289.5
       foreignDays 60
+      foreignCost 773.5
     )
     TT (
       nameApproval true
@@ -2979,13 +4329,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId false
+      ownerBirth false
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -2994,6 +4353,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -3002,9 +4363,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 70
+      domesticCost 615
       foreignDays 60
+      foreignCost 615
     )
     TN (
       nameApproval true
@@ -3012,13 +4377,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening false
       investment false
@@ -3027,6 +4401,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment true
@@ -3035,9 +4411,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 11
+      domesticCost 95
       foreignDays 11
+      foreignCost 95
     )
     TR (
       nameApproval true
@@ -3045,13 +4425,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard false
       universal null
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -3060,6 +4449,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online false
       payment false
@@ -3068,9 +4459,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 7
+      domesticCost 25000
       foreignDays 8
+      foreignCost 25000
     )
     TM (
       nameApproval true
@@ -3078,13 +4473,22 @@
       shareholders true
       accounts false
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital true
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -3093,6 +4497,8 @@
       hiring true
       staff true
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment false
@@ -3101,9 +4507,13 @@
       documentList true
       feeList false
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 50
+      domesticCost 410
       foreignDays 60
+      foreignCost 9000
     )
     GB (
       nameApproval true
@@ -3111,13 +4521,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId false
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment false
@@ -3126,6 +4545,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -3134,9 +4555,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 1
+      domesticCost 50
       foreignDays 1
+      foreignCost 50
     )
     US (
       nameApproval true
@@ -3144,13 +4569,22 @@
       shareholders false
       accounts false
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -3159,6 +4593,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -3167,9 +4603,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch true
       domesticDays 12
+      domesticCost 400
       foreignDays 50
+      foreignCost 1380
     )
     UY (
       nameApproval true
@@ -3177,13 +4617,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth false
+      ownerAddress true
       ownerDeadline false
+      ownerVerification true
       ownerUpdates true
       standard false
       universal null
       directUpdates false
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -3192,6 +4641,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment false
@@ -3200,9 +4651,13 @@
       documentList true
       feeList true
       recordSearch false
+      idSearch null
+      directorSearch null
       addressSearch null
       domesticDays 105
+      domesticCost 162900
       foreignDays 120.5
+      foreignCost 162900
     )
     UZ (
       nameApproval true
@@ -3210,13 +4665,22 @@
       shareholders true
       accounts true
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification false
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -3225,6 +4689,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -3233,9 +4699,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 4
+      domesticCost 375000
       foreignDays 10.5
+      foreignCost 375000
     )
     VU (
       nameApproval true
@@ -3243,13 +4713,22 @@
       shareholders true
       accounts false
       ownership true
+      ownerName true
+      ownerId true
+      ownerBirth true
+      ownerAddress true
       ownerDeadline true
+      ownerVerification true
       ownerUpdates true
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords true
+      operatingLicence true
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening true
       investment true
@@ -3258,6 +4737,8 @@
       hiring false
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online true
       payment true
@@ -3266,9 +4747,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 30
+      domesticCost 50000
       foreignDays 30
+      foreignCost 170000
     )
     VN (
       nameApproval true
@@ -3276,13 +4761,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital true
+      foreignUpfront false
       shareLimit true
       screening true
       investment false
@@ -3291,6 +4785,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector true
       online true
       payment true
@@ -3299,9 +4795,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch true
       addressSearch true
       domesticDays 7
+      domesticCost 100000
       foreignDays 27
+      foreignCost 100000
     )
     PS (
       nameApproval true
@@ -3309,13 +4809,22 @@
       shareholders true
       accounts true
       ownership false
+      ownerName null
+      ownerId null
+      ownerBirth null
+      ownerAddress null
       ownerDeadline null
+      ownerVerification null
       ownerUpdates null
       standard true
       universal true
       directUpdates true
       domesticCapital false
+      domesticUpfront false
+      criminalRecords false
+      operatingLicence false
       foreignCapital false
+      foreignUpfront false
       shareLimit false
       screening false
       investment false
@@ -3324,6 +4833,8 @@
       hiring true
       staff false
       partner false
+      dividends false
+      currencyAccount false
       sector false
       online false
       payment false
@@ -3332,9 +4843,13 @@
       documentList true
       feeList true
       recordSearch true
+      idSearch true
+      directorSearch false
       addressSearch true
       domesticDays 5
+      domesticCost 700
       foreignDays 5
+      foreignCost 700
     )
   )
 )

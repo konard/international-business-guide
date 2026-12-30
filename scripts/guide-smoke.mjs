@@ -87,15 +87,7 @@ async function exercise(browser) {
   assert.deepEqual(errors, []);
 }
 
-async function mobile(page, choose, tab) {
-  await page.setViewportSize({ width: 360, height: 790 });
-  await choose('code', 'HK');
-  await tab('Providers');
-  assert.doesNotMatch(
-    (await page.locator('.offer').allInnerTexts()).join(' '),
-    /Statrys/
-  );
-  assert.match(await page.innerText('#panel'), /Statrys/);
+async function checkSchengen(page, choose, tab) {
   await choose('passport', 'ES');
   await choose('code', 'FR');
   await tab('Visas & citizenship');
@@ -113,10 +105,27 @@ async function mobile(page, choose, tab) {
   assert.match(await page.innerText('#panel'), /pasaporte biométrico/);
   await choose('language', 'en');
   await choose('passport', 'ES');
+}
+
+async function mobile(page, choose, tab) {
+  await page.setViewportSize({ width: 360, height: 790 });
+  await choose('code', 'HK');
+  await tab('Providers');
+  assert.doesNotMatch(
+    (await page.locator('.offer').allInnerTexts()).join(' '),
+    /Statrys/
+  );
+  assert.match(await page.innerText('#panel'), /Statrys/);
+  await checkSchengen(page, choose, tab);
   await choose('code', 'AO');
   assert.match(await page.innerText('#panel'), /Constitutional provisions/);
   await tab('Business setup');
   assert.match(await page.innerText('#panel'), /World Bank/);
+  assert.match(
+    await page.innerText('.steps'),
+    /office issues the operating licence/
+  );
+  assert.match(await page.innerText('.steps'), /bank approvals/);
   assert.match(await page.innerText('#panel'), /Registry fees listed online/);
   assert.match(
     await page.innerText('#panel'),
@@ -126,6 +135,11 @@ async function mobile(page, choose, tab) {
     await page.innerText('#panel'),
     /Deadline for reporting beneficial owners/
   );
+  await tab('Cost calculator');
+  await page.getByText('Company setup time and costs · 2025 survey').click();
+  assert.match(await page.innerText('#panel'), /11,000/);
+  assert.equal(await page.inputValue('[name=filing]'), '');
+  assert.match(await page.innerText('#summary'), /Subtotal/);
   await tab('Sources');
   assert.match(await page.innerText('#panel'), /Collected/);
   assert.equal(

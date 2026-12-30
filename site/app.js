@@ -562,19 +562,22 @@ function Eligibility({ state, guide, t, sourceRow }) {
   return el('div', 'notice', ...lines);
 }
 
-function Survey({ guide, state, t, profile, sourceRow }) {
+function Survey({ guide, state, t, profile, sourceRow, costsOnly }) {
   const entry = guide.entry.economies[state.code];
   if (state.type !== 'company' || !entry) {
     return null;
   }
   const rows = [];
   for (const [group, keys] of Object.entries(guide.rules)) {
-    if (!group.startsWith('survey')) {
+    if (!group.startsWith('survey') || (costsOnly && group !== 'surveyCosts')) {
       continue;
     }
     const answers = keys.filter((key) => entry[key] !== null);
-    if (answers.length) {
+    if (answers.length && !costsOnly) {
       rows.push(el('h3', '', t(group)));
+    }
+    if (group === 'surveyCosts') {
+      rows.push(el('small', '', t('costContext')));
     }
     for (const key of answers) {
       const value = entry[key];
@@ -588,10 +591,40 @@ function Survey({ guide, state, t, profile, sourceRow }) {
     }
   }
   return details(
-    t('survey'),
-    [el('small', '', t('historical')), ...rows, sourceRow(guide.entry)],
-    !profile
+    t(costsOnly ? 'surveyCosts' : 'survey'),
+    [
+      el('small', '', t('historical')),
+      ...rows,
+      sourceRow(guide.entry),
+      sourceRow(guide.references.methodology),
+    ],
+    !profile && !costsOnly
   );
+}
+
+function registryQuestions({ guide, state, t, sourceRow }) {
+  const survey = guide.entry.economies[state.code];
+  if (state.type !== 'company' || !survey) {
+    return null;
+  }
+  const questions = guide.rules.registryQuestions
+    .filter((key) => survey[key] === true)
+    .map((key) => t(`${key}Check`));
+  if (survey.standard === false || survey.universal === false) {
+    questions.unshift(t('agentCheck'));
+  }
+  if (!questions.length) {
+    return null;
+  }
+  return [
+    t('confirmEntry'),
+    el(
+      'div',
+      '',
+      ...questions.map((question) => el('p', '', question)),
+      sourceRow(guide.entry)
+    ),
+  ];
 }
 
 function Checklist(ctx) {
@@ -615,6 +648,10 @@ function Checklist(ctx) {
   const rows = [[t('prep'), h(Eligibility, ctx)]];
   if (draft && countries.get(state.code).authorities.length) {
     rows.push([t('localPlan'), h(RegistryPlan, ctx)]);
+  }
+  const questions = draft && registryQuestions(ctx);
+  if (questions) {
+    rows.push(questions);
   }
   steps.forEach((text, index) => {
     const service = state.route === 'assisted' && index < assisted.length;
@@ -897,6 +934,7 @@ function Sources({ guide, state, profile, sourceRow, t, localSources, law }) {
   }
   if (guide.entry.economies[state.code]) {
     add(guide.entry);
+    add(guide.references.methodology);
   }
   if (guide.rules.EU.includes(state.code)) {
     add(guide.references.mobility);
@@ -1098,6 +1136,7 @@ function Budget(ctx) {
         : null,
       button(t('compare'), () => setSection('providers'), 'text')
     ),
+    h(Survey, { ...ctx, costsOnly: true }),
     el(
       'div',
       'expenses',

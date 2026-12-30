@@ -1595,4 +1595,9 @@
     digest "188a7dc93db3041c5e9338687b4c16ca690e3d11a896c90595299c047253e507"
     checkedAt "2026-12-30T14:34:18.400Z"
   )
+  "https://thedocs.worldbank.org/en/doc/bc6351803cb0cd5ad4aba96b7e4aed8c-0540012024/original/B-Ready-Methodology-Handbook-Edition-2.pdf" (
+    method "PDF"
+    digest "1428d3a38859d5713a27fa26bab26fac4372aaeba2424f3ac3895f1fca3d7e30"
+    checkedAt "2026-12-30T15:35:50.852Z"
+  )
 )

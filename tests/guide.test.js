@@ -144,10 +144,16 @@ describe('Guide sources and publication', () => {
     assert.equal(guide.entry.economies.AO.ownerDeadline, null);
     assert.equal(guide.entry.economies.AO.staff, true);
     assert.equal(guide.entry.economies.AO.shareLimit, false);
-    assert.equal(Object.keys(guide.entry.economies.AO).length, 31);
+    assert.equal(Object.keys(guide.entry.economies.AO).length, 46);
+    assert.equal(guide.entry.economies.AO.foreignCost, 11000);
+    assert.equal(guide.entry.economies.EC.domesticCost, 0);
+    assert.equal(guide.entry.economies.EC.foreignCost, 110);
+    assert.equal(guide.entry.economies.AO.operatingLicence, true);
+    assert.equal(guide.entry.economies.AO.currencyAccount, true);
     const keys = [
       ...guide.rules.entities,
       ...guide.rules.budget,
+      ...guide.rules.registryQuestions.map((key) => `${key}Check`),
       ...Object.keys(guide.entry.economies.AO),
     ];
     for (const lang of ['en', 'es']) {
