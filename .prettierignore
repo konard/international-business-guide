@@ -9,3 +9,6 @@ CLAUDE.md
 # Case study raw data files (downloaded from external sources)
 docs/case-studies/*/data/
 dev/log/
+
+# One record per line in the generated jurisdiction directory
+site/data/world.json

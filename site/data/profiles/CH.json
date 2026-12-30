@@ -1,0 +1,127 @@
+{
+  "code": "CH",
+  "currency": "CHF",
+  "collectedAt": "2026-12-30T14:25:54Z",
+  "entities": [
+    {
+      "type": "company",
+      "name": "Limited liability company (GmbH or Sàrl)",
+      "steps": [
+        "Arrange at least CHF 20,000 fully paid capital and a representative resident in Switzerland. Agree the statutes and management structure.",
+        "Execute the incorporation with a notary and submit the commercial register application. Check the published entry and signing powers."
+      ],
+      "assisted": [
+        "Give the notary evidence of capital payment or proposed non-cash contributions. Request a quote separating the deed, registration and any advisory services."
+      ],
+      "fee": null,
+      "feeNote": "Capital is separate from certification and cantonal charges.",
+      "sources": [
+        {
+          "title": "Legal form: Limited liability company",
+          "url": "https://www.kmu.admin.ch/en/legal-form-limited-liability-company"
+        },
+        {
+          "title": "How to register a company",
+          "url": "https://www.kmu.admin.ch/en/how-to-register-a-company"
+        }
+      ]
+    },
+    {
+      "type": "sole",
+      "name": "Sole proprietorship",
+      "steps": [
+        "Trade under a name including your family name. Check the social insurance criteria for self-employment.",
+        "Commercial businesses generally require commercial registration when annual revenue exceeds CHF 100,000. Check the applicable cantonal office and licensing rules."
+      ],
+      "assisted": [
+        "Ask an accountant to review self-employment status and turnover. Check whether voluntary commercial registration would be useful before authorising a filing."
+      ],
+      "fee": null,
+      "feeNote": "Commercial register costs depend on the filing.",
+      "sources": [
+        {
+          "title": "Legal form: Sole Proprietorships",
+          "url": "https://www.kmu.admin.ch/en/legal-form-sole-proprietorships"
+        },
+        {
+          "title": "Swiss authorities • Self-employment",
+          "url": "https://www.ch.ch/en/work/self-employment/"
+        }
+      ]
+    },
+    {
+      "type": "nonprofit",
+      "name": "Association in the canton of Zürich",
+      "steps": [
+        "Adopt the statutes at a founding meeting and record board elections and acceptance. Determine whether commercial registration is required.",
+        "For registration, use the cantonal application, founding minutes and statutes. Supply certified signatures and board documents as required."
+      ],
+      "assisted": [
+        "Use the cantonal model documents and arrange signature certification with a notary or the registry. Review the documents for unnecessary personal data before publication."
+      ],
+      "fee": null,
+      "feeNote": "This filing procedure applies to Zürich. Check the relevant canton elsewhere.",
+      "sources": [
+        {
+          "title": "Verein neu im Handelsregister eintragen",
+          "url": "https://www.zh.ch/de/wirtschaft-arbeit/handelsregister/verein/neu-eintragen.html"
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "name": "General partnership",
+      "steps": [
+        "At least two individuals agree to operate together. Document contributions, signing authority and profit allocation in a written agreement.",
+        "Arrange commercial registration and check the recorded company name and signatories."
+      ],
+      "assisted": [
+        "Ask counsel to explain personal liability and document departure arrangements before submission. Confirm who will handle registry correspondence."
+      ],
+      "fee": null,
+      "feeNote": "Check the cantonal commercial register charges.",
+      "sources": [
+        {
+          "title": "Legal form: The general partnership",
+          "url": "https://www.kmu.admin.ch/en/legal-form-the-general-partnership"
+        },
+        {
+          "title": "How to register a company",
+          "url": "https://www.kmu.admin.ch/en/how-to-register-a-company"
+        }
+      ]
+    }
+  ],
+  "migration": [
+    {
+      "title": "Before starting work",
+      "detail": "Applicants from outside the EU and EFTA must demonstrate a lasting positive impact on the Swiss labour market for self-employed admission. Check work, residence and entry permissions separately.",
+      "sources": [
+        {
+          "title": "FAQ – Working",
+          "url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/faq.html"
+        }
+      ]
+    },
+    {
+      "title": "After formation",
+      "detail": "Track lawful residence independently of company registration. For EU and EFTA nationals, a C settlement permit may be available after five or ten years depending on nationality, treaties and conditions. Other nationals should check their cantonal rules.",
+      "sources": [
+        {
+          "title": "C EU/EFTA permit (Settled foreign nationals)",
+          "url": "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_c_eu_efta.html"
+        }
+      ]
+    },
+    {
+      "title": "Citizenship",
+      "detail": "Ordinary naturalisation generally requires ten years of qualifying residence and a C permit. Check local residence periods, integration and language conditions with your canton and commune.",
+      "sources": [
+        {
+          "title": "Ordinary naturalisation",
+          "url": "https://www.sem.admin.ch/sem/en/home/integration-einbuergerung/schweizer-werden/ordentlich.html"
+        }
+      ]
+    }
+  ]
+}

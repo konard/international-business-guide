@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Statrys",
+    "legalName": "Statrys Corporate Services Limited",
+    "address": null,
+    "addressUrl": "https://statrys.com/terms-and-conditions",
+    "code": "HK",
+    "type": "company",
+    "currency": "HKD",
+    "price": 8750,
+    "includesFiling": true,
+    "note": "Standard package includes a secretary, address and business account. The terms give a registered office for Statrys Limited. We could not confirm one for the corporate services entity named on the offer.",
+    "url": "https://statrys.com/hk/company-registration",
+    "collectedAt": "2026-12-30T14:00:25Z"
+  },
+  {
+    "name": "Statrys",
+    "legalName": "Statrys Corporate Services Singapore Pte. Ltd.",
+    "address": null,
+    "addressUrl": "https://statrys.com/sg/terms-and-conditions",
+    "code": "SG",
+    "type": "company",
+    "currency": "SGD",
+    "price": 4095,
+    "includesFiling": true,
+    "note": "Standard package includes a nominee director for 12 months, address and secretary. The terms give a registered office for Statrys Singapore Pte. Ltd. We could not confirm one for the corporate services entity named on the offer.",
+    "url": "https://statrys.com/sg/company-incorporation-services",
+    "collectedAt": "2026-12-30T14:03:35Z"
+  }
+]

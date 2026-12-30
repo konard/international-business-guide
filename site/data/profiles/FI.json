@@ -1,0 +1,139 @@
+{
+  "code": "FI",
+  "currency": "EUR",
+  "collectedAt": "2026-12-30T14:24:23Z",
+  "entities": [
+    {
+      "type": "company",
+      "name": "Limited liability company (Oy)",
+      "steps": [
+        "Check eligibility for the guided YTJ package. It requires adult shareholders, Finnish personal identity codes for the persons reported, standard articles, no share subscription price and zero capital.",
+        "Use YTJ to generate the memorandum and articles, complete the start-up notification and verify tax registrations."
+      ],
+      "assisted": [
+        "Ask an adviser whether you need the separately priced filing route with your own documents. Confirm signing rights and review the articles before filing."
+      ],
+      "fee": 300,
+      "feeNote": "Guided package only. PRH lists €400 for the alternative with your own documents.",
+      "sources": [
+        {
+          "title": "PRH - Limited liability companies",
+          "url": "https://www.prh.fi/en/companiesandorganisations/yrityksen_perustaminen/osakeyhtio.html"
+        },
+        {
+          "title": "Tax Administration • New business",
+          "url": "https://www.vero.fi/en/businesses-and-corporations/business-operations/setting-up-a-business/"
+        }
+      ]
+    },
+    {
+      "type": "sole",
+      "name": "Private trader (toiminimi)",
+      "steps": [
+        "Check whether your residence requires PRH permission. Decide whether Trade Register entry is necessary for your business.",
+        "File the start-up notification in Finnish or Swedish through YTJ or use paper forms. Confirm Tax Administration registrations."
+      ],
+      "assisted": [
+        "Have a local accountant review the tax registrations and permit position. Request confirmation of any separate auxiliary name filings."
+      ],
+      "fee": 75,
+      "feeNote": "Trade Register notification. Tax Administration registration alone is free.",
+      "sources": [
+        {
+          "title": "PRH - Private trader",
+          "url": "https://www.prh.fi/en/companiesandorganisations/yrityksen_perustaminen/privatetrader.html"
+        },
+        {
+          "title": "Tax Administration • New business",
+          "url": "https://www.vero.fi/en/businesses-and-corporations/business-operations/setting-up-a-business/"
+        }
+      ]
+    },
+    {
+      "type": "nonprofit",
+      "name": "Registered association (ry)",
+      "steps": [
+        "Adopt a founding decision and rules. Check residence requirements for the chair and deputy and any exemption request.",
+        "Submit the association notification to the Finnish Patent and Registration Office and keep proof of registration."
+      ],
+      "assisted": [
+        "Ask an adviser to review the rules and officer appointments. If an officer resides abroad, check exemption requirements with PRH before filing."
+      ],
+      "fee": null,
+      "feeNote": "Check the current PRH tariff for association filings.",
+      "sources": [
+        {
+          "title": "InfoFinland • Associations",
+          "url": "https://www.infofinland.fi/en/leisure/associations"
+        },
+        {
+          "title": "PRH - General information",
+          "url": "https://www.prh.fi/en/companiesandorganisations/yhdistysrekisteri/yleista.html"
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "name": "General partnership (avoin yhtiö)",
+      "steps": [
+        "Choose the partnership form and agree partner roles and contributions in writing. Check Trade Register requirements under the partnerships legislation.",
+        "Submit the start-up notification, verify the Business ID and check which tax registers have accepted the business."
+      ],
+      "assisted": [
+        "Have counsel review partner authority and liabilities and the accountant confirm tax registrations and the reporting period."
+      ],
+      "fee": null,
+      "feeNote": "Check the partnership-specific Trade Register fee.",
+      "sources": [
+        {
+          "title": "InfoFinland • Choosing a legal form",
+          "url": "https://www.infofinland.fi/en/work-and-enterprise/starting-a-business-in-finland"
+        },
+        {
+          "title": "General and Limited Partnerships Act",
+          "url": "https://www.finlex.fi/fi/lainsaadanto/1988/389"
+        },
+        {
+          "title": "Tax Administration • New business",
+          "url": "https://www.vero.fi/en/businesses-and-corporations/business-operations/setting-up-a-business/"
+        }
+      ]
+    }
+  ],
+  "migration": [
+    {
+      "title": "Before operating",
+      "detail": "Prepare evidence of profitability for an entrepreneur residence permit, including a business plan, preliminary contracts, qualifications and financing. Check the applicable income requirement.",
+      "sources": [
+        {
+          "title": "Self-employed worker in Finland - Migration and Home Affairs",
+          "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-finland_en"
+        }
+      ]
+    },
+    {
+      "title": "After launch",
+      "detail": "One permanent residence route requires six years on a continuous permit, two years of Finnish work history and B1 Finnish or Swedish. Age exceptions and alternative routes apply.",
+      "sources": [
+        {
+          "title": "InfoFinland • Permanent residence",
+          "url": "https://www.infofinland.fi/en/moving-to-finland/non-eu-citizens/permanent-residence-permit"
+        }
+      ]
+    },
+    {
+      "title": "Citizenship",
+      "detail": "The ordinary residence baseline is eight years. A five-year period may apply where the statutory language condition is met. Verify absences, income and other naturalisation requirements.",
+      "sources": [
+        {
+          "title": "Nationality Act amendments • 474/2024",
+          "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/474"
+        },
+        {
+          "title": "InfoFinland • Citizenship",
+          "url": "https://www.infofinland.fi/en/settling-in-finland/finnish-citizenship"
+        }
+      ]
+    }
+  ]
+}

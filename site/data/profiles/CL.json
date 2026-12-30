@@ -1,0 +1,115 @@
+{
+  "code": "CL",
+  "currency": "CLP",
+  "collectedAt": "2026-12-30T14:21:58Z",
+  "entities": [
+    {
+      "type": "company",
+      "name": "Sociedad de responsabilidad limitada (Ltda.)",
+      "steps": [
+        "Assemble 2 to 50 partners. Select the Ltda. form and complete the incorporation details on Tu Empresa en un Día.",
+        "Each partner signs the form using an advanced electronic signature or the notarial option. Retain the incorporation records."
+      ],
+      "assisted": [
+        "Partners without an advanced electronic signature can sign by hand before a notary who signs the form electronically. Confirm charges in advance."
+      ],
+      "fee": 0,
+      "feeNote": "Portal incorporation is free. Signatures and notarial services can cost extra.",
+      "sources": [
+        {
+          "title": "ChileAtiende • Tu Empresa en un Día",
+          "url": "https://www.chileatiende.gob.cl/fichas/21409-tu-empresa-en-un-dia"
+        }
+      ]
+    },
+    {
+      "type": "sole",
+      "name": "Persona natural con inicio de actividades",
+      "steps": [
+        "Choose the SII activity codes and prepare your RUT and tax password or ClaveÚnica.",
+        "Declare the start of activities with SII within the two months following commencement. Check electronic invoicing needs."
+      ],
+      "assisted": [
+        "Ask a tax adviser to check the activity codes and invoice category. Review the SII submission and retain the confirmation."
+      ],
+      "fee": null,
+      "feeNote": "Check any permit and accounting costs separately.",
+      "sources": [
+        {
+          "title": "SII • Inicio de actividades",
+          "url": "https://www.chileatiende.gob.cl/fichas/3025-inicio-de-actividades-como-persona-natural"
+        }
+      ]
+    },
+    {
+      "type": "nonprofit",
+      "name": "Nonprofit association or foundation",
+      "steps": [
+        "Identify the organisation’s registered municipality and applicable legal regime. Obtain the correct nonprofit registration form.",
+        "Confirm the required supporting documents with the municipal secretariat or Civil Registry and submit to the competent office."
+      ],
+      "assisted": [
+        "Provide evidence of authority to represent the entity when required. Ask the representative to verify the resulting registry entry."
+      ],
+      "fee": null,
+      "feeNote": "Confirm the procedure for the specific nonprofit category.",
+      "sources": [
+        {
+          "title": "Civil Registry • Nonprofit registration",
+          "url": "https://www.chileatiende.gob.cl/fichas/11333-registro-de-personas-juridicas-sin-fines-de-lucro"
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "name": "Sociedad por acciones (SpA)",
+      "steps": [
+        "Select SpA for one or more shareholders and agree how the company will be administered.",
+        "Complete the portal form and arrange advanced electronic or notarial signatures for all participants."
+      ],
+      "assisted": [
+        "Have counsel review future share issues and control arrangements. Coordinate notarial signing for anyone without an advanced electronic signature."
+      ],
+      "fee": 0,
+      "feeNote": "Free portal incorporation. Signature costs are separate.",
+      "sources": [
+        {
+          "title": "ChileAtiende • Tu Empresa en un Día",
+          "url": "https://www.chileatiende.gob.cl/fichas/21409-tu-empresa-en-un-dia"
+        }
+      ]
+    }
+  ],
+  "migration": [
+    {
+      "title": "Before investment",
+      "detail": "The foreign-company representative or senior management route covers qualifying investment of at least USD 500,000 in goods or services production. Check the precise category and secure the required InvestChile sponsorship letter.",
+      "sources": [
+        {
+          "title": "Inversionistas en Chile",
+          "url": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/inversionistas/"
+        }
+      ]
+    },
+    {
+      "title": "After arrival",
+      "detail": "Keep proof of temporary residence and economic activity. Permanent residence typically requires at least 24 months in qualifying temporary status. The period may be shorter or longer under the listed exceptions.",
+      "sources": [
+        {
+          "title": "Residencia Definitiva en Chile",
+          "url": "https://serviciomigraciones.cl/residencia-definitiva/"
+        }
+      ]
+    },
+    {
+      "title": "Citizenship",
+      "detail": "The standard adult route requires valid permanent residence and at least five years living in Chile, counted from the relevant electronic residence stamp. Check the stamp date and any special family route.",
+      "sources": [
+        {
+          "title": "Nacionalidad chilena",
+          "url": "https://serviciomigraciones.cl/nacionalidad/"
+        }
+      ]
+    }
+  ]
+}

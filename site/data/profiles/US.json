@@ -1,0 +1,143 @@
+{
+  "code": "US",
+  "currency": "USD",
+  "collectedAt": "2026-12-30T14:05:10Z",
+  "entities": [
+    {
+      "type": "company",
+      "name": "Limited liability company (LLC)",
+      "steps": [
+        "Choose a formation state, check name availability and designate an in-state registered agent.",
+        "File articles of organization with the state. Document voting, contributions and distributions in an operating agreement. Check foreign qualification in other states where you operate."
+      ],
+      "assisted": [
+        "Ask a formation service to itemise filing and registered agent costs separately. Check who will receive legal notices and obtain the filed articles."
+      ],
+      "fee": null,
+      "feeNote": "Filing and ongoing charges depend on the state.",
+      "sources": [
+        {
+          "title": "Launch your small business - Small Business Administration",
+          "url": "https://www.sba.gov/business-guide/launch-your-business/register-your-business"
+        }
+      ]
+    },
+    {
+      "type": "sole",
+      "name": "Sole proprietorship",
+      "steps": [
+        "Operating under your legal name may require no entity filing. Check local assumed-name and licence rules before using another name.",
+        "Keep business records and check Schedule C and Schedule SE filing duties with the IRS."
+      ],
+      "assisted": [
+        "Have a local adviser search for trade name requirements and review self-employment tax obligations. Keep proof of any local filings."
+      ],
+      "fee": null,
+      "feeNote": "Local trade name and permit fees vary.",
+      "sources": [
+        {
+          "title": "Launch your small business - Small Business Administration",
+          "url": "https://www.sba.gov/business-guide/launch-your-business/register-your-business"
+        },
+        {
+          "title": "Sole proprietorships",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/sole-proprietorships"
+        }
+      ]
+    },
+    {
+      "type": "nonprofit",
+      "name": "Nonprofit corporation",
+      "steps": [
+        "Choose a state, registered agent and directors. Draft articles consistent with the intended exempt purpose and file with the state.",
+        "For federal 501(c)(3) recognition where required, submit Form 1023 electronically through Pay.gov or check eligibility for 1023-EZ."
+      ],
+      "assisted": [
+        "Ask nonprofit counsel to review purpose and dissolution clauses before state filing. Confirm who will prepare the IRS application and monitor correspondence."
+      ],
+      "fee": null,
+      "feeNote": "State incorporation and IRS application fees are separate.",
+      "sources": [
+        {
+          "title": "Launch your small business - Small Business Administration",
+          "url": "https://www.sba.gov/business-guide/launch-your-business/register-your-business"
+        },
+        {
+          "title": "Applying for tax exempt status",
+          "url": "https://www.irs.gov/charities-non-profits/applying-for-tax-exempt-status"
+        },
+        {
+          "title": "Application for recognition of exemption",
+          "url": "https://www.irs.gov/charities-non-profits/application-for-recognition-of-exemption"
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "name": "Limited partnership",
+      "steps": [
+        "Identify general and limited partners and document authority, contributions and liability allocation in an agreement.",
+        "Arrange the registered agent and file the state’s certificate of limited partnership where required. Check interstate registration."
+      ],
+      "assisted": [
+        "Have counsel review the general partner’s exposure. Provide the filing service with the final name, address and registered agent acceptance."
+      ],
+      "fee": null,
+      "feeNote": "Consult the relevant state filing schedule.",
+      "sources": [
+        {
+          "title": "Launch your small business - Small Business Administration",
+          "url": "https://www.sba.gov/business-guide/launch-your-business/register-your-business"
+        }
+      ]
+    }
+  ],
+  "migration": [
+    {
+      "title": "Before working in the US",
+      "detail": "Check work authorisation independently of ownership. A treaty national investing substantial capital or actively committing it may qualify for E-2 status to develop and direct the enterprise. Check current treaty and individual eligibility before travel.",
+      "sources": [
+        {
+          "title": "8 USC §1101 • Treaty investors",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap12-subchapI-sec1101.htm"
+        },
+        {
+          "title": "Nonimmigrant work visas",
+          "url": "https://www.usa.gov/nonimmigrant-work-visa"
+        },
+        {
+          "title": "Work in the U.S. with a work permit (EAD)",
+          "url": "https://www.usa.gov/work-permit-ead"
+        }
+      ]
+    },
+    {
+      "title": "After investment and permanent residence",
+      "detail": "E-2 is temporary. The separate EB-5 immigrant route requires qualifying capital and generally at least ten qualifying full-time jobs. Investor residence is conditional. Plan the petition to remove conditions during the 90 days before the second anniversary.",
+      "sources": [
+        {
+          "title": "8 USC §1153 • Employment creation",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap12-subchapII-partI-sec1153.htm"
+        },
+        {
+          "title": "8 USC §1186b • Investor residence conditions",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap12-subchapII-partII-sec1186b.htm"
+        },
+        {
+          "title": "Immigrant visa to work in the U.S.",
+          "url": "https://www.usa.gov/immigrant-work-visa"
+        }
+      ]
+    },
+    {
+      "title": "Citizenship",
+      "detail": "The standard naturalisation route generally opens after five years as a lawful permanent resident. Check continuous residence, physical presence and other conditions. A separate three-year route may apply to spouses of US citizens.",
+      "sources": [
+        {
+          "title": "Become a U.S. citizen through naturalization",
+          "url": "https://www.usa.gov/naturalization"
+        }
+      ]
+    }
+  ]
+}

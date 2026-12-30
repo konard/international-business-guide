@@ -1,0 +1,143 @@
+{
+  "code": "ZA",
+  "currency": "ZAR",
+  "collectedAt": "2026-12-30T14:15:03Z",
+  "entities": [
+    {
+      "type": "company",
+      "name": "Private company (Pty) Ltd",
+      "steps": [
+        "Choose the private company form and identify owners and directors. Prepare the name and incorporation details.",
+        "Register through CIPC or its BizPortal channel. Retain the registration documents and verify SARS tax status."
+      ],
+      "assisted": [
+        "Ask a company adviser to review the incorporation terms and director details. Agree who will check tax registration after CIPC approval."
+      ],
+      "fee": null,
+      "feeNote": "Check CIPC for the chosen incorporation and name options.",
+      "sources": [
+        {
+          "title": "Register your company",
+          "url": "https://www.gov.za/services/services-organisations/register-business-or-organisation/register-your-company"
+        },
+        {
+          "title": "Private Companies",
+          "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/private-companies/"
+        },
+        {
+          "title": "Starting a business and tax",
+          "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/"
+        }
+      ]
+    },
+    {
+      "type": "sole",
+      "name": "Sole proprietorship",
+      "steps": [
+        "Operate as an individual and identify any permits required for your trade.",
+        "Keep business records separately and report the result in your own income tax return."
+      ],
+      "assisted": [
+        "Give a tax practitioner the business records and personal tax details. Ask them to check applicable tax registrations before submission."
+      ],
+      "fee": null,
+      "feeNote": "Confirm any licensing costs for the activity.",
+      "sources": [
+        {
+          "title": "Sole Proprietorship",
+          "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/sole-proprietorship/"
+        },
+        {
+          "title": "Starting a business and tax",
+          "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/"
+        }
+      ]
+    },
+    {
+      "type": "nonprofit",
+      "name": "Non-profit company",
+      "steps": [
+        "Recruit at least three incorporators and three directors. Choose a standard or customised memorandum of incorporation.",
+        "Submit CoR 14.1 and the applicable memorandum with supporting documents to CIPC. Check voluntary NPO registration separately."
+      ],
+      "assisted": [
+        "Have an adviser check membership provisions and whether CoR 15.1C is suitable. Verify signatures and identity documents before submission."
+      ],
+      "fee": 175,
+      "feeNote": "Standard memorandum only. Customised versions and name reservation have different fees.",
+      "sources": [
+        {
+          "title": "Register a non-profit company",
+          "url": "https://www.gov.za/services/register-business-or-organisation/register-non-profit-company"
+        },
+        {
+          "title": "Register a nonprofit organisation",
+          "url": "https://www.gov.za/services/register-nonprofit-organisation"
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "name": "Partnership",
+      "steps": [
+        "Agree contributions in cash, assets or labour and allocate profits and losses.",
+        "Maintain records of each partner’s share. Each partner accounts for tax on their own share of profits."
+      ],
+      "assisted": [
+        "Have a lawyer document authority and exits. Give a tax practitioner the agreed allocations for individual reporting."
+      ],
+      "fee": null,
+      "feeNote": "Obtain a separate quote for drafting and tax support.",
+      "sources": [
+        {
+          "title": "Partnerships",
+          "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/partnerships/"
+        },
+        {
+          "title": "Starting a business and tax",
+          "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/"
+        }
+      ]
+    }
+  ],
+  "migration": [
+    {
+      "title": "Before setting up",
+      "detail": "For a business visa, check current capital thresholds and certification requirements. Plan to employ South African citizens or permanent residents permanently in at least 60% of positions.",
+      "sources": [
+        {
+          "title": "Home Affairs • Business visa",
+          "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas"
+        }
+      ]
+    },
+    {
+      "title": "After launch",
+      "detail": "Submit proof of staffing compliance within 12 months of visa issuance. Section 27(c) provides a separate permanent residence route for an established or proposed business, subject to investment and supporting evidence.",
+      "sources": [
+        {
+          "title": "Home Affairs • Business visa",
+          "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas"
+        },
+        {
+          "title": "Home Affairs • Permanent residence",
+          "url": "https://www.dha.gov.za/index.php/immigration-services/permanent-residency"
+        }
+      ]
+    },
+    {
+      "title": "Citizenship",
+      "detail": "The amended Citizenship Act specifies at least five years of continuous ordinary residence immediately before application. Confirm permanent residence and any additional regulatory waiting periods with Home Affairs before relying on that statutory minimum.",
+      "sources": [
+        {
+          "title": "South African Citizenship Amendment Act 17 of 2010",
+          "url": "https://www.gov.za/documents/south-african-citizenship-amendment-act-1"
+        },
+        {
+          "title": "2010 amendment • Naturalisation conditions (PDF)",
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a1720100.pdf"
+        }
+      ]
+    }
+  ]
+}

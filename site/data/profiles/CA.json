@@ -1,0 +1,135 @@
+{
+  "code": "CA",
+  "currency": "CAD",
+  "collectedAt": "2026-12-30T14:04:13Z",
+  "entities": [
+    {
+      "type": "company",
+      "name": "Federal business corporation",
+      "steps": [
+        "Select a numbered or named corporation. Draft articles defining share rights and restrictions.",
+        "Identify the initial directors, registered office and individuals with significant control. File online with Corporations Canada, then check provincial registration obligations."
+      ],
+      "assisted": [
+        "Ask a registered intermediary to check the share classes and ownership disclosures. Review the articles and obtain the certificate and filed copy."
+      ],
+      "fee": 200,
+      "feeNote": "Standard federal online incorporation. Provincial registrations can cost extra.",
+      "sources": [
+        {
+          "title": "How to incorporate a business",
+          "url": "https://ised-isde.canada.ca/site/corporations-canada/en/business-corporations/how-incorporate-business"
+        },
+        {
+          "title": "Services, fees and processing times",
+          "url": "https://ised-isde.canada.ca/site/corporations-canada/en/services-fees-and-processing-times"
+        },
+        {
+          "title": "Registering a sole proprietorship or partnership - Canada.ca",
+          "url": "https://www.canada.ca/en/services/business/start/register-with-gov/register-sole-prop-partner.html"
+        }
+      ]
+    },
+    {
+      "type": "sole",
+      "name": "Sole proprietorship",
+      "steps": [
+        "Check the registry in each province or territory where you plan to trade. Confirm if an own-name exemption applies.",
+        "Register where required and check business number, tax account and licensing needs."
+      ],
+      "assisted": [
+        "Give a local accountant the operating locations, legal name and trading name. Verify which registrations the province creates automatically before requesting new accounts."
+      ],
+      "fee": null,
+      "feeNote": "Name and registration charges vary locally.",
+      "sources": [
+        {
+          "title": "Registering a sole proprietorship or partnership - Canada.ca",
+          "url": "https://www.canada.ca/en/services/business/start/register-with-gov/register-sole-prop-partner.html"
+        }
+      ]
+    },
+    {
+      "type": "nonprofit",
+      "name": "Federal not-for-profit corporation",
+      "steps": [
+        "Draft articles in English, French or both. Check charitable purposes before filing if intending to seek registered charity status.",
+        "Incorporate online, adopt by-laws and follow the filing instructions. Apply separately for charity recognition if eligible."
+      ],
+      "assisted": [
+        "Have a charity lawyer review the purposes and by-laws. Agree who handles federal incorporation and any later charity application."
+      ],
+      "fee": 200,
+      "feeNote": "Standard federal online incorporation only.",
+      "sources": [
+        {
+          "title": "Creating a not-for-profit corporation",
+          "url": "https://ised-isde.canada.ca/site/corporations-canada/en/not-profit-corporations/creating-not-profit-corporation"
+        },
+        {
+          "title": "Services, fees and processing times",
+          "url": "https://ised-isde.canada.ca/site/corporations-canada/en/services-fees-and-processing-times"
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "name": "Partnership",
+      "steps": [
+        "Identify the partners and business name. Check registration rules in every province or territory of operation.",
+        "File the applicable provincial registrations. Confirm federal tax accounts and permits before trading."
+      ],
+      "assisted": [
+        "Give a local adviser a list of locations and partners. Request a registration receipt for each required jurisdiction and verify the business number."
+      ],
+      "fee": null,
+      "feeNote": "Provincial and territorial fees vary.",
+      "sources": [
+        {
+          "title": "Registering a sole proprietorship or partnership - Canada.ca",
+          "url": "https://www.canada.ca/en/services/business/start/register-with-gov/register-sole-prop-partner.html"
+        }
+      ]
+    }
+  ],
+  "migration": [
+    {
+      "title": "Before travelling",
+      "detail": "For meetings as a business visitor, plan a stay under six months, keep your principal business and income source abroad and avoid entering the Canadian labour market. Check visa or eTA requirements.",
+      "sources": [
+        {
+          "title": "Business visitors attending meetings, events and conferences in Canada - Canada.ca",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/business/eligibility.html"
+        }
+      ]
+    },
+    {
+      "title": "Operating and permanent residence",
+      "detail": "Check work permission before running the business locally. The Start-up Visa Program is paused. For a provincial route, verify the province’s stream criteria, obtain nomination and apply federally for permanent residence through the applicable process.",
+      "sources": [
+        {
+          "title": "Business visitors attending meetings, events and conferences in Canada - Canada.ca",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/business/eligibility.html"
+        },
+        {
+          "title": "Start-up Visa Program - Canada.ca",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html"
+        },
+        {
+          "title": "Immigrate as a provincial nominee - Canada.ca",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html"
+        }
+      ]
+    },
+    {
+      "title": "Citizenship",
+      "detail": "Adults generally need permanent resident status and 1,095 days of physical presence in the preceding five years. Count eligible temporary stays under the partial-credit rules and check tax, language and testing requirements.",
+      "sources": [
+        {
+          "title": "Canadian citizenship for adults and minor children: Who can apply - Canada.ca",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html"
+        }
+      ]
+    }
+  ]
+}

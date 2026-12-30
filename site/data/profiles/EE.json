@@ -1,0 +1,131 @@
+{
+  "code": "EE",
+  "currency": "EUR",
+  "collectedAt": "2026-12-30T14:18:57Z",
+  "entities": [
+    {
+      "type": "company",
+      "name": "Private limited company (OÜ)",
+      "steps": [
+        "Select a name, arrange a legal address and check if a contact person is required. Sign in to the e-Business Register with an accepted digital ID.",
+        "Add founders, board and share contributions. Pay for the shares in full before submitting. Obtain digital signatures and pay the state fee."
+      ],
+      "assisted": [
+        "A licensed provider may supply an address or contact service. Specify filing and accounting work separately because a contact appointment alone confers no signing authority."
+      ],
+      "fee": 265,
+      "feeNote": "Online company registration only. Address, contact and accounting services cost extra.",
+      "sources": [
+        {
+          "title": "Establishment of a private limited company",
+          "url": "https://abiinfo.rik.ee/en/applications-and-dashboard/establishment-new-legal-person/establishment-private-limited-company"
+        },
+        {
+          "title": "Best way to start a company online in EU",
+          "url": "https://www.e-resident.gov.ee/start-a-company/"
+        }
+      ]
+    },
+    {
+      "type": "sole",
+      "name": "Sole proprietor (FIE)",
+      "steps": [
+        "Sign in to the e-Business Register and select FIE formation. Enter the principal activity, name, address and contact details.",
+        "Review and sign the petition digitally. Pay the state fee with the correct reference and verify submission after payment."
+      ],
+      "assisted": [
+        "Have a local adviser check the activity and address fields. Confirm signing arrangements and keep the payment reference for tracking."
+      ],
+      "fee": 20,
+      "feeNote": "Online FIE state fee.",
+      "sources": [
+        {
+          "title": "Establishment of a sole proprietor (FIE)",
+          "url": "https://abiinfo.rik.ee/en/applications-and-dashboard/establishment-new-legal-person/establishment-sole-proprietor-fie"
+        }
+      ]
+    },
+    {
+      "type": "nonprofit",
+      "name": "Non-profit association (MTÜ)",
+      "steps": [
+        "At least two founders adopt statutes and a memorandum appointing the management board. Supply Estonian or parallel-language texts.",
+        "Submit the register petition and supporting documents with digital signatures and pay the fee."
+      ],
+      "assisted": [
+        "If digital formation is unavailable, arrange a notary appointment to authenticate and submit the petition. Confirm which founders and board members must attend."
+      ],
+      "fee": 20,
+      "feeNote": "State fee. Notarial services are additional.",
+      "sources": [
+        {
+          "title": "MTÜ abi • Establishing a non-profit association",
+          "url": "https://www.mtyabi.ee/en/cso-establishment/"
+        },
+        {
+          "title": "Establishment of a new legal person",
+          "url": "https://abiinfo.rik.ee/en/applications-and-dashboard/establishment-new-legal-person"
+        }
+      ]
+    },
+    {
+      "type": "other",
+      "name": "Subsidiary with a corporate founder (OÜ)",
+      "steps": [
+        "Use the private limited company route and choose a legal person as founder. Identify the parent organisation, representative and management board.",
+        "Enter share allocations, confirm contributions and verify signing access for the parent’s representative before submission."
+      ],
+      "assisted": [
+        "Ask a formation adviser to check the parent’s authority documents and whether online signing is available. Obtain a separate quote for any notarisation."
+      ],
+      "fee": 265,
+      "feeNote": "Same online OÜ filing fee where the corporate founder can complete the digital process.",
+      "sources": [
+        {
+          "title": "Establishment of a private limited company",
+          "url": "https://abiinfo.rik.ee/en/applications-and-dashboard/establishment-new-legal-person/establishment-private-limited-company"
+        },
+        {
+          "title": "Best way to start a company online in EU",
+          "url": "https://www.e-resident.gov.ee/start-a-company/"
+        }
+      ]
+    }
+  ],
+  "migration": [
+    {
+      "title": "Before operating locally",
+      "detail": "Digital registration is separate from physical residence. For the non-EU sole proprietor enterprise permit, show commercial registration, resources and generally €16,000 invested under your control. Qualifying start-ups have different capital rules.",
+      "sources": [
+        {
+          "title": "Best way to start a company online in EU",
+          "url": "https://www.e-resident.gov.ee/start-a-company/"
+        },
+        {
+          "title": "Self-employed worker in Estonia - Migration and Home Affairs",
+          "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-estonia_en"
+        }
+      ]
+    },
+    {
+      "title": "After registration",
+      "detail": "Enterprise residence permits can run up to five years. After five continuous qualifying years, check long-term residence conditions including income, registered residence and applicable Estonian language requirements. Apply at least two months before permit expiry.",
+      "sources": [
+        {
+          "title": "Self-employed worker in Estonia - Migration and Home Affairs",
+          "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-estonia_en"
+        }
+      ]
+    },
+    {
+      "title": "Citizenship",
+      "detail": "Naturalisation normally requires eight years of lawful residence, including five on a permanent basis. Check language and constitutional exams, lawful income and rules on previous citizenship.",
+      "sources": [
+        {
+          "title": "Acquisition of citizenship",
+          "url": "https://www.integratsioon.ee/en/citizenship"
+        }
+      ]
+    }
+  ]
+}
