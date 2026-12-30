@@ -4,6 +4,9 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
+      - 'site/**'
+      - 'scripts/guide-*.mjs'
+      - 'tests/guide.test.js'
       - 'examples/universal-app/**'
       - 'src/**'
       - 'package.json'
@@ -30,6 +33,9 @@ on:
     branches:
       - main
     paths:
+      - 'site/**'
+      - 'scripts/guide-*.mjs'
+      - 'tests/guide.test.js'
       - 'examples/universal-app/**'
       - 'src/**'
       - 'package.json'
@@ -52,7 +58,14 @@ on:
       - '.github/actions/artifact-transport/**'
       - 'scripts/artifact-transport.mjs'
       - 'scripts/artifact-files.mjs'
+  schedule:
+    - cron: '23 5 * * 3'
   workflow_dispatch:
+    inputs:
+      refresh_guide:
+        description: Refresh international guide sources and publish on main
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -68,7 +81,12 @@ jobs:
   web-build:
     name: Build web app
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright@sha256:b0ab6f3cb99aa7803adbc14d9027ec1785fc6e433b97e134e0f8fe61683b6b53 # v1.59.1-noble
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    timeout-minutes: 40
     concurrency:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-web-build
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
@@ -94,7 +112,7 @@ jobs:
       - name: Build app
         run: npm run example:web:build
         env:
-          GITHUB_PAGES: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          GITHUB_PAGES: 'false'
           VITE_REPOSITORY_URL: https://github.com/${{ github.repository }}
 
       - name: Upload web build artifact
@@ -104,22 +122,46 @@ jobs:
           path: examples/universal-app/dist
           if-no-files-found: error
 
+      - name: Install locked guide dependencies
+        run: bash scripts/run-with-budget-warning.sh 180 "Guide dependencies" npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Build reviewed guide snapshot
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.refresh_guide)
+        run: npm run guide:build
+
+      - name: Collect guide sources and build
+        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.refresh_guide
+        run: npm run guide:refresh
+
+      - name: Assemble and test the Pages site
+        run: |
+          cp -R examples/universal-app/dist dist/example
+          npm run guide:smoke
+
+      - name: Upload guide for review
+        if: github.ref != 'refs/heads/main'
+        uses: ./.github/actions/artifact-transport
+        with:
+          name: business-guide
+          path: dist
+          if-no-files-found: error
+
       - name: Record uploaded Pages content
         id: checksum
-        run: echo "digest=$(sha256sum examples/universal-app/dist/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+        run: echo "digest=$(sha256sum dist/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Upload GitHub Pages artifact
         id: pages-artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.refresh_guide))
         uses: ./.github/actions/artifact-transport
         with:
           name: github-pages
           pages: 'true'
-          path: examples/universal-app/dist
+          path: dist
 
   pages-prerequisite:
     name: GitHub Pages Prerequisite
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.refresh_guide))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     # check-pages.sh and configure-pages read the Pages API, which answers
@@ -149,7 +191,7 @@ jobs:
   pages-deploy:
     name: Deploy GitHub Pages
     needs: [web-build, pages-prerequisite]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.refresh_guide))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -189,7 +231,8 @@ jobs:
         run: node --throw-deprecation scripts/deploy-pages.mjs
 
   desktop-package:
-    name: Package desktop app (${{ matrix.os }})
+    if: github.event_name != 'schedule' && !inputs.refresh_guide
+    name: Package desktop app
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     concurrency:
@@ -246,7 +289,7 @@ jobs:
 
   android-build:
     name: Build Android app
-    if: github.event_name == 'workflow_dispatch' && vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true'
+    if: github.event_name == 'workflow_dispatch' && !inputs.refresh_guide && vars.EXAMPLE_APP_ENABLE_ANDROID_BUILD == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
@@ -292,7 +335,7 @@ jobs:
 
   ios-build:
     name: Build iOS app
-    if: github.event_name == 'workflow_dispatch' && vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true'
+    if: github.event_name == 'workflow_dispatch' && !inputs.refresh_guide && vars.EXAMPLE_APP_ENABLE_IOS_BUILD == 'true'
     runs-on: macos-15
     timeout-minutes: 30
     concurrency:
@@ -363,7 +406,7 @@ jobs:
       queue: max
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      github.event_name == 'workflow_dispatch'
+      (github.event_name == 'workflow_dispatch' && !inputs.refresh_guide)
     permissions:
       contents: write
     env:

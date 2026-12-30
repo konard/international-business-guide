@@ -1,0 +1,118 @@
+/* global document, window, URL */
+import assert from 'node:assert/strict';
+import { readdir } from 'node:fs/promises';
+import { withBrowser } from './guide-browser.mjs';
+
+// Route only the built files under a project Pages path. A remote request
+// during normal use would leak visitor data and must fail this check.
+async function exercise(browser) {
+  const page = await browser.newPage({
+    locale: 'es',
+    permissions: [],
+    serviceWorkers: 'block',
+  });
+  const errors = [];
+  const root = 'https://guide.invalid/international-business-guide/';
+  const paths = new Map(
+    (await readdir('dist')).map((name) => [
+      new URL(name, root).href,
+      `dist/${name}`,
+    ])
+  );
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    const path = paths.get(url);
+    if (!path) {
+      errors.push(url);
+      return route.abort();
+    }
+    return route.fulfill({ path });
+  });
+  await page.goto(`${root}index.html`);
+  const choose = (key, value) => page.selectOption(`#${key}`, value);
+  const tab = (name) =>
+    page.getByRole('navigation').getByText(name, { exact: true }).click();
+  await page.waitForSelector('#sections .tab');
+  assert.equal(await page.inputValue('#language'), 'es');
+  assert.equal(await page.inputValue('#currency'), 'EUR');
+  assert.equal(await page.inputValue('#passport'), '');
+  assert.match(await page.innerText('.steps'), /Acuerda los administradores/);
+  await choose('language', 'en');
+  await choose('currency', 'GBP');
+  await page.locator('.number').first().click();
+  assert.match(await page.innerText('.badge'), /^1 /);
+  await choose('passport', 'US');
+  assert.match(await page.innerText('.badge'), /^0 /);
+  assert.match(await page.innerText('.steps'), /UK ETA/);
+  await choose('type', 'nonprofit');
+  await page.getByText('Use a provider', { exact: true }).click();
+  assert.match(await page.innerText('.steps'), /charity solicitor/);
+  await choose('type', 'company');
+  await tab('Providers');
+  assert.equal(await page.locator('.offer').count(), 10);
+  const first = page.locator('.offer').first();
+  const packagePrice = await first.locator('strong').innerText();
+  assert.match(await first.innerText(), /Filing included/);
+  await first.locator('button').click();
+  assert.equal(await page.locator('[name=filing]').count(), 0);
+  assert.ok((await page.innerText('.amount')).includes(packagePrice));
+  await page.fill('[name=outbound]', '150');
+  await page.fill('[name=inbound]', '120');
+  await page.fill('[name=days]', '3');
+  await page.fill('[name=living]', '10');
+  assert.match(await page.innerText('.amount'), /314\.99/);
+  await page.fill('[name=days]', '-1');
+  assert.match(await page.innerText('#summary'), /non-negative/);
+  await page.fill('[name=days]', '3');
+  await choose('currency', 'USD');
+  assert.match(await page.innerText('#panel'), /Original amount/);
+  await choose('currency', 'GBP');
+  assert.match(await page.innerText('.amount'), /314\.99/);
+  await mobile(page, choose, tab);
+  assert.deepEqual(errors, []);
+}
+
+async function mobile(page, choose, tab) {
+  await page.setViewportSize({ width: 360, height: 790 });
+  await choose('code', 'HK');
+  await tab('Providers');
+  assert.doesNotMatch(
+    (await page.locator('.offer').allInnerTexts()).join(' '),
+    /Statrys/
+  );
+  assert.match(await page.innerText('#panel'), /Statrys/);
+  await choose('passport', 'ES');
+  await choose('code', 'FR');
+  await tab('Visas & citizenship');
+  assert.match(await page.innerText('#panel'), /EU citizen/);
+  assert.doesNotMatch(await page.innerText('#panel'), /90 days in any 180/);
+  await choose('passport', 'BR');
+  assert.match(await page.innerText('#panel'), /90 days in any 180/);
+  await choose('passport', 'ES');
+  await choose('code', 'AO');
+  assert.match(await page.innerText('#panel'), /Constitutional provisions/);
+  await tab('Business setup');
+  assert.match(await page.innerText('#panel'), /World Bank/);
+  await tab('Sources');
+  assert.match(await page.innerText('#panel'), /Collected/);
+  await choose('code', 'GS');
+  await choose('language', 'es');
+  assert.ok(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <= window.innerWidth &&
+        [...document.querySelectorAll('nav button')].every(
+          (el) => el.getBoundingClientRect().right <= window.innerWidth
+        )
+    )
+  );
+  await page.reload();
+  await page.waitForSelector('#sections .tab');
+  assert.equal(await page.inputValue('#code'), 'GS');
+  assert.equal(await page.inputValue('#passport'), 'ES');
+  assert.equal(await page.inputValue('#currency'), 'GBP');
+}
+
+await withBrowser(exercise);
+console.log('Guide browser checks passed.');

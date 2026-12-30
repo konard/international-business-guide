@@ -38,6 +38,15 @@ export async function visit(browser, url, fn, body) {
   });
   try {
     const page = await context.newPage();
+    let status;
+    page.on('response', (response) => {
+      if (
+        response.request().isNavigationRequest() &&
+        response.frame() === page.mainFrame()
+      ) {
+        status = response.status();
+      }
+    });
     await page.route('**/*', (route) => {
       const request = route.request();
       if (body !== undefined) {
@@ -47,6 +56,7 @@ export async function visit(browser, url, fn, body) {
       }
       if (
         request.resourceType() === 'document' &&
+        request.frame() === page.mainFrame() &&
         request.url().startsWith('https://')
       ) {
         return route.continue();
@@ -66,6 +76,9 @@ export async function visit(browser, url, fn, body) {
         waitForNetworkIdle: false,
         timeout: 20000,
       });
+      if (!status || status >= 400) {
+        throw new Error(`HTTP ${status} at ${url}`);
+      }
       if (!result.verified) {
         throw new Error(`Navigation failed for ${url}: ${result.reason}`);
       }

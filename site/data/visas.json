@@ -16,9 +16,7 @@
   "DZ": {
     "url": "https://www.gov.uk/foreign-travel-advice/algeria/entry-requirements",
     "collectedAt": "2026-12-30T14:25:45.264Z",
-    "links": [
-      "https://www.algerian-consulate.org.uk/"
-    ]
+    "links": ["https://www.algerian-consulate.org.uk/"]
   },
   "AD": {
     "url": "https://www.gov.uk/foreign-travel-advice/andorra/entry-requirements",
@@ -66,9 +64,7 @@
   "AM": {
     "url": "https://www.gov.uk/foreign-travel-advice/armenia/entry-requirements",
     "collectedAt": "2026-12-30T14:25:46.884Z",
-    "links": [
-      "https://www.mfa.am/en"
-    ]
+    "links": ["https://www.mfa.am/en"]
   },
   "AW": {
     "url": "https://www.gov.uk/foreign-travel-advice/aruba/entry-requirements",
@@ -99,10 +95,7 @@
   "AZ": {
     "url": "https://www.gov.uk/foreign-travel-advice/azerbaijan/entry-requirements",
     "collectedAt": "2026-12-30T14:25:47.513Z",
-    "links": [
-      "https://london.mfa.gov.az/en",
-      "https://evisa.gov.az/en/"
-    ]
+    "links": ["https://london.mfa.gov.az/en", "https://evisa.gov.az/en/"]
   },
   "BS": {
     "url": "https://www.gov.uk/foreign-travel-advice/the-bahamas/entry-requirements",
@@ -135,10 +128,7 @@
   "BB": {
     "url": "https://www.gov.uk/foreign-travel-advice/barbados/entry-requirements",
     "collectedAt": "2026-12-30T14:25:48.919Z",
-    "links": [
-      "https://immigration.gov.bb/",
-      "https://travelform.gov.bb/"
-    ]
+    "links": ["https://immigration.gov.bb/", "https://travelform.gov.bb/"]
   },
   "BY": {
     "url": "https://www.gov.uk/foreign-travel-advice/belarus/entry-requirements",
@@ -152,9 +142,7 @@
   "BE": {
     "url": "https://www.gov.uk/foreign-travel-advice/belgium/entry-requirements",
     "collectedAt": "2026-12-30T14:25:50.611Z",
-    "links": [
-      "https://unitedkingdom.diplomatie.belgium.be/en"
-    ]
+    "links": ["https://unitedkingdom.diplomatie.belgium.be/en"]
   },
   "BZ": {
     "url": "https://www.gov.uk/foreign-travel-advice/belize/entry-requirements",
@@ -167,10 +155,7 @@
   "BJ": {
     "url": "https://www.gov.uk/foreign-travel-advice/benin/entry-requirements",
     "collectedAt": "2026-12-30T14:25:51.136Z",
-    "links": [
-      "https://www.benin-ambassade.fr/",
-      "https://evisa.bj/"
-    ]
+    "links": ["https://www.benin-ambassade.fr/", "https://evisa.bj/"]
   },
   "BM": {
     "url": "https://www.gov.uk/foreign-travel-advice/bermuda/entry-requirements",
@@ -223,16 +208,12 @@
   "VG": {
     "url": "https://www.gov.uk/foreign-travel-advice/british-virgin-islands/entry-requirements",
     "collectedAt": "2026-12-30T14:25:53.768Z",
-    "links": [
-      "https://bvi.gov.vg/departments/immigration-department-0"
-    ]
+    "links": ["https://bvi.gov.vg/departments/immigration-department-0"]
   },
   "BN": {
     "url": "https://www.gov.uk/foreign-travel-advice/brunei/entry-requirements",
     "collectedAt": "2026-12-30T14:25:54.981Z",
-    "links": [
-      "https://www.mfa.gov.bn/uk-london/SitePages/Home.aspx"
-    ]
+    "links": ["https://www.mfa.gov.bn/uk-london/SitePages/Home.aspx"]
   },
   "BG": {
     "url": "https://www.gov.uk/foreign-travel-advice/bulgaria/entry-requirements",
@@ -267,9 +248,7 @@
   "CM": {
     "url": "https://www.gov.uk/foreign-travel-advice/cameroon/entry-requirements",
     "collectedAt": "2026-12-30T14:25:56.390Z",
-    "links": [
-      "https://cameroonhighcommission.co.uk/"
-    ]
+    "links": ["https://cameroonhighcommission.co.uk/"]
   },
   "CA": {
     "url": "https://www.gov.uk/foreign-travel-advice/canada/entry-requirements",
@@ -284,9 +263,7 @@
   "CV": {
     "url": "https://www.gov.uk/foreign-travel-advice/cape-verde/entry-requirements",
     "collectedAt": "2026-12-30T14:25:57.256Z",
-    "links": [
-      "https://conscv.nl/pt/"
-    ]
+    "links": ["https://conscv.nl/pt/"]
   },
   "BQ": {
     "url": "https://www.gov.uk/foreign-travel-advice/bonaire-sint-eustatius-saba/entry-requirements",
@@ -298,24 +275,17 @@
   "KY": {
     "url": "https://www.gov.uk/foreign-travel-advice/cayman-islands/entry-requirements",
     "collectedAt": "2026-12-30T14:25:58.665Z",
-    "links": [
-      "https://www.gov.ky/immigration"
-    ]
+    "links": ["https://www.gov.ky/immigration"]
   },
   "CF": {
     "url": "https://www.gov.uk/foreign-travel-advice/central-african-republic/entry-requirements",
     "collectedAt": "2026-12-30T14:25:57.790Z",
-    "links": [
-      "https://paris.diplomatie.gouv.cf/"
-    ]
+    "links": ["https://paris.diplomatie.gouv.cf/"]
   },
   "TD": {
     "url": "https://www.gov.uk/foreign-travel-advice/chad/entry-requirements",
     "collectedAt": "2026-12-30T14:25:57.779Z",
-    "links": [
-      "https://evisa.td/",
-      "https://ambatchadparis.fr/"
-    ]
+    "links": ["https://evisa.td/", "https://ambatchadparis.fr/"]
   },
   "CL": {
     "url": "https://www.gov.uk/foreign-travel-advice/chile/entry-requirements",
@@ -329,9 +299,7 @@
   "CN": {
     "url": "https://www.gov.uk/foreign-travel-advice/china/entry-requirements",
     "collectedAt": "2026-12-30T14:25:59.818Z",
-    "links": [
-      "https://www.visaforchina.cn/"
-    ]
+    "links": ["https://www.visaforchina.cn/"]
   },
   "CO": {
     "url": "https://www.gov.uk/foreign-travel-advice/colombia/entry-requirements",
@@ -444,9 +412,7 @@
   "DK": {
     "url": "https://www.gov.uk/foreign-travel-advice/denmark/entry-requirements",
     "collectedAt": "2026-12-30T14:26:08.024Z",
-    "links": [
-      "https://storbritannien.um.dk/en/about-us"
-    ]
+    "links": ["https://storbritannien.um.dk/en/about-us"]
   },
   "DJ": {
     "url": "https://www.gov.uk/foreign-travel-advice/djibouti/entry-requirements",
@@ -491,45 +457,32 @@
   "SV": {
     "url": "https://www.gov.uk/foreign-travel-advice/el-salvador/entry-requirements",
     "collectedAt": "2026-12-30T14:26:14.596Z",
-    "links": [
-      "https://www.migracion.gob.sv/"
-    ]
+    "links": ["https://www.migracion.gob.sv/"]
   },
   "GQ": {
     "url": "https://www.gov.uk/foreign-travel-advice/equatorial-guinea/entry-requirements",
     "collectedAt": "2026-12-30T14:26:15.129Z",
-    "links": [
-      "https://equatorialguinea-evisa.com/"
-    ]
+    "links": ["https://equatorialguinea-evisa.com/"]
   },
   "ER": {
     "url": "https://www.gov.uk/foreign-travel-advice/eritrea/entry-requirements",
     "collectedAt": "2026-12-30T14:26:15.130Z",
-    "links": [
-      "https://www.eritreanembassyuk.org.uk/"
-    ]
+    "links": ["https://www.eritreanembassyuk.org.uk/"]
   },
   "EE": {
     "url": "https://www.gov.uk/foreign-travel-advice/estonia/entry-requirements",
     "collectedAt": "2026-12-30T14:26:15.233Z",
-    "links": [
-      "https://london.mfa.ee/"
-    ]
+    "links": ["https://london.mfa.ee/"]
   },
   "SZ": {
     "url": "https://www.gov.uk/foreign-travel-advice/eswatini/entry-requirements",
     "collectedAt": "2026-12-30T14:26:15.774Z",
-    "links": [
-      "https://www.gov.sz/index.php/services-sp-22242747/permits"
-    ]
+    "links": ["https://www.gov.sz/index.php/services-sp-22242747/permits"]
   },
   "ET": {
     "url": "https://www.gov.uk/foreign-travel-advice/ethiopia/entry-requirements",
     "collectedAt": "2026-12-30T14:26:15.766Z",
-    "links": [
-      "https://www.ethioembassy.org.uk/",
-      "https://www.evisa.gov.et/"
-    ]
+    "links": ["https://www.ethioembassy.org.uk/", "https://www.evisa.gov.et/"]
   },
   "FK": {
     "url": "https://www.gov.uk/foreign-travel-advice/falkland-islands/entry-requirements",
@@ -539,9 +492,7 @@
   "FJ": {
     "url": "https://www.gov.uk/foreign-travel-advice/fiji/entry-requirements",
     "collectedAt": "2026-12-30T14:26:17.020Z",
-    "links": [
-      "https://www.immigration.gov.fj/"
-    ]
+    "links": ["https://www.immigration.gov.fj/"]
   },
   "FI": {
     "url": "https://www.gov.uk/foreign-travel-advice/finland/entry-requirements",
@@ -554,9 +505,7 @@
   "FR": {
     "url": "https://www.gov.uk/foreign-travel-advice/france/entry-requirements",
     "collectedAt": "2026-12-30T14:26:18.606Z",
-    "links": [
-      "https://uk.ambafrance.org/Contact-Us-24150"
-    ]
+    "links": ["https://uk.ambafrance.org/Contact-Us-24150"]
   },
   "GF": {
     "url": "https://www.gov.uk/foreign-travel-advice/french-guiana/entry-requirements",
@@ -582,10 +531,7 @@
   "GM": {
     "url": "https://www.gov.uk/foreign-travel-advice/the-gambia/entry-requirements",
     "collectedAt": "2026-12-30T14:26:23.672Z",
-    "links": [
-      "https://gambiahc.org.uk/",
-      "https://gambiahc.org.uk/contact/"
-    ]
+    "links": ["https://gambiahc.org.uk/", "https://gambiahc.org.uk/contact/"]
   },
   "GE": {
     "url": "https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements",
@@ -630,9 +576,7 @@
   "GD": {
     "url": "https://www.gov.uk/foreign-travel-advice/grenada/entry-requirements",
     "collectedAt": "2026-12-30T14:26:26.238Z",
-    "links": [
-      "https://grenada-highcommission.co.uk/"
-    ]
+    "links": ["https://grenada-highcommission.co.uk/"]
   },
   "GP": {
     "url": "https://www.gov.uk/foreign-travel-advice/guadeloupe/entry-requirements",
@@ -652,9 +596,7 @@
   "GN": {
     "url": "https://www.gov.uk/foreign-travel-advice/guinea/entry-requirements",
     "collectedAt": "2026-12-30T14:26:27.082Z",
-    "links": [
-      "https://www.paf.gov.gn/visa"
-    ]
+    "links": ["https://www.paf.gov.gn/visa"]
   },
   "GW": {
     "url": "https://www.gov.uk/foreign-travel-advice/guinea-bissau/entry-requirements",
@@ -664,9 +606,7 @@
   "GY": {
     "url": "https://www.gov.uk/foreign-travel-advice/guyana/entry-requirements",
     "collectedAt": "2026-12-30T14:26:27.106Z",
-    "links": [
-      "https://eservices.iss.gov.gy/visitor-visa?new=1"
-    ]
+    "links": ["https://eservices.iss.gov.gy/visitor-visa?new=1"]
   },
   "HT": {
     "url": "https://www.gov.uk/foreign-travel-advice/haiti/entry-requirements",
@@ -676,9 +616,7 @@
   "HN": {
     "url": "https://www.gov.uk/foreign-travel-advice/honduras/entry-requirements",
     "collectedAt": "2026-12-30T14:26:28.001Z",
-    "links": [
-      "https://hondurasembassyuk.com/"
-    ]
+    "links": ["https://hondurasembassyuk.com/"]
   },
   "HK": {
     "url": "https://www.gov.uk/foreign-travel-advice/hong-kong/entry-requirements",
@@ -691,9 +629,7 @@
   "HU": {
     "url": "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements",
     "collectedAt": "2026-12-30T14:26:31.198Z",
-    "links": [
-      "https://london.mfa.gov.hu/eng"
-    ]
+    "links": ["https://london.mfa.gov.hu/eng"]
   },
   "IS": {
     "url": "https://www.gov.uk/foreign-travel-advice/iceland/entry-requirements",
@@ -730,10 +666,7 @@
   "IR": {
     "url": "https://www.gov.uk/foreign-travel-advice/iran/entry-requirements",
     "collectedAt": "2026-12-30T14:26:32.334Z",
-    "links": [
-      "https://uk.mfa.gov.ir/en",
-      "https://london.mfa.ir/en"
-    ]
+    "links": ["https://uk.mfa.gov.ir/en", "https://london.mfa.ir/en"]
   },
   "IQ": {
     "url": "https://www.gov.uk/foreign-travel-advice/iraq/entry-requirements",
@@ -747,9 +680,7 @@
   "IE": {
     "url": "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements",
     "collectedAt": "2026-12-30T14:26:33.999Z",
-    "links": [
-      "https://www.ireland.ie/en/greatbritain/london/"
-    ]
+    "links": ["https://www.ireland.ie/en/greatbritain/london/"]
   },
   "IL": {
     "url": "https://www.gov.uk/foreign-travel-advice/israel/entry-requirements",
@@ -772,10 +703,7 @@
   "JM": {
     "url": "https://www.gov.uk/foreign-travel-advice/jamaica/entry-requirements",
     "collectedAt": "2026-12-30T14:26:36.307Z",
-    "links": [
-      "https://www.pica.gov.jm/",
-      "https://enterjamaica.com/"
-    ]
+    "links": ["https://www.pica.gov.jm/", "https://enterjamaica.com/"]
   },
   "JP": {
     "url": "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements",
@@ -805,17 +733,12 @@
   "KE": {
     "url": "https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements",
     "collectedAt": "2026-12-30T14:26:38.472Z",
-    "links": [
-      "https://www.kenyahighcom.org.uk/",
-      "https://immigration.go.ke/"
-    ]
+    "links": ["https://www.kenyahighcom.org.uk/", "https://immigration.go.ke/"]
   },
   "KI": {
     "url": "https://www.gov.uk/foreign-travel-advice/kiribati/entry-requirements",
     "collectedAt": "2026-12-30T14:26:38.471Z",
-    "links": [
-      "https://www.mfa.gov.ki/immigration/"
-    ]
+    "links": ["https://www.mfa.gov.ki/immigration/"]
   },
   "XK": {
     "url": "https://www.gov.uk/foreign-travel-advice/kosovo/entry-requirements",
@@ -861,9 +784,7 @@
   "LB": {
     "url": "https://www.gov.uk/foreign-travel-advice/lebanon/entry-requirements",
     "collectedAt": "2026-12-30T14:26:40.960Z",
-    "links": [
-      "https://www.lebanon-embassy.org/"
-    ]
+    "links": ["https://www.lebanon-embassy.org/"]
   },
   "LS": {
     "url": "https://www.gov.uk/foreign-travel-advice/lesotho/entry-requirements",
@@ -897,16 +818,12 @@
   "LT": {
     "url": "https://www.gov.uk/foreign-travel-advice/lithuania/entry-requirements",
     "collectedAt": "2026-12-30T14:26:42.587Z",
-    "links": [
-      "https://uk.mfa.lt/uk/en/"
-    ]
+    "links": ["https://uk.mfa.lt/uk/en/"]
   },
   "LU": {
     "url": "https://www.gov.uk/foreign-travel-advice/luxembourg/entry-requirements",
     "collectedAt": "2026-12-30T14:26:43.928Z",
-    "links": [
-      "https://londres.mae.lu/en/service_citoyens.html"
-    ]
+    "links": ["https://londres.mae.lu/en/service_citoyens.html"]
   },
   "MO": {
     "url": "https://www.gov.uk/foreign-travel-advice/macao/entry-requirements",
@@ -918,16 +835,12 @@
   "MG": {
     "url": "https://www.gov.uk/foreign-travel-advice/madagascar/entry-requirements",
     "collectedAt": "2026-12-30T14:26:45.326Z",
-    "links": [
-      "https://www.mdg-london.org/"
-    ]
+    "links": ["https://www.mdg-london.org/"]
   },
   "MW": {
     "url": "https://www.gov.uk/foreign-travel-advice/malawi/entry-requirements",
     "collectedAt": "2026-12-30T14:26:44.452Z",
-    "links": [
-      "https://www.immigration.gov.mw/"
-    ]
+    "links": ["https://www.immigration.gov.mw/"]
   },
   "MY": {
     "url": "https://www.gov.uk/foreign-travel-advice/malaysia/entry-requirements",
@@ -940,9 +853,7 @@
   "MV": {
     "url": "https://www.gov.uk/foreign-travel-advice/maldives/entry-requirements",
     "collectedAt": "2026-12-30T14:26:45.847Z",
-    "links": [
-      "https://www.immigration.gov.mv/work-visa/"
-    ]
+    "links": ["https://www.immigration.gov.mv/work-visa/"]
   },
   "ML": {
     "url": "https://www.gov.uk/foreign-travel-advice/mali/entry-requirements",
@@ -985,9 +896,7 @@
   "MU": {
     "url": "https://www.gov.uk/foreign-travel-advice/mauritius/entry-requirements",
     "collectedAt": "2026-12-30T14:26:48.559Z",
-    "links": [
-      "https://mauritius-london.govmu.org/Pages/index.aspx"
-    ]
+    "links": ["https://mauritius-london.govmu.org/Pages/index.aspx"]
   },
   "YT": {
     "url": "https://www.gov.uk/foreign-travel-advice/mayotte/entry-requirements",
@@ -1012,9 +921,7 @@
   "FM": {
     "url": "https://www.gov.uk/foreign-travel-advice/federated-states-of-micronesia/entry-requirements",
     "collectedAt": "2026-12-30T14:26:50.960Z",
-    "links": [
-      "https://visit-micronesia.fm/government-office/"
-    ]
+    "links": ["https://visit-micronesia.fm/government-office/"]
   },
   "MD": {
     "url": "https://www.gov.uk/foreign-travel-advice/moldova/entry-requirements",
@@ -1057,9 +964,7 @@
   "MA": {
     "url": "https://www.gov.uk/foreign-travel-advice/morocco/entry-requirements",
     "collectedAt": "2026-12-30T14:26:53.848Z",
-    "links": [
-      "https://www.consulat.ma/en"
-    ]
+    "links": ["https://www.consulat.ma/en"]
   },
   "MZ": {
     "url": "https://www.gov.uk/foreign-travel-advice/mozambique/entry-requirements",
@@ -1072,10 +977,7 @@
   "MM": {
     "url": "https://www.gov.uk/foreign-travel-advice/myanmar/entry-requirements",
     "collectedAt": "2026-12-30T14:26:54.475Z",
-    "links": [
-      "https://londonmyanmarembassy.com/",
-      "https://evisa.moip.gov.mm/"
-    ]
+    "links": ["https://londonmyanmarembassy.com/", "https://evisa.moip.gov.mm/"]
   },
   "NA": {
     "url": "https://www.gov.uk/foreign-travel-advice/namibia/entry-requirements",
@@ -1089,9 +991,7 @@
   "NR": {
     "url": "https://www.gov.uk/foreign-travel-advice/naoero/entry-requirements",
     "collectedAt": "2026-12-30T14:26:55.174Z",
-    "links": [
-      "https://www.nauru.gov.nr/"
-    ]
+    "links": ["https://www.nauru.gov.nr/"]
   },
   "NP": {
     "url": "https://www.gov.uk/foreign-travel-advice/nepal/entry-requirements",
@@ -1133,9 +1033,7 @@
   "NI": {
     "url": "https://www.gov.uk/foreign-travel-advice/nicaragua/entry-requirements",
     "collectedAt": "2026-12-30T14:26:56.936Z",
-    "links": [
-      "https://www.facebook.com/embaniclondon/"
-    ]
+    "links": ["https://www.facebook.com/embaniclondon/"]
   },
   "NE": {
     "url": "https://www.gov.uk/foreign-travel-advice/niger/entry-requirements",
@@ -1148,9 +1046,7 @@
   "NG": {
     "url": "https://www.gov.uk/foreign-travel-advice/nigeria/entry-requirements",
     "collectedAt": "2026-12-30T14:26:57.466Z",
-    "links": [
-      "https://portal.immigration.gov.ng/"
-    ]
+    "links": ["https://portal.immigration.gov.ng/"]
   },
   "KP": {
     "url": "https://www.gov.uk/foreign-travel-advice/north-korea/entry-requirements",
@@ -1160,9 +1056,7 @@
   "MK": {
     "url": "https://www.gov.uk/foreign-travel-advice/north-macedonia/entry-requirements",
     "collectedAt": "2026-12-30T14:26:57.564Z",
-    "links": [
-      "https://london.mfa.gov.mk/en"
-    ]
+    "links": ["https://london.mfa.gov.mk/en"]
   },
   "NO": {
     "url": "https://www.gov.uk/foreign-travel-advice/norway/entry-requirements",
@@ -1175,10 +1069,7 @@
   "OM": {
     "url": "https://www.gov.uk/foreign-travel-advice/oman/entry-requirements",
     "collectedAt": "2026-12-30T14:26:58.937Z",
-    "links": [
-      "https://www.fm.gov.om/london/",
-      "https://evisa.rop.gov.om/"
-    ]
+    "links": ["https://www.fm.gov.om/london/", "https://evisa.rop.gov.om/"]
   },
   "PK": {
     "url": "https://www.gov.uk/foreign-travel-advice/pakistan/entry-requirements",
@@ -1191,9 +1082,7 @@
   "PW": {
     "url": "https://www.gov.uk/foreign-travel-advice/palau/entry-requirements",
     "collectedAt": "2026-12-30T14:27:00.160Z",
-    "links": [
-      "https://palauconsulate.org.uk/"
-    ]
+    "links": ["https://palauconsulate.org.uk/"]
   },
   "PS": {
     "url": "https://www.gov.uk/foreign-travel-advice/palestine/entry-requirements",
@@ -1214,10 +1103,7 @@
   "PG": {
     "url": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/entry-requirements",
     "collectedAt": "2026-12-30T14:27:01.039Z",
-    "links": [
-      "https://www.pnghighcomm.org.uk/",
-      "https://ica.gov.pg/"
-    ]
+    "links": ["https://www.pnghighcomm.org.uk/", "https://ica.gov.pg/"]
   },
   "PY": {
     "url": "https://www.gov.uk/foreign-travel-advice/paraguay/entry-requirements",
@@ -1232,16 +1118,12 @@
   "PE": {
     "url": "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements",
     "collectedAt": "2026-12-30T14:27:01.140Z",
-    "links": [
-      "https://www.gob.pe/migraciones"
-    ]
+    "links": ["https://www.gob.pe/migraciones"]
   },
   "PH": {
     "url": "https://www.gov.uk/foreign-travel-advice/philippines/entry-requirements",
     "collectedAt": "2026-12-30T14:27:02.353Z",
-    "links": [
-      "https://londonpe.dfa.gov.ph/"
-    ]
+    "links": ["https://londonpe.dfa.gov.ph/"]
   },
   "PN": {
     "url": "https://www.gov.uk/foreign-travel-advice/pitcairn-island/entry-requirements",
@@ -1255,9 +1137,7 @@
   "PL": {
     "url": "https://www.gov.uk/foreign-travel-advice/poland/entry-requirements",
     "collectedAt": "2026-12-30T14:27:02.352Z",
-    "links": [
-      "https://www.gov.pl/web/unitedkingdom/embassy-london"
-    ]
+    "links": ["https://www.gov.pl/web/unitedkingdom/embassy-london"]
   },
   "PT": {
     "url": "https://www.gov.uk/foreign-travel-advice/portugal/entry-requirements",
@@ -1269,9 +1149,7 @@
   "QA": {
     "url": "https://www.gov.uk/foreign-travel-advice/qatar/entry-requirements",
     "collectedAt": "2026-12-30T14:27:03.293Z",
-    "links": [
-      "https://london.embassy.qa/en/"
-    ]
+    "links": ["https://london.embassy.qa/en/"]
   },
   "RE": {
     "url": "https://www.gov.uk/foreign-travel-advice/reunion/entry-requirements",
@@ -1284,9 +1162,7 @@
   "RO": {
     "url": "https://www.gov.uk/foreign-travel-advice/romania/entry-requirements",
     "collectedAt": "2026-12-30T14:27:04.660Z",
-    "links": [
-      "https://londra.mae.ro/en/node/397"
-    ]
+    "links": ["https://londra.mae.ro/en/node/397"]
   },
   "RU": {
     "url": "https://www.gov.uk/foreign-travel-advice/russia/entry-requirements",
@@ -1310,9 +1186,7 @@
   "WS": {
     "url": "https://www.gov.uk/foreign-travel-advice/samoa/entry-requirements",
     "collectedAt": "2026-12-30T14:27:05.193Z",
-    "links": [
-      "https://samoaembassybelgium.com/visa-consular-services/"
-    ]
+    "links": ["https://samoaembassybelgium.com/visa-consular-services/"]
   },
   "SM": {
     "url": "https://www.gov.uk/foreign-travel-advice/san-marino/entry-requirements",
@@ -1342,9 +1216,7 @@
   "SN": {
     "url": "https://www.gov.uk/foreign-travel-advice/senegal/entry-requirements",
     "collectedAt": "2026-12-30T14:27:06.028Z",
-    "links": [
-      "https://senegal-embassy.uk/"
-    ]
+    "links": ["https://senegal-embassy.uk/"]
   },
   "RS": {
     "url": "https://www.gov.uk/foreign-travel-advice/serbia/entry-requirements",
@@ -1361,17 +1233,12 @@
   "SL": {
     "url": "https://www.gov.uk/foreign-travel-advice/sierra-leone/entry-requirements",
     "collectedAt": "2026-12-30T14:27:06.553Z",
-    "links": [
-      "https://www.slhc-uk.org/?page_id=60"
-    ]
+    "links": ["https://www.slhc-uk.org/?page_id=60"]
   },
   "SG": {
     "url": "https://www.gov.uk/foreign-travel-advice/singapore/entry-requirements",
     "collectedAt": "2026-12-30T14:27:07.078Z",
-    "links": [
-      "https://www.mfa.gov.sg/london",
-      "https://www.ica.gov.sg/"
-    ]
+    "links": ["https://www.mfa.gov.sg/london", "https://www.ica.gov.sg/"]
   },
   "SX": {
     "url": "https://www.gov.uk/foreign-travel-advice/sint-maarten/entry-requirements",
@@ -1408,9 +1275,7 @@
   "SO": {
     "url": "https://www.gov.uk/foreign-travel-advice/somalia/entry-requirements",
     "collectedAt": "2026-12-30T14:27:09.001Z",
-    "links": [
-      "https://etas.gov.so/"
-    ]
+    "links": ["https://etas.gov.so/"]
   },
   "ZA": {
     "url": "https://www.gov.uk/foreign-travel-advice/south-africa/entry-requirements",
@@ -1527,23 +1392,17 @@
   "SR": {
     "url": "https://www.gov.uk/foreign-travel-advice/suriname/entry-requirements",
     "collectedAt": "2026-12-30T14:27:13.774Z",
-    "links": [
-      "https://icf.sr/"
-    ]
+    "links": ["https://icf.sr/"]
   },
   "SE": {
     "url": "https://www.gov.uk/foreign-travel-advice/sweden/entry-requirements",
     "collectedAt": "2026-12-30T14:27:14.997Z",
-    "links": [
-      "https://www.swedenabroad.se/en/embassies/united-kingdom-london/"
-    ]
+    "links": ["https://www.swedenabroad.se/en/embassies/united-kingdom-london/"]
   },
   "CH": {
     "url": "https://www.gov.uk/foreign-travel-advice/switzerland/entry-requirements",
     "collectedAt": "2026-12-30T14:27:13.781Z",
-    "links": [
-      "https://www.eda.admin.ch/london"
-    ]
+    "links": ["https://www.eda.admin.ch/london"]
   },
   "SY": {
     "url": "https://www.gov.uk/foreign-travel-advice/syria/entry-requirements",
@@ -1585,9 +1444,7 @@
   "TH": {
     "url": "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements",
     "collectedAt": "2026-12-30T14:27:16.693Z",
-    "links": [
-      "https://london.thaiembassy.org/en/index"
-    ]
+    "links": ["https://london.thaiembassy.org/en/index"]
   },
   "TL": {
     "url": "https://www.gov.uk/foreign-travel-advice/timor-leste/entry-requirements",
@@ -1600,17 +1457,12 @@
   "TG": {
     "url": "https://www.gov.uk/foreign-travel-advice/togo/entry-requirements",
     "collectedAt": "2026-12-30T14:27:17.218Z",
-    "links": [
-      "https://togohclondon.org/",
-      "https://voyage.gouv.tg/"
-    ]
+    "links": ["https://togohclondon.org/", "https://voyage.gouv.tg/"]
   },
   "TO": {
     "url": "https://www.gov.uk/foreign-travel-advice/tonga/entry-requirements",
     "collectedAt": "2026-12-30T14:27:18.090Z",
-    "links": [
-      "https://www.revenue.gov.to/immigration-and-general-services"
-    ]
+    "links": ["https://www.revenue.gov.to/immigration-and-general-services"]
   },
   "TT": {
     "url": "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/entry-requirements",
@@ -1625,9 +1477,7 @@
   "TN": {
     "url": "https://www.gov.uk/foreign-travel-advice/tunisia/entry-requirements",
     "collectedAt": "2026-12-30T14:27:19.490Z",
-    "links": [
-      "https://consular.website/"
-    ]
+    "links": ["https://consular.website/"]
   },
   "TR": {
     "url": "https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements",
@@ -1705,9 +1555,7 @@
   "UZ": {
     "url": "https://www.gov.uk/foreign-travel-advice/uzbekistan/entry-requirements",
     "collectedAt": "2026-12-30T14:27:21.759Z",
-    "links": [
-      "https://www.uzembassy.uk/"
-    ]
+    "links": ["https://www.uzembassy.uk/"]
   },
   "VU": {
     "url": "https://www.gov.uk/foreign-travel-advice/vanuatu/entry-requirements",
@@ -1748,9 +1596,7 @@
   "EH": {
     "url": "https://www.gov.uk/foreign-travel-advice/western-sahara/entry-requirements",
     "collectedAt": "2026-12-30T14:27:23.429Z",
-    "links": [
-      "https://www.consulat.ma/en"
-    ]
+    "links": ["https://www.consulat.ma/en"]
   },
   "YE": {
     "url": "https://www.gov.uk/foreign-travel-advice/yemen/entry-requirements",

@@ -1,0 +1,181 @@
+/* global document, URL */
+import { writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { build, snapshot, validate } from './guide-build.mjs';
+import { collectCitizenship } from './guide-citizenship.mjs';
+import { collectEntry } from './guide-entry.mjs';
+import { collectRates } from './guide-rates.mjs';
+import { collectPortals } from './guide-portals.mjs';
+import { collectVisas } from './guide-visas.mjs';
+import { collectWorld } from './guide-world.mjs';
+import { visit, withBrowser } from './guide-browser.mjs';
+
+export function reviewSources(guide) {
+  const links = new Set();
+  for (const profile of Object.values(guide.profiles)) {
+    for (const section of [...profile.entities, ...profile.migration]) {
+      section.sources.forEach(({ url }) => links.add(url));
+    }
+  }
+  for (const offer of [...guide.providers, ...guide.unverified]) {
+    links.add(offer.url);
+    links.add(offer.addressUrl);
+  }
+  Object.values(guide.references).forEach(({ url }) => links.add(url));
+  return [...links];
+}
+
+const registration =
+  'https://www.gov.uk/limited-company-formation/register-your-company';
+
+export function incorporationFee(parts) {
+  const chapter = parts.find(({ slug }) => slug === 'register-your-company');
+  const costs = [
+    ...(chapter?.body ?? '').matchAll(
+      /It costs £([0-9]+(?:\.[0-9]{2})?) and can be paid by debit or credit card\./g
+    ),
+  ];
+  if (costs.length !== 1 || Number(costs[0][1]) <= 0) {
+    throw new Error('Review the GOV.UK online incorporation charge');
+  }
+  return Number(costs[0][1]);
+}
+
+async function governmentApi(url) {
+  const { origin, pathname } = new URL(url);
+  if (origin !== 'https://www.gov.uk') {
+    return null;
+  }
+  const response = await fetch(`${origin}/api/content${pathname}`, {
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) {
+    return null;
+  }
+  const page = await response.json();
+  if (!page.details?.body && !page.details?.parts) {
+    return null;
+  }
+  return page.details;
+}
+
+async function pageText(browser, url) {
+  const extract = () =>
+    (document.querySelector('main') ?? document.body).innerText.slice(
+      0,
+      200000
+    );
+  try {
+    return await visit(browser, url, extract);
+  } catch {
+    // A browser navigation may fail on a transient HTTP error. Replay one
+    // HTTPS response in the same scriptless browser. A redirect to another
+    // source still needs review, even when the new page returns 200.
+    const response = await fetch(url, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(15000),
+    });
+    if (
+      !response.ok ||
+      !response.headers.get('content-type')?.includes('text/html')
+    ) {
+      throw new Error(`Expected an HTML document, got HTTP ${response.status}`);
+    }
+    return visit(browser, url, extract, await response.text());
+  }
+}
+
+export async function auditPage(browser, url) {
+  const api = await governmentApi(url).catch(() => null);
+  if (url.endsWith('.pdf')) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    if (
+      !response.ok ||
+      !response.headers.get('content-type')?.includes('application/pdf')
+    ) {
+      throw new Error('PDF unavailable');
+    }
+    const digest = createHash('sha256')
+      .update(new Uint8Array(await response.arrayBuffer()))
+      .digest('hex');
+    return { method: 'PDF', digest, checkedAt: new Date().toISOString() };
+  }
+  const text = api ? JSON.stringify(api) : await pageText(browser, url);
+  if (
+    !text ||
+    text.length < 100 ||
+    /just a moment|checking your browser|access denied|verify you are human/i.test(
+      text.slice(0, 500)
+    )
+  ) {
+    throw new Error('Unavailable source text');
+  }
+  const digest = createHash('sha256')
+    .update(text.replace(/\s+/g, ' '))
+    .digest('hex');
+  return {
+    fee: url === registration && api ? incorporationFee(api.parts) : undefined,
+    method: api ? 'API' : 'DOM',
+    digest,
+    checkedAt: new Date().toISOString(),
+  };
+}
+
+export async function audit(guide, browser, read = auditPage) {
+  const observations = {};
+  const check = async (url) => {
+    try {
+      const check = await read(browser, url);
+      const previous = guide.checks[url];
+      if (previous?.digest && previous.digest !== check.digest) {
+        check.changed = true;
+      }
+      observations[url] = check;
+    } catch (error) {
+      console.warn(
+        `Could not check ${url} (${error.name}: ${error.message.split('\n')[0].slice(0, 160)})`
+      );
+      observations[url] = {
+        unavailable: true,
+        checkedAt: new Date().toISOString(),
+      };
+    }
+  };
+  const urls = reviewSources(guide);
+  for (let i = 0; i < urls.length; i += 2) {
+    await Promise.all(urls.slice(i, i + 2).map(check));
+    if (i % 50 === 0) {
+      console.log(`Checking sources ${i + 1} of ${urls.length}`);
+    }
+  }
+  return observations;
+}
+
+// Only structured inputs replace the corresponding data. A successful page
+// retrieval is never evidence that a reviewed legal interpretation is current.
+export async function refresh() {
+  const guide = validate(await snapshot());
+  guide.rates = await collectRates();
+  guide.portals = await collectPortals();
+  guide.world = await collectWorld();
+  guide.entry = await collectEntry(guide.world);
+  guide.visas = await collectVisas(guide.world, guide.visas);
+  guide.citizenship = await collectCitizenship();
+  validate(guide);
+  const checks = await withBrowser((browser) => audit(guide, browser));
+  await writeFile('source-checks.json', JSON.stringify(checks, null, 2));
+  guide.checks = checks;
+  const charge = checks[registration];
+  if (charge?.fee) {
+    const company = guide.profiles.GB.entities.find(
+      ({ type }) => type === 'company'
+    );
+    company.fee = charge.fee;
+    company.feeCollectedAt = charge.checkedAt;
+  }
+  await build(guide);
+}
+
+if (import.meta.main) {
+  await refresh();
+}

@@ -1,0 +1,262 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { describe, it } from 'test-anywhere';
+import { parse } from 'yaml';
+import {
+  convert,
+  estimate,
+  languagePreference,
+  passportRoute,
+  quote,
+  rankOffers,
+} from '../site/model.js';
+import { translate } from '../site/messages.js';
+import { snapshot, validate } from '../scripts/guide-build.mjs';
+import { parseRates } from '../scripts/guide-rates.mjs';
+import { entrySurvey } from '../scripts/guide-entry.mjs';
+
+const rates = { EUR: 1, GBP: 0.8, USD: 1.2 };
+const profile = { code: 'GB', currency: 'GBP' };
+const company = { type: 'company', fee: 100 };
+
+describe('Business Atlas', () => {
+  it('selects language independently of nationality and checks both sides of EU mobility', () => {
+    assert.equal(languagePreference(['fr', 'es-MX', 'en']), 'es');
+    assert.equal(languagePreference([]), 'en');
+    const eu = ['FR', 'DE'];
+    assert.equal(passportRoute('', 'FR', eu), 'choose');
+    assert.equal(passportRoute('DE', 'DE', eu), 'national');
+    assert.equal(passportRoute('FR', 'DE', eu), 'freeMovement');
+    assert.equal(passportRoute('FR', 'GB', eu), 'foreign');
+    assert.equal(passportRoute('GB', 'DE', eu), 'foreign');
+  });
+  it('converts through the euro, rejects missing rates and preserves unpriced inputs', () => {
+    assert.equal(convert(80, 'GBP', 'USD', rates), 120);
+    assert.throws(() => convert(2, 'GBP', 'JPY', rates));
+    assert.deepEqual(quote(profile, company, null, 'USD', rates), {
+      filing: 150,
+      agent: null,
+    });
+    const offer = { currency: 'GBP', price: 0, includesFiling: true };
+    assert.deepEqual(quote(profile, company, offer, 'USD', rates), {
+      filing: 0,
+      agent: 0,
+    });
+    assert.deepEqual(
+      quote(
+        profile,
+        company,
+        { ...offer, includesFiling: null, price: null },
+        'USD',
+        rates
+      ),
+      { filing: null, agent: null }
+    );
+    assert.equal(
+      quote(undefined, { fee: null }, null, 'GBP', rates).filing,
+      null
+    );
+  });
+  it('ranks comparable costs within country and structure and excludes unverified addresses', () => {
+    const base = {
+      code: 'GB',
+      type: 'company',
+      name: 'Firm',
+      currency: 'GBP',
+      address: 'Published',
+      includesFiling: false,
+    };
+    const rows = Array.from({ length: 12 }, (_, price) => ({ ...base, price }));
+    const included = {
+      ...base,
+      price: 120,
+      currency: 'USD',
+      includesFiling: true,
+      name: 'Bundled',
+    };
+    const offers = rankOffers(
+      [
+        ...rows,
+        included,
+        { ...included, price: 0, address: null },
+        { ...included, price: 0, code: 'US' },
+        { ...included, price: 0, type: 'nonprofit' },
+      ],
+      profile,
+      company,
+      rates
+    );
+    assert.equal(offers.length, 10);
+    assert.equal(offers[0], included);
+    assert.deepEqual(offers.slice(1), rows.slice(0, 9));
+  });
+  it('includes both tickets and separate day and night counts and rejects invalid totals', () => {
+    const budget = {
+      filing: 30,
+      agent: 10,
+      translation: 1,
+      address: 2,
+      tax: 3,
+      outbound: 110,
+      inbound: 75,
+      transport: 15,
+      visa: 25,
+      insurance: 5,
+      accommodation: 40,
+      nights: 3,
+      living: 20,
+      days: 4,
+      other: 8,
+    };
+    assert.deepEqual(estimate(budget), {
+      setup: 46,
+      travel: 230,
+      stay: 200,
+      other: 8,
+      total: 484,
+    });
+    for (const invalid of [
+      { nights: 1.5 },
+      { days: -1 },
+      { living: NaN },
+      { tax: Infinity },
+      { living: Number.MAX_VALUE },
+    ]) {
+      assert.throws(() => estimate({ ...budget, ...invalid }), RangeError);
+    }
+  });
+});
+
+describe('Guide sources and publication', () => {
+  it('validates the complete offline guide, including both routes, evidence, offer types and translations', async () => {
+    const guide = validate(await snapshot());
+    assert.deepEqual(guide.rules.routes, ['direct', 'assisted']);
+    assert.ok(
+      guide.world.length >= 240 && Object.keys(guide.profiles).length >= 15
+    );
+    assert.equal(guide.citizenship.length, 184);
+    assert.ok(guide.portals.eta.countries.includes('US'));
+    assert.ok(guide.entry.economies.AO.standard);
+    assert.equal(guide.entry.economies.AO.foreignDays, 15);
+    const keys = [
+      ...guide.rules.entities,
+      ...guide.rules.budget,
+      ...Object.keys(guide.entry.economies.AO),
+    ];
+    for (const key of keys) {
+      for (const lang of ['en', 'es']) {
+        assert.ok(translate(lang, key));
+      }
+    }
+    for (const item of guide.providers) {
+      assert.ok(
+        guide.profiles[item.code].entities.some((e) => e.type === item.type),
+        item.name
+      );
+    }
+    assert.equal(
+      rankOffers(guide.providers, profile, company, guide.rates.rates).length,
+      10
+    );
+    assert.ok(guide.unverified.some((item) => item.name === 'Statrys'));
+    assert.equal(new Set(guide.rules.Schengen).size, 29);
+    assert.ok(guide.visas.SO.links.includes('https://etas.gov.so/'));
+    validate(guide);
+    const step = guide.profiles.GB.entities[0].steps[0];
+    const translation = guide.es[step];
+    delete guide.es[step];
+    assert.throws(() => validate(guide), /Missing Spanish translation/);
+    guide.es[step] = translation;
+    guide.profiles.GB.entities[0].sources[0].url = 'javascript:alert(1)';
+    assert.throws(() => validate(guide));
+  });
+  it('rejects incomplete inputs and unexpected archive data', async () => {
+    assert.throws(
+      () => parseRates([{ isoA3Code: 'EUR', value: 1 }]),
+      /Incomplete/
+    );
+    assert.throws(
+      () => parseRates([{ isoA3Code: 'USD', value: 0 }]),
+      /Invalid/
+    );
+    assert.throws(() => entrySurvey(new Uint8Array(), []), /Review/);
+    const { etaCountries } = await import('../scripts/guide-portals.mjs');
+    assert.throws(() => etaCountries('<p>Unexpected page</p>'), /Missing/);
+    const { parseLinks } = await import('../scripts/guide-browser.mjs');
+    assert.deepEqual(
+      parseLinks([
+        'http://example.com/',
+        'javascript:alert(1)',
+        'https://example.com/',
+        'https://example.com/',
+      ]),
+      ['https://example.com/']
+    );
+  });
+  it('parses only explicit visa referrals and the unique online fee', async () => {
+    const { visaLinks } = await import('../scripts/guide-visas.mjs');
+    assert.deepEqual(
+      visaLinks(
+        [
+          '<a href="https://embassy.example/a?b=1&amp;c=2">Embassy</a>',
+          '<a href="https://www.gov.uk/visa">Visa</a>',
+          '<a href="https://user@example.org/">visa</a>',
+          '<a href="https://example.org/">Medical care</a>',
+        ].join('')
+      ),
+      ['https://embassy.example/a?b=1&c=2']
+    );
+    const { incorporationFee } = await import('../scripts/guide-refresh.mjs');
+    const slug = 'register-your-company';
+    const text = 'It costs £100 and can be paid by debit or credit card.';
+    assert.equal(
+      incorporationFee([{ slug, body: `${text} By post £124.` }]),
+      100
+    );
+    for (const body of ['', text + text, 'It costs £124 by post.']) {
+      assert.throws(() => incorporationFee([{ slug, body }]), /Review/);
+    }
+  });
+  it('rechecks every unique curated source without renewing reviewed dates', async () => {
+    const { audit, reviewSources } =
+      await import('../scripts/guide-refresh.mjs');
+    const guide = await snapshot();
+    const before = guide.providers[0].collectedAt;
+    const urls = reviewSources(guide);
+    guide.checks[urls[1]] = { digest: 'before' };
+    const calls = [];
+    const checks = await audit(guide, null, (_browser, url) => {
+      calls.push(url);
+      if (url === urls[0]) {
+        throw new Error('offline');
+      }
+      return { digest: 'after', checkedAt: '2030-01-01T00:00:00Z' };
+    });
+    assert.deepEqual(calls, urls);
+    assert.ok(checks[urls[0]].unavailable);
+    assert.ok(checks[urls[1]].changed);
+    assert.ok(checks[guide.providers[0].addressUrl]);
+    assert.ok(checks[guide.unverified[0].url]);
+    assert.equal(guide.providers[0].collectedAt, before);
+  });
+  it('checks the deployed bundle and limits publication to main', () => {
+    const workflow = parse(
+      readFileSync('.github/workflows/example-app.yml', 'utf8')
+    );
+    assert.equal(
+      workflow.on.workflow_dispatch.inputs.refresh_guide.type,
+      'boolean'
+    );
+    assert.ok(workflow.on.schedule[0].cron);
+    const build = workflow.jobs['web-build'];
+    assert.ok(build.steps.some((step) => step.run === 'npm run guide:refresh'));
+    assert.ok(
+      build.steps.some((step) => step.run?.includes('npm run guide:smoke'))
+    );
+    assert.equal(
+      build.steps.find((step) => step.id === 'pages-artifact').with.path,
+      'dist'
+    );
+    assert.match(workflow.jobs['pages-deploy'].if, /refs\/heads\/main/);
+  });
+});

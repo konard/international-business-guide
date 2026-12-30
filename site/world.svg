@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 238" fill="none">
+<defs>
+  <linearGradient id="ocean" x2="0.8" y2="1"><stop stop-color="#8bd3cd"/><stop offset="1" stop-color="#4da6a5"/></linearGradient>
+  <circle id="planet" cx="495" cy="217" r="173"/>
+  <clipPath id="edge"><use href="#planet"/></clipPath>
+  <g id="marker"><path d="M0 0q-26-29-26-44a26 26 0 1 1 52 0Q26-29 0 0" fill="#ed9c5c" stroke="#fff4ca" stroke-width="3"/><circle cy="-44" r="10" fill="#fff4ca"/></g>
+</defs>
+<circle cx="495" cy="217" r="192" stroke="#87c7c1" stroke-width="1.5" stroke-dasharray="2 5"/>
+<circle cx="495" cy="217" r="212" stroke="#acd7cf"/>
+<circle cx="650" cy="58" r="32" fill="#ffd294"/>
+<path d="M194 144h120q-8-10-24-7-7-19-25-11-16-28-34 2-15-4-22 11zM554 62h122q-9-10-22-9-12-15-24-6-25-18-34 6-16-4-42 9" fill="white" opacity=".8"/>
+<use href="#planet" fill="url(#ocean)"/>
+<g clip-path="url(#edge)">
+  <path d="M320 136l52-16 24 8 29-4 8 13-19 15 12 15-34-1-4 22-18 4-9 17 12 23 31 3 20 22H317zM398 65l87 8-47 23-27 21-13-17 6-13zM507 74l60-8 19 23 45 13 55 60-36 1-10 21-14-7-8 12 6 11-18 23-13-23-10-25-28-9 13 20-23 9-17-23-18-2-14-15 20 1-8-16-18 7-4 12-20 5-12-9 10-16 17-7 5-13 26-7 11-19-15 8 1 10-16 7-4-18zM452 178l32-9 29 8 12 21 16 3-16 24-4 35h-43l-6-27-28-4-12-19 7-13zM458 113l11 1 6 13-16 3z" fill="#d1eaca"/>
+  <g transform="rotate(17 495 217)" stroke="#f7f8de" stroke-opacity=".45" stroke-width="1.5">
+    <ellipse cx="495" cy="217" rx="75" ry="173"/><ellipse cx="495" cy="217" rx="135" ry="173"/>
+    <path d="M495 44v346M320 217h350M328 155q166 28 334 0M366 99q129 48 258 0M328 279q166-28 334 0"/>
+  </g>
+</g>
+<path d="M73 176Q177 24 321 102T523 139Q658 73 696 177" stroke="#26746f" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 9"/>
+<circle cx="374" cy="126" r="6" fill="#26746f" stroke="#fff" stroke-width="2"/>
+<g transform="translate(245 80) rotate(32) scale(1.25)"><path d="M-26 12l16-16-14-20 6-2L2-13l16-12q19-9 10 3L10-4l2 29-5 4-10-26-17 13v9l-4 2-4-10-10-4 2-4z" fill="#1c6967"/></g>
+<use href="#marker" x="535" y="136"/>
+<path d="M497 238q13-15 33-12 16-21 40-10 25-43 58-2 13-6 28 8 29-2 35 16zM197 238q21-19 57-17 10-19 36-11 34-43 67 5 21-4 43 23" fill="#f5fcf5" opacity=".9"/>
+</svg>

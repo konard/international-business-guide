@@ -8,7 +8,13 @@
   "bin": {
     "example-package-name": "bin/example-package-name.js"
   },
-  "files": ["bin/", "src/", "CHANGELOG.md", "LICENSE", "README.md"],
+  "files": [
+    "bin/",
+    "src/",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.d.ts",
@@ -35,9 +41,17 @@
     "changeset": "changeset",
     "changeset:version": "node scripts/changeset-version.mjs",
     "changeset:publish": "changeset publish",
-    "changeset:status": "changeset status --since=origin/main"
+    "changeset:status": "changeset status --since=origin/main",
+    "guide:smoke": "node scripts/guide-smoke.mjs",
+    "guide:build": "node scripts/guide-build.mjs",
+    "guide:refresh": "node scripts/guide-refresh.mjs"
   },
-  "keywords": ["template", "javascript", "typescript", "ai-driven"],
+  "keywords": [
+    "template",
+    "javascript",
+    "typescript",
+    "ai-driven"
+  ],
   "author": "",
   "license": "Unlicense",
   "devEngines": {
@@ -82,7 +96,10 @@
       "prettier --write",
       "prettier --check"
     ],
-    "*.md": ["prettier --write", "prettier --check"],
+    "*.md": [
+      "prettier --write",
+      "prettier --check"
+    ],
     "*.sh": [
       "pipx run --no-path-check --spec shellcheck-py==0.11.0.1 shellcheck"
     ],

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Business Atlas · International Business Guide</title>
+    <link rel="icon" href="./atlas.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./"
+          ><img src="./atlas.svg" width="37" height="37" alt="" />Business
+          Atlas</a
+        >
+        <div id="preferences"></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="loading" role="status">
+        Loading the international business guide…
+      </p>
+      <noscript>Enable JavaScript to use the guide and calculator.</noscript>
+      <section id="destination" hidden></section>
+      <nav id="sections" aria-label="Guide"></nav>
+      <div class="layout">
+        <div id="panel"></div>
+        <aside id="summary"></aside>
+      </div>
+    </main>
+    <footer class="wrap"></footer>
+  </body>
+</html>
