@@ -6,6 +6,7 @@ import { build, snapshot, validate } from './guide-build.mjs';
 import { collectCitizenship } from './guide-citizenship.mjs';
 import { collectEntry } from './guide-entry.mjs';
 import { collectRates } from './guide-rates.mjs';
+import { collectSchengen } from './guide-schengen.mjs';
 import { collectPortals } from './guide-portals.mjs';
 import { collectVisas } from './guide-visas.mjs';
 import { collectWorld } from './guide-world.mjs';
@@ -106,6 +107,10 @@ async function pageText(browser, url) {
     // source still needs review, even when the new page returns 200.
     const response = await fetch(url, {
       redirect: 'error',
+      headers: {
+        'User-Agent':
+          'InternationalBusinessGuide/1.0 (+https://github.com/konard/international-business-guide)',
+      },
       signal: AbortSignal.timeout(15000),
     });
     if (
@@ -192,6 +197,7 @@ export async function refresh() {
   const guide = validate(await snapshot());
   guide.rates = await collectRates();
   guide.portals = await collectPortals();
+  guide.schengen = await collectSchengen();
   guide.world = await collectWorld();
   guide.entry = await collectEntry(guide.world);
   guide.visas = await collectVisas(guide.world, guide.visas);

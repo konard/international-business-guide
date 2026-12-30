@@ -31,6 +31,16 @@
     "São Tomé and Principe" "ST"
     "Hong Kong Special Administrative Region" "HK"
     "Macao Special Administrative Region" "MO"
+    "The Palestinian Authority" "PS"
+    "Myanmar/Burma" "MM"
+    "São Tomé and Príncipe" "ST"
+    "former Yugoslav Republic of Macedonia" "MK"
+    "Saint Kitts and Nevis" "KN"
+    "Saint Lucia" "LC"
+    "Holy See" "VA"
+    "Saint Vincent and the Grenadines" "VC"
+    "Hong Kong SAR" "HK"
+    "Macao SAR" "MO"
   )
   migrationRoutes (
     self-employed-worker "self-employed workers"

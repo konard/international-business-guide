@@ -244,6 +244,21 @@ describe('Guide sources and publication', () => {
 });
 
 describe('Passport and visa sources', () => {
+  it('distinguishes both visa annexes and the conditions on specific passports', async () => {
+    const { annexRules } = await import('../scripts/guide-schengen.mjs');
+    const { schengen, rules } = validate(await snapshot());
+    const list = schengen.rules;
+    assert.equal(list.IN, 'annexI');
+    assert.equal(list.VU, 'annexI');
+    assert.equal(list.BR, 'annexII');
+    assert.equal(list.GE, 'biometric');
+    assert.equal(list.UA, 'biometric');
+    assert.equal(list.HK, 'regional');
+    assert.equal(list.TW, 'identityNumber');
+    assert.equal(list.PW, 'agreement');
+    assert.ok(rules.EU.every((code) => !list[code]));
+    assert.throws(() => annexRules({ required: [], exempt: [] }), /coverage/);
+  });
   it('keeps current region codes when Bun also recognises retired aliases', async () => {
     const { etaCountries } = await import('../scripts/guide-portals.mjs');
     const { world, portals } = await snapshot();

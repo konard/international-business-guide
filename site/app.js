@@ -537,8 +537,13 @@ function Eligibility({ state, guide, t, sourceRow }) {
     !guide.rules.EU.includes(state.passport) &&
     !['CH', 'LI', 'NO', 'IS'].includes(state.passport)
   ) {
+    const rule = guide.schengen.rules[state.passport];
+    if (rule) {
+      lines.push(el('p', '', t(rule)));
+    }
     lines.push(
       el('p', '', t('shortStay')),
+      sourceRow(guide.schengen),
       sourceRow(guide.references.visas),
       sourceRow(guide.references.area),
       sourceRow(guide.references.policy)
@@ -897,6 +902,7 @@ function Sources({ guide, state, profile, sourceRow, t, localSources, law }) {
     add(guide.references.mobility);
   }
   if (guide.rules.Schengen.includes(state.code)) {
+    add(guide.schengen);
     add(guide.references.area);
     add(guide.references.policy);
     add(guide.references.visas);

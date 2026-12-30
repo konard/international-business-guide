@@ -45,6 +45,7 @@ export async function snapshot() {
     references: await data('references'),
     checks: await data('review'),
     world: await data('world'),
+    schengen: await data('schengen'),
     visas: await data('visas'),
     entry: await data('entry'),
     citizenship: await data('citizenship'),
@@ -145,6 +146,7 @@ export function validate(guide) {
   );
   source({ ...rates, title: 'InforEuro' });
   source({ ...portals.eta, title: 'UK ETA' });
+  assert.ok(portals.eta.countries.every((code) => destinations.has(code)));
   source({
     url: portals.directory,
     collectedAt: portals.collectedAt,
@@ -183,6 +185,12 @@ export function validate(guide) {
 }
 
 function validateResearch(guide, destinations) {
+  source(guide.schengen);
+  assert.equal(Object.keys(guide.schengen.rules).length, 168);
+  for (const [code, rule] of Object.entries(guide.schengen.rules)) {
+    assert.ok(destinations.has(code) && !guide.rules.EU.includes(code), code);
+    assert.ok(guide.messages.en[rule] && guide.messages.es[rule], rule);
+  }
   assert.ok(Object.keys(guide.visas).length >= 180);
   for (const [code, entry] of Object.entries(guide.visas)) {
     assert.ok(destinations.has(code));

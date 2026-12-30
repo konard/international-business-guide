@@ -103,6 +103,15 @@ async function mobile(page, choose, tab) {
   assert.doesNotMatch(await page.innerText('#panel'), /90 days in any 180/);
   await choose('passport', 'BR');
   assert.match(await page.innerText('#panel'), /90 days in any 180/);
+  assert.match(await page.innerText('#panel'), /Annex II lists/);
+  await choose('passport', 'IN');
+  assert.match(await page.innerText('#panel'), /Annex I lists/);
+  assert.doesNotMatch(await page.innerText('#panel'), /Annex II lists/);
+  await choose('passport', 'RS');
+  assert.match(await page.innerText('#panel'), /biometric passport/);
+  await choose('language', 'es');
+  assert.match(await page.innerText('#panel'), /pasaporte biométrico/);
+  await choose('language', 'en');
   await choose('passport', 'ES');
   await choose('code', 'AO');
   assert.match(await page.innerText('#panel'), /Constitutional provisions/);
