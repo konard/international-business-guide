@@ -60,6 +60,7 @@ jobs:
     outputs:
       js-changed: ${{ steps.changes.outputs.js-changed }}
       docs-changed: ${{ steps.changes.outputs.docs-changed }}
+      changesets-changed: ${{ steps.changes.outputs.changesets-changed }}
       test-input-changed: ${{ steps.changes.outputs.test-input-changed }}
       any-code-changed: ${{ steps.changes.outputs.any-code-changed }}
     steps:
@@ -116,10 +117,7 @@ jobs:
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
     if: |
-      !cancelled() &&
-      (github.event_name != 'pull_request' ||
-      needs.detect-changes.outputs.docs-changed == 'true' ||
-      needs.detect-changes.outputs.any-code-changed == 'true')
+      !cancelled()
     steps:
       - uses: actions/checkout@v7
         with:
@@ -164,7 +162,7 @@ jobs:
           RELEASE_PR_ACTOR: ${{ vars.RELEASE_PR_ACTOR }}
         run: node scripts/check-version.mjs
 
-  # === CHANGESET CHECK - only runs on PRs with code changes ===
+  # === CHANGESET CHECK - runs on PRs touching code or release metadata ===
   # Docs-only PRs (./docs folder, markdown files) don't require changesets
   changeset-check:
     name: Check for Changesets
@@ -175,7 +173,10 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-changeset-check
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
-    if: github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true'
+    if: |
+      github.event_name == 'pull_request' &&
+      (needs.detect-changes.outputs.any-code-changed == 'true' ||
+       needs.detect-changes.outputs.changesets-changed == 'true')
     steps:
       - uses: actions/checkout@v7
         with:
@@ -224,13 +225,16 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-lint
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
+    # Every tracked file, including a research archive, needs a secrets scan.
+    # Only install project dependencies for checks that use them.
     if: |
-      !cancelled() &&
-      (
-        github.event_name != 'pull_request' ||
+      !cancelled()
+    env:
+      FULL_LINT: >-
+        ${{ github.event_name != 'pull_request' ||
         needs.detect-changes.outputs.docs-changed == 'true' ||
-        needs.detect-changes.outputs.any-code-changed == 'true'
-      )
+        needs.detect-changes.outputs.any-code-changed == 'true' ||
+        needs.detect-changes.outputs.changesets-changed == 'true' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -254,16 +258,18 @@ jobs:
         run: bash scripts/run-with-budget-warning.sh 150 "Secretlint scan" npx --yes -p secretlint@15.3.0 node scripts/check-secrets.mjs
 
       - uses: ./.github/actions/root-cache
+        if: env.FULL_LINT == 'true'
         id: root-cache
 
       - name: Install dependencies
+        if: env.FULL_LINT == 'true'
         run: bash scripts/run-with-budget-warning.sh 210 "Project dependency install" npm ci
 
       # Exercise versioning without credentials, even if release-preflight fails.
       # Restore consumed changesets and metadata on success or failure so lint
       # checks the fresh merge rather than generated release files.
       - name: Dry-run release versioning (PR only)
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && env.FULL_LINT == 'true'
         env:
           npm_config_offline: 'true'
           npm_config_ignore_scripts: 'true'
@@ -281,14 +287,17 @@ jobs:
         run: node scripts/check-npm-tarball-size.mjs
 
       - name: Run ESLint
+        if: env.FULL_LINT == 'true'
         env:
           LINT_ALL_WARNINGS: ${{ github.event_name != 'pull_request' && '1' || '0' }}
         run: npm run lint
 
       - name: Check formatting
+        if: env.FULL_LINT == 'true'
         run: npm run format:check
 
       - name: Check code duplication
+        if: env.FULL_LINT == 'true'
         run: npm run check:duplication
 
   # Run the complete test suite once on Linux with Bun.
@@ -976,12 +985,14 @@ jobs:
   # Manual Changeset PR - creates a pull request with the changeset for review
   changeset-pr:
     name: Create Changeset PR
-    # PR creation does not publish, but it must still pass the fast lint gate.
-    needs: [lint]
+    # Complete the required fast checks before creating a branch.
+    needs: [lint, test-compilation, check-file-line-limits]
     if: |
       !cancelled() &&
       github.event_name == 'workflow_dispatch' &&
       github.event.inputs.release_mode == 'changeset-pr' &&
+      needs.test-compilation.result == 'success' &&
+      needs.check-file-line-limits.result == 'success' &&
       needs.lint.result == 'success'
     runs-on: ubuntu-24.04
     # PR creation only: install, create a changeset, format, and open a PR.
@@ -1112,10 +1123,11 @@ jobs:
           NEEDS_JSON: ${{ toJSON(needs) }}
           REQUIRED_SUCCESS_JOBS: >-
             ${{ github.event_name == 'push' && 'detect-changes test-compilation check-file-line-limits lint test validate-docs npm-audit release-preflight release' || '' }}
-            ${{ github.event_name == 'pull_request' && 'detect-changes version-check docker-build' || '' }}
-            ${{ github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true' && 'changeset-check check-file-line-limits lint test' || '' }}
+            ${{ github.event_name == 'pull_request' && 'detect-changes version-check docker-build lint check-file-line-limits' || '' }}
+            ${{ github.event_name == 'pull_request' && needs.detect-changes.outputs.any-code-changed == 'true' && 'test' || '' }}
+            ${{ github.event_name == 'pull_request' && (needs.detect-changes.outputs.any-code-changed == 'true' || needs.detect-changes.outputs.changesets-changed == 'true') && 'changeset-check' || '' }}
             ${{ needs.detect-changes.outputs.js-changed == 'true' && 'test-compilation' || '' }}
-            ${{ needs.detect-changes.outputs.docs-changed == 'true' && 'validate-docs check-file-line-limits lint' || '' }}
+            ${{ needs.detect-changes.outputs.docs-changed == 'true' && 'validate-docs' || '' }}
             ${{ needs.detect-changes.outputs.test-input-changed == 'true' && 'test' || '' }}
             ${{ github.event_name == 'workflow_dispatch' && 'test-compilation check-file-line-limits lint' || '' }}
             ${{ inputs.release_mode == 'instant' && 'test' || '' }}
@@ -1127,3 +1139,9 @@ jobs:
           RUN_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           HEAD_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.number) || github.ref }}
         run: bash scripts/check-pipeline-status.sh
+
+      - name: Verify pull request change detection outputs
+        if: github.event_name == 'pull_request'
+        env:
+          CHANGE_OUTPUTS: ${{ toJSON(needs.detect-changes.outputs) }}
+        run: node scripts/detect-code-changes.mjs --verify

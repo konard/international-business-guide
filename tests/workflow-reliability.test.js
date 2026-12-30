@@ -537,6 +537,60 @@ describe('workflow artifact and writer reliability', () => {
 });
 
 describe('release workflow change gates', () => {
+  it('scans excluded paths for secrets while keeping dependency installs selective', () => {
+    const workflow = readWorkflow('.github/workflows/release.yml');
+    const jobs = parse(workflow).jobs;
+    const lint = jobs.lint;
+    const context = createTestJobContext();
+    expect(evaluateWorkflowIf(lint.if, context)).toBe(true);
+    expect(evaluateWorkflowIf(jobs['check-file-line-limits'].if, context)).toBe(
+      true
+    );
+    const scan = lint.steps.find((step) => step.name === 'Check for secrets');
+    expect(scan.run).toContain('scripts/check-secrets.mjs');
+    expect(scan.if).toBeUndefined();
+    const full = lint.env.FULL_LINT.slice(3, -2);
+    expect(evaluateWorkflowIf(full, context)).toBe(false);
+    expect(
+      lint.steps.find((step) => step.name === 'Install dependencies').if
+    ).toBe("env.FULL_LINT == 'true'");
+    const requirements = jobs['pipeline-status'].steps.find(
+      (step) => step.env?.REQUIRED_SUCCESS_JOBS
+    ).env.REQUIRED_SUCCESS_JOBS;
+    expect(requirements).toContain(
+      "github.event_name == 'pull_request' && 'detect-changes version-check docker-build lint check-file-line-limits'"
+    );
+  });
+
+  it('checks detector outputs at the final PR gate', () => {
+    const jobs = parse(readWorkflow('.github/workflows/release.yml')).jobs;
+    const verify = jobs['pipeline-status'].steps.find(
+      (step) => step.run === 'node scripts/detect-code-changes.mjs --verify'
+    );
+    expect(verify.if).toBe("github.event_name == 'pull_request'");
+    expect(verify.env.CHANGE_OUTPUTS).toContain(
+      'toJSON(needs.detect-changes.outputs)'
+    );
+  });
+
+  it('checks release notes and dry-runs versioning even without a code change', () => {
+    const jobs = parse(readWorkflow('.github/workflows/release.yml')).jobs;
+    const context = createTestJobContext({
+      outputs: { 'changesets-changed': 'true' },
+    });
+    expect(evaluateWorkflowIf(jobs['changeset-check'].if, context)).toBe(true);
+    expect(
+      evaluateWorkflowIf(jobs['changeset-check'].if, createTestJobContext())
+    ).toBe(false);
+    expect(jobs['detect-changes'].outputs['changesets-changed']).toContain(
+      'steps.changes.outputs.changesets-changed'
+    );
+    expect(
+      evaluateWorkflowIf(jobs.lint.env.FULL_LINT.slice(3, -2), context)
+    ).toBe(true);
+    expect(evaluateWorkflowIf(jobs.test.if, context)).toBe(false);
+  });
+
   it('skips the slow test matrix for pull requests with no code changes', () => {
     const workflow = readWorkflow('.github/workflows/release.yml');
     const testJob = getJobBlock(workflow, 'test');
@@ -727,7 +781,18 @@ describe('manual changeset pull requests', () => {
     const changesetPrJob = getJobBlock(workflow, 'changeset-pr');
     const condition = getMultilineIfExpression(changesetPrJob);
 
-    expect(changesetPrJob).toContain('    needs: [lint]');
+    expect(changesetPrJob).toContain(
+      '    needs: [lint, test-compilation, check-file-line-limits]'
+    );
+    for (const name of ['test-compilation', 'check-file-line-limits']) {
+      for (const result of ['failure', 'skipped']) {
+        const context = getManualReleaseContext({
+          releaseMode: 'changeset-pr',
+        });
+        context.needs[name].result = result;
+        expect(evaluateWorkflowIf(condition, context)).toBe(false);
+      }
+    }
     expect(
       evaluateWorkflowIf(
         condition,

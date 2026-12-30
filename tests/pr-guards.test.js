@@ -237,6 +237,27 @@ describe('PR changeset validation', () => {
         { existing: true }
       )
   );
+  itUnless(sandboxed)(
+    'validates edited fragments without counting them as additions',
+    () =>
+      fixture(
+        ({ write, commit, invoke }) => {
+          write(
+            '.changeset/existing.md',
+            fragment.replace('Fix fixture', '<!-- unfinished -->')
+          );
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(1);
+          write('.changeset/new.md', fragment);
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(1);
+          write('.changeset/existing.md', `${fragment}More details.\n`);
+          commit();
+          expect(invoke('validate-changeset.mjs').status).toBe(0);
+        },
+        { existing: true }
+      )
+  );
   itUnless(sandboxed)('does not count an edited existing fragment', () =>
     fixture(
       ({ write, commit, invoke }) => {

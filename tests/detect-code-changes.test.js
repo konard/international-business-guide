@@ -128,6 +128,54 @@ function runDetectCodeChanges(root, eventName, range = {}) {
   };
 }
 
+describe('release workflow decisions', () => {
+  it('rejects missing and malformed change decisions at the consumer', () => {
+    const outputs = {
+      'js-changed': 'true',
+      'docs-changed': 'false',
+      'changesets-changed': 'false',
+      'test-input-changed': 'false',
+      'any-code-changed': 'true',
+    };
+    const verify = (flags) =>
+      spawnSync(process.execPath, [scriptPath, '--verify'], {
+        env: { ...process.env, CHANGE_OUTPUTS: JSON.stringify(flags) },
+        encoding: 'utf8',
+      });
+    expect(verify(outputs).status).toBe(0);
+    for (const key of Object.keys(outputs)) {
+      const result = verify({ ...outputs, [key]: undefined });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain(key);
+    }
+    expect(verify({ ...outputs, 'js-changed': 'yes' }).status).toBe(1);
+  });
+
+  itUnless(sandboxed)(
+    'classifies release notes separately from application code',
+    () => {
+      for (const packageRoot of ['.', 'js']) {
+        const root = createChangeFixture(
+          path.join(packageRoot, '.changeset', 'tidy.md'),
+          'pull_request',
+          { packageRoot }
+        );
+        try {
+          const { outputs, result } = runDetectCodeChanges(
+            root,
+            'pull_request'
+          );
+          expect(result.status).toBe(0);
+          expect(outputs).toContain('changesets-changed=true\n');
+          expect(outputs).toContain('any-code-changed=false\n');
+        } finally {
+          rmSync(root, { force: true, recursive: true });
+        }
+      }
+    }
+  );
+});
+
 describe('detect-code-changes CLI', () => {
   itUnless(sandboxed)(
     'detects code introduced by a real merge commit pushed to main',

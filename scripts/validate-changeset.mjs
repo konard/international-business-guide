@@ -4,7 +4,7 @@
  * Validate changeset for CI - ensures exactly one valid changeset is added by the PR
  *
  * Key behavior:
- * - Only checks changeset files ADDED by the current PR (not pre-existing ones)
+ * - Checks added and edited notes. Only additions satisfy the code change requirement.
  * - Uses git diff to compare PR head against base branch
  * - Validates that the PR adds exactly one changeset with proper format
  * - Fails on unavailable comparisons; local scanning requires ALLOW_LOCAL_CHANGESET_SCAN=true
@@ -23,7 +23,7 @@ import {
 } from './pr-comparison.mjs';
 
 /** Directory scanning is an explicit local mode, never a CI fallback. */
-function getAddedChangesetFiles(changesetDir, jsRoot) {
+function getChangesetFiles(changesetDir, jsRoot) {
   if (process.env.PR_AUTHOR === 'dependabot[bot]') {
     console.log('Skipping changeset validation for dependabot[bot]');
     return null;
@@ -37,11 +37,12 @@ function getAddedChangesetFiles(changesetDir, jsRoot) {
       throw new Error('Local changeset scanning is forbidden in CI');
     }
     console.log('Explicit local mode: scanning the changeset directory');
-    return existsSync(changesetDir)
+    const added = existsSync(changesetDir)
       ? readdirSync(changesetDir).filter(
           (file) => file.endsWith('.md') && file !== 'README.md'
         )
       : [];
+    return { added, edited: [], requiresChangeset: true };
   }
   const changes = getPrChanges(getPrComparison());
   if (isTrustedReleasePr()) {
@@ -73,22 +74,26 @@ function getAddedChangesetFiles(changesetDir, jsRoot) {
       !path.endsWith('.md') && !ignored.some((dir) => path.startsWith(dir))
   );
   const changesetPrefix = `${changesetDir.replaceAll('\\', '/').replace(/^\.\//, '')}/`;
-  const added = changes
-    .filter(
-      (change) =>
-        change.status === 'A' &&
-        change.path.startsWith(changesetPrefix) &&
-        change.path.endsWith('.md') &&
-        change.path !== `${changesetPrefix}README.md`
-    )
-    .map((change) => change.path.slice(changesetPrefix.length));
-  if (!requiresChangeset && added.length === 0) {
+  const notes = changes.filter(
+    ({ status, path }) =>
+      status !== 'D' &&
+      path.startsWith(changesetPrefix) &&
+      path.endsWith('.md') &&
+      path !== `${changesetPrefix}README.md`
+  );
+  const added = [];
+  const edited = [];
+  for (const note of notes) {
+    const target = note.status === 'A' ? added : edited;
+    target.push(note.path.slice(changesetPrefix.length));
+  }
+  if (!requiresChangeset && notes.length === 0) {
     console.log(
       'Documentation-only or excluded package paths: no changeset required'
     );
     return null;
   }
-  return added;
+  return { added, edited, requiresChangeset };
 }
 
 /**
@@ -118,18 +123,18 @@ function validateChangesetFile(filePath, packageName) {
 }
 
 try {
-  console.log('Validating changesets added by this PR...');
+  console.log('Validating changesets changed by this PR...');
   const jsRootConfig = parseJsRootConfig();
   const jsRoot = getJsRoot({ jsRoot: jsRootConfig, verbose: true });
   const changesetDir = getChangesetDir({ jsRoot });
   const { name: packageName } = readPackageInfo({ jsRoot });
   console.log(`Package: ${packageName}`);
 
-  // Get changeset files added in this PR
-  const addedChangesetFiles = getAddedChangesetFiles(changesetDir, jsRoot);
-  if (addedChangesetFiles === null) {
+  const files = getChangesetFiles(changesetDir, jsRoot);
+  if (!files) {
     process.exit(0);
   }
+  const { added: addedChangesetFiles, edited, requiresChangeset } = files;
   const changesetCount = addedChangesetFiles.length;
 
   console.log(`Found ${changesetCount} changeset file(s) added by this PR`);
@@ -138,8 +143,8 @@ try {
     addedChangesetFiles.forEach((file) => console.log(`  - ${file}`));
   }
 
-  // Ensure exactly one changeset file was added
-  if (changesetCount === 0) {
+  // Editing a pending note cannot satisfy a new code change.
+  if (requiresChangeset && changesetCount === 0) {
     console.error(
       "::error::No changeset found in this PR. Please add a changeset by running 'npm run changeset' and commit the result."
     );
@@ -156,29 +161,30 @@ try {
     process.exit(1);
   }
 
-  // Validate the single changeset file
-  const changesetFile = join(changesetDir, addedChangesetFiles[0]);
-  console.log(`Validating changeset: ${changesetFile}`);
+  for (const name of [...addedChangesetFiles, ...edited]) {
+    const changesetFile = join(changesetDir, name);
+    console.log(`Validating changeset: ${changesetFile}`);
 
-  const validation = validateChangesetFile(changesetFile, packageName);
+    const validation = validateChangesetFile(changesetFile, packageName);
 
-  if (!validation.valid) {
-    console.error(`::error::${validation.error}`);
-    console.error(`\nFile content of ${changesetFile}:`);
-    try {
-      printUntrusted(readFileSync(changesetFile, 'utf-8'), {
-        stream: process.stderr,
-      });
-    } catch {
-      console.error('(could not read file)');
+    if (!validation.valid) {
+      console.error(`::error::${validation.error}`);
+      console.error(`\nFile content of ${changesetFile}:`);
+      try {
+        printUntrusted(readFileSync(changesetFile, 'utf-8'), {
+          stream: process.stderr,
+        });
+      } catch {
+        console.error('(could not read file)');
+      }
+      process.exit(1);
     }
-    process.exit(1);
-  }
 
-  console.log('Changeset validation passed');
-  console.log(`   Type: ${validation.type}`);
-  console.log('   Description:');
-  printUntrusted(validation.description);
+    console.log('Changeset validation passed');
+    console.log(`   Type: ${validation.type}`);
+    console.log('   Description:');
+    printUntrusted(validation.description);
+  }
 } catch (error) {
   console.error('Error during changeset validation:', error.message);
   if (process.env.DEBUG) {

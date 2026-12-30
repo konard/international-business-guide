@@ -24,7 +24,7 @@
 // (package.json in js/) the js/ prefix is stripped first and files belonging
 // to other languages are ignored, so the lists below match in both layouts.
 //
-// Ignored for code/changeset gating (syntax still checks examples/experiments):
+// Ignored when deciding if code requires a new changeset (syntax still checks examples/experiments):
 // - .changeset/ folder (changeset metadata)
 // - docs/case-studies/ folder (research documents)
 // - dev/log/ folder (development logs)
@@ -36,7 +36,7 @@
 // - docs/ folder (documentation)
 //
 // Outputs (written to GITHUB_OUTPUT):
-//   js-changed, docs-changed, test-input-changed, any-code-changed
+//   js-changed, docs-changed, changesets-changed, test-input-changed, any-code-changed
 
 import { execFileSync } from 'child_process';
 import { appendFileSync } from 'fs';
@@ -329,6 +329,12 @@ function detectChanges() {
     (file) => !ignoredPathPrefixes.some((prefix) => file.startsWith(prefix))
   );
 
+  // Release metadata needs validation even when no package code changed.
+  setOutput(
+    'changesets-changed',
+    String(packageChangedFiles.some((file) => file.startsWith('.changeset/')))
+  );
+
   const jsChanged = packageChangedFiles.some(
     (file) =>
       !/^(?:docs\/case-studies|dev\/log)\//.test(file) &&
@@ -372,5 +378,24 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-  detectChanges();
+  if (process.argv[2] === '--verify') {
+    // GitHub may omit a job output even if its producer succeeded.
+    const outputs = JSON.parse(process.env.CHANGE_OUTPUTS ?? '{}');
+    for (const flag of [
+      'js-changed',
+      'docs-changed',
+      'changesets-changed',
+      'test-input-changed',
+      'any-code-changed',
+    ]) {
+      if (!['true', 'false'].includes(outputs?.[flag])) {
+        console.error(
+          `::error::Missing or invalid change decision for ${flag}`
+        );
+        process.exitCode = 1;
+      }
+    }
+  } else {
+    detectChanges();
+  }
 }
