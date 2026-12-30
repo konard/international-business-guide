@@ -9,4 +9,3 @@ No advisories. This job fails at high and at moderate when a non-breaking fix ex
 ### npm audit: `.github/actions/artifact-transport`
 
 No advisories. This job fails at high and at moderate when a non-breaking fix exists.
-
