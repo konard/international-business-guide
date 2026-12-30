@@ -49,6 +49,9 @@ async function exercise(browser) {
   await tab('Business setup');
   await page.locator('.number').first().click();
   assert.match(await page.innerText('.badge'), /^1 /);
+  await choose('passport', 'FR');
+  assert.equal(await page.locator('#passport option[value=FX]').count(), 0);
+  assert.match(await page.innerText('.steps'), /UK ETA/);
   await choose('passport', 'US');
   assert.match(await page.innerText('.badge'), /^0 /);
   assert.match(await page.innerText('.steps'), /UK ETA/);
