@@ -147,12 +147,15 @@ describe('test file discovery', () => {
   });
 });
 
-describe('Deno CI leg', () => {
+describe('Bun CI on Linux', () => {
   const workflow = readFileSync('.github/workflows/release.yml', 'utf8');
 
-  it('grants the permissions required by fixture tests', () => {
-    // A Windows checkout ends lines with CRLF.
-    expect(workflow).toMatch(/"Deno test suite" deno test -A --parallel\r?\n/);
+  it('runs the full suite with fixture access on one Linux runner', () => {
+    const job = workflow.split('\n  test:')[1].split('\n  # ===')[0];
+    expect(job).toContain('os: [ubuntu-24.04]');
+    expect(job).toContain('runtime: [bun]');
+    expect(job).toMatch(/"Bun test suite" bun test --timeout 30000\r?\n/);
+    expect(job).not.toMatch(/deno test|npm test|node --test|macos-|windows-/);
   });
 });
 

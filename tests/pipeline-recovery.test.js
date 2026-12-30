@@ -11,7 +11,7 @@ import { archiveScanner } from '../scripts/check-secrets.mjs';
 
 const read = (file) => readFileSync(file, 'utf8');
 const release = parse(read('.github/workflows/release.yml'));
-it('assigns the root devEngines npm cache only to successful default branch Node tests', () => {
+it('assigns the root devEngines npm cache only to successful default branch Bun tests', () => {
   assert.equal(
     JSON.parse(read('package.json')).devEngines.packageManager.name,
     'npm'
@@ -35,7 +35,7 @@ it('assigns the root devEngines npm cache only to successful default branch Node
   for (const guard of [
     "github.event_name == 'push'",
     'github.event.repository.default_branch',
-    "matrix.runtime == 'node'",
+    "matrix.runtime == 'bun'",
     "outputs.hit != 'true'",
   ]) {
     assert.ok(save.if.includes(guard));
