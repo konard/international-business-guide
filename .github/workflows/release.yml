@@ -116,8 +116,11 @@ jobs:
       group: check-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.ref) || (github.event_name == 'push' && github.sha) || github.run_id }}-check-file-line-limits
       cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
     needs: [detect-changes]
+    # Both code and non-code diffs can contain files covered by the limit.
+    # The terminal gate rejects PRs with missing change detection outputs.
     if: |
-      !cancelled()
+      !cancelled() &&
+      (github.event_name != 'pull_request' || needs.detect-changes.outputs.any-code-changed != '')
     steps:
       - uses: actions/checkout@v7
         with:
