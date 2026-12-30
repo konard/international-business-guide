@@ -138,6 +138,10 @@ describe('Guide sources and publication', () => {
     assert.ok(guide.portals.eta.countries.includes('US'));
     assert.ok(guide.entry.economies.AO.standard);
     assert.equal(guide.entry.economies.AO.foreignDays, 15);
+    assert.equal(guide.entry.economies.AO.ownerDeadline, null);
+    assert.equal(guide.entry.economies.AO.staff, true);
+    assert.equal(guide.entry.economies.AO.shareLimit, false);
+    assert.equal(Object.keys(guide.entry.economies.AO).length, 31);
     const keys = [
       ...guide.rules.entities,
       ...guide.rules.budget,

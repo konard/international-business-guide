@@ -101,6 +101,15 @@ async function mobile(page, choose, tab) {
   assert.match(await page.innerText('#panel'), /Constitutional provisions/);
   await tab('Business setup');
   assert.match(await page.innerText('#panel'), /World Bank/);
+  assert.match(await page.innerText('#panel'), /Registry fees listed online/);
+  assert.match(
+    await page.innerText('#panel'),
+    /Minimum local national staffing requirement/
+  );
+  assert.doesNotMatch(
+    await page.innerText('#panel'),
+    /Deadline for reporting beneficial owners/
+  );
   await tab('Sources');
   assert.match(await page.innerText('#panel'), /Collected/);
   await choose('code', 'GS');

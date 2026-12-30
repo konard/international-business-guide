@@ -3,3 +3,7 @@ routes: direct assisted
 entities: company sole nonprofit guarantee other
 budget: filing agent outbound inbound nights accommodation days living visa translation address insurance transport tax other
 Schengen: AT BE BG HR CZ DK EE FI FR DE GR HU IS IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH
+surveyAccess: domesticCapital foreignCapital partner screening shareLimit investment managers board hiring staff sector
+surveyFiling: standard universal documentList feeList online signature payment certificate domesticDays foreignDays
+surveyOwnership: nameApproval identity shareholders ownership ownerDeadline ownerUpdates accounts directUpdates
+surveyAgent: recordSearch addressSearch

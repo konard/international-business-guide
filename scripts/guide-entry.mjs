@@ -31,14 +31,31 @@ const fields = {
   BE_1_4_2: 'universal',
   BE_3_2_2: 'online',
   BE_3_2_5: 'payment',
+  BE_3_2_6: 'certificate',
+  BE_4_3_1: 'signature',
+  BE_5_1_1_1: 'documentList',
+  BE_5_1_1_2: 'feeList',
+  BE_5_2_1: 'recordSearch',
+  BE_5_2_2_8: 'addressSearch',
   BE_1_1_1: 'nameApproval',
   BE_1_1_3: 'identity',
   BE_1_1_4: 'shareholders',
   BE_1_2_1: 'ownership',
+  BE_1_2_3: 'ownerDeadline',
+  BE_1_3_4: 'ownerUpdates',
+  BE_1_1_5: 'accounts',
+  BE_1_4_3: 'directUpdates',
   BE_2_1_1: 'domesticCapital',
   BE_2_2_1: 'foreignCapital',
   BE_2_2_2_9: 'partner',
   BE_2_2_2_3: 'screening',
+  BE_2_2_2_1: 'shareLimit',
+  BE_2_2_2_4: 'investment',
+  BE_2_2_2_5: 'managers',
+  BE_2_2_2_6: 'board',
+  BE_2_2_2_7: 'hiring',
+  BE_2_2_2_8: 'staff',
+  BE_2_2_3: 'sector',
   BE_6_4_1: 'domesticDays',
   BE_7_4_1: 'foreignDays',
 };
@@ -52,7 +69,11 @@ function answer(key, value) {
     assert.ok(Number.isFinite(Number(value)) && Number(value) >= 0, value);
     return Number(value);
   }
-  assert.ok(['Yes', 'No', 'Skip Logic', 'Even Split'].includes(value), value);
+  // Omit split responses, including questions skipped by half of the panel.
+  assert.match(
+    value,
+    /^(?:Skip Logic|(?:Yes|No|Even Split)(?:; 50% Skip Logic)?)$/
+  );
   return ['Yes', 'No'].includes(value) ? value === 'Yes' : null;
 }
 

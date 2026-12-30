@@ -31,6 +31,81 @@ const labels = {
     'Historical expert responses for limited liability companies. Time covers the full entry process. Check current rules and whether a representative is required in your case.',
     'Respuestas históricas de expertos sobre sociedades limitadas. El tiempo abarca todo el proceso. Confirma las reglas actuales y si necesitas representante.',
   ],
+  surveyAccess: [
+    'Check ownership and investment limits before committing funds',
+    'Verifica los límites de propiedad e inversión antes de comprometer fondos',
+  ],
+  surveyFiling: [
+    'Confirm how to apply and allow time for registration',
+    'Confirma el procedimiento y reserva tiempo para el registro',
+  ],
+  surveyOwnership: [
+    'Prepare the records and confirm reporting deadlines',
+    'Prepara la documentación y comprueba los plazos de presentación',
+  ],
+  surveyAgent: [
+    'Check an intermediary against the register before paying',
+    'Comprueba los datos del intermediario en el registro antes de pagar',
+  ],
+  documentList: ['Document list online', 'Lista de documentos en línea'],
+  feeList: ['Registry fees listed online', 'Tasas del registro en línea'],
+  certificate: [
+    'Digital incorporation certificate',
+    'Certificado de constitución digital',
+  ],
+  signature: [
+    'Electronic signature or authentication available',
+    'Firma o autenticación electrónica disponible',
+  ],
+  recordSearch: ['Online company search', 'Búsqueda de empresas en línea'],
+  addressSearch: [
+    'Legal address in public records',
+    'Domicilio legal en registros públicos',
+  ],
+  ownerDeadline: [
+    'Deadline for reporting beneficial owners',
+    'Plazo para declarar titulares reales',
+  ],
+  ownerUpdates: [
+    'Changes to beneficial owners must be filed',
+    'Obligación de declarar cambios de titulares reales',
+  ],
+  accounts: [
+    'Annual accounts must be filed',
+    'Obligación de presentar cuentas anuales',
+  ],
+  directUpdates: [
+    'Direct filing of statutory updates possible',
+    'Es posible actualizar datos sin intermediario',
+  ],
+  shareLimit: [
+    'Foreign shareholding limits',
+    'Límites a la participación extranjera',
+  ],
+  investment: [
+    'Different minimum investment for foreign founders',
+    'Inversión mínima distinta para extranjeros',
+  ],
+  managers: [
+    'Management nationality rules for foreign-owned companies',
+    'Requisitos de nacionalidad de gerentes en empresas de propiedad extranjera',
+  ],
+  board: [
+    'Board nationality rules for foreign-owned companies',
+    'Requisitos de nacionalidad del consejo en empresas de propiedad extranjera',
+  ],
+  hiring: [
+    'Restrictions on hiring foreign nationals',
+    'Restricciones a la contratación de extranjeros',
+  ],
+  staff: [
+    'Minimum local national staffing requirement',
+    'Cuota mínima de empleados nacionales',
+  ],
+  sector: [
+    'Sectors with restrictions on full foreign ownership',
+    'Sectores con restricciones a la propiedad íntegramente extranjera',
+  ],
   domesticDays: [
     'Domestic companies · calendar days',
     'Sociedades nacionales · días naturales',

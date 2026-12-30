@@ -460,17 +460,24 @@ function survey() {
     return null;
   }
   const rows = [];
-  for (const [key, value] of Object.entries(entry)) {
-    if (value === null) {
+  for (const [group, keys] of Object.entries(guide.rules)) {
+    if (!group.startsWith('survey')) {
       continue;
     }
-    const answer =
-      typeof value === 'number'
-        ? new Intl.NumberFormat(state.language).format(value)
-        : t(value ? 'yes' : 'no');
-    rows.push(
-      el('div', 'line', el('span', '', t(key)), el('strong', '', answer))
-    );
+    const answers = keys.filter((key) => entry[key] !== null);
+    if (answers.length) {
+      rows.push(el('h3', '', t(group)));
+    }
+    for (const key of answers) {
+      const value = entry[key];
+      const answer =
+        typeof value === 'number'
+          ? new Intl.NumberFormat(state.language).format(value)
+          : t(value ? 'yes' : 'no');
+      rows.push(
+        el('div', 'line', el('span', '', t(key)), el('strong', '', answer))
+      );
+    }
   }
   return details(
     t('survey'),

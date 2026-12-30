@@ -174,6 +174,13 @@ function validateResearch(guide, destinations) {
   const codes = Object.keys(guide.entry.economies);
   assert.equal(codes.length, 101);
   assert.ok(codes.every((code) => destinations.has(code)));
+  const indicators = Object.entries(guide.rules)
+    .filter(([id]) => id.startsWith('survey'))
+    .flatMap(([, fields]) => fields)
+    .sort();
+  for (const survey of Object.values(guide.entry.economies)) {
+    assert.deepEqual(Object.keys(survey).sort(), indicators);
+  }
   assert.equal(new Set(guide.citizenship.map((row) => row.code)).size, 184);
   for (const row of guide.citizenship) {
     assert.ok(destinations.has(row.code) && row.detail);
