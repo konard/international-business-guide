@@ -4,28 +4,28 @@ Business Atlas helps founders compare filing a business themselves with hiring a
 
 ![Business Atlas showing UK registration and an editable estimate](dev/log/issues/8/pulls/9/desktop.png)
 
-The [case study](dev/log/issues/8/pulls/9/README.md) explains the research, source checks and coverage. The guide includes 240 destinations. **22 have detailed instructions** for companies, individual businesses, nonprofits and additional structures. Other destinations use planning checklists and the available registry, survey, consular and nationality records. The interface and original guidance are available in English and Spanish.
+The [case study](dev/log/issues/8/pulls/9/README.md) explains the research, source checks and coverage. The guide includes 240 destinations. **22 have detailed instructions** for companies, individual businesses, nonprofits and additional structures. Other destinations use planning checklists and the available registry, survey, consular and nationality records. Where the local directory has entries, the planning checklist can carry a candidate authority and legal form into the calculator. The interface and original guidance are available in English and Spanish.
 
 ### Run the guide
 
-Use Node.js 24 and npm 10.9 or newer.
+Use Bun 1.x for the guide and tests. The existing package toolchain uses Node.js 24 and npm 10.9 or newer.
 
 ```bash
 npm ci
-npm run guide:build
-node --test tests/guide.test.js
+bun run guide:build
+bun test tests/guide.test.js
 npx playwright install chromium
-npm run guide:smoke
+bun run guide:smoke
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the local guide](http://127.0.0.1:8000/). The offline build uses the reviewed files in [site/data](site/data). The browser test serves that build on a simulated project Pages path and rejects unexpected network requests. Set `GUIDE_CHROMIUM` to an existing compatible Chromium executable to reuse it.
+Open [the local guide](http://127.0.0.1:8000/). Bun bundles the React interface. The offline build uses the reviewed Links Notation files in [site/data](site/data). The browser test serves that build on a simulated project Pages path and rejects unexpected network requests. Set `GUIDE_CHROMIUM` to an existing compatible Chromium executable to reuse it.
 
 ### Refresh between releases
 
 Use **Actions → Example app → Run workflow**, select the revision and enable **Refresh international guide sources and publish on main**. A branch run produces the `business-guide` review artifact. Only `main` can publish Pages. The workflow also refreshes the guide on relevant pushes to `main` and every Wednesday at 05:23 UTC. Release tags and npm publishing are independent of this schedule. The universal app remains available under `example/`.
 
-For a local live build, run `npm run guide:refresh`. This downloads public data, checks the curated pages and writes `dist/guide.json` and `source-checks.json`. It leaves reviewed source files untouched. See [how to review a refresh](dev/log/issues/8/pulls/9/README.md#reviewing-a-refresh) before changing the baseline.
+For a local live build, run `bun run guide:refresh`. This downloads public data, checks the curated pages and writes `dist/guide.lino` and `source-checks.lino`. It leaves reviewed source files untouched. See [how to review a refresh](dev/log/issues/8/pulls/9/README.md#reviewing-a-refresh) before changing the baseline.
 
 ### Interpreting results
 
@@ -206,7 +206,7 @@ The GitHub Actions workflow (`.github/workflows/release.yml`) implements a fast-
 
 **Slow checks** (only run after all fast checks pass):
 
-7. **Test matrix**: 3 runtimes × 3 OS = 9 test combinations
+7. **Test matrix**: Bun on Ubuntu 24.04
 8. **Broken link checks**: Validates all links in Markdown/HTML files (separate workflow)
 
 **Release** (on merge to main):
@@ -228,19 +228,15 @@ explicit budget via `scripts/run-with-budget-warning.sh`, which warns at
 70% of the budget and fails the step with exit code 124 when it expires.
 See [CI-TIMEOUT-BUDGETS.md](docs/CI-TIMEOUT-BUDGETS.md).
 
-Individual tests are also capped inside supported runners:
-`npm test` runs `node --test --test-timeout=30000`, and the CI Bun
-runner uses `bun test --timeout 30000`. Both bound a _single test_, not
-the suite, which is why the suite budget above exists. Deno does not
-provide a single global per-test timeout flag, so Deno tests are
-protected by their step budget and the matrix job backstop.
+CI runs the full suite with `bun test --timeout 30000`. The flag bounds
+each test. A separate step budget bounds total execution.
 
 See [BEST-PRACTICES.md](docs/BEST-PRACTICES.md) for detailed explanations of each practice.
 
 #### Hosted Runner Capacity
 
-Pull requests run the macOS runtime and desktop checks on the macOS 15 Intel
-pool. Main and manual builds still use macOS 15 ARM runners.
+Automatic tests and desktop packaging run on Linux. The manual example
+workflow still offers cross-platform packages.
 
 GitHub sometimes cannot hand out a hosted runner, most often macOS arm64. It
 then gives up with "The job was not acquired by Runner of type hosted even
@@ -257,11 +253,6 @@ annotations before treating it as a runner shortage:
   running steps, a run someone already reran, or a run a newer run of the same
   branch supersedes. `workflow_run` only fires for this file on the default
   branch.
-
-The macOS legs stay required: a release is only published when every runtime
-on every OS passed. If a fork does not need macOS to release, it can mark the
-leg `continue-on-error`, at the cost of `needs.test.result` reporting success
-when that leg fails.
 
 #### Robust Changeset Handling
 

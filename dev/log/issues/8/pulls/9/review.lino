@@ -1,0 +1,40 @@
+(
+  (
+    url "https://github.com/konard/international-business-guide/pull/9#issuecomment-8224980758"
+    time "2026-12-30T15:02:05Z"
+    author "konard"
+    body "We must go with bun only, linux only tests. No tests for macos, windows to speed up the development.
+
+And please use React.js. Re-read https://github.com/konard/international-business-guide/issues/8 and make sure it is fully delivered.
+
+We don't use JSON for data, we use links notation.
+
+You didn't read about associative stack?"
+  )
+  (
+    url "https://github.com/konard/international-business-guide/pull/9#pullrequestreview-6561915740"
+    time "2026-12-30T14:47:24Z"
+    author "github-advanced-security[bot]"
+    body ""
+  )
+  (
+    url "https://github.com/konard/international-business-guide/pull/9#discussion_r5099363488"
+    time "2026-12-30T14:47:23Z"
+    author "github-advanced-security[bot]"
+    body "## CodeQL / Incomplete multi-character sanitization
+
+This string may still contain [<script](1), which may cause an HTML element injection vulnerability.
+
+[Show more details](https://github.com/konard/international-business-guide/security/code-scanning/1)"
+  )
+  (
+    url "https://github.com/konard/international-business-guide/pull/9#discussion_r5099363504"
+    time "2026-12-30T14:47:24Z"
+    author "github-advanced-security[bot]"
+    body "## CodeQL / Incomplete URL substring sanitization
+
+'[https://etas.gov.so/](1)' can be anywhere in the URL, and arbitrary hosts may come before or after it.
+
+[Show more details](https://github.com/konard/international-business-guide/security/code-scanning/2)"
+  )
+)
