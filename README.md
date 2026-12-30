@@ -239,6 +239,9 @@ See [BEST-PRACTICES.md](docs/BEST-PRACTICES.md) for detailed explanations of eac
 
 #### Hosted Runner Capacity
 
+Pull requests run the macOS runtime and desktop checks on the macOS 15 Intel
+pool. Main and manual builds still use macOS 15 ARM runners.
+
 GitHub sometimes cannot hand out a hosted runner, most often macOS arm64. It
 then gives up with "The job was not acquired by Runner of type hosted even
 after multiple attempts", and the job ends cancelled or failed with no runner
