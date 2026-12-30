@@ -58,4 +58,3 @@ After updating the URLs and rechecking affected sources, the [baseline](../../..
 ## Limits of the evidence
 
 A directory record is useful for locating a registry, but cannot establish which legal forms a foreign founder may actually open. Detailed instructions currently cover Argentina, Australia, Brazil, Canada, Chile, Estonia, Finland, France, Germany, Hong Kong, Ireland, Japan, Luxembourg, the Netherlands, Norway, Portugal, Singapore, South Africa, Spain, Switzerland, the UK and the US. Other destinations have the available official directories, survey answers, planning questions and legal references. A universal set of legal determinations, ten independently screened providers for every form and an automated interpretation of changing legislation would exceed what the evidence supports. The application exposes these gaps to the reader.
-

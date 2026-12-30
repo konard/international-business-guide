@@ -40,6 +40,12 @@ async function exercise(browser) {
   assert.match(await page.innerText('.steps'), /Acuerda los administradores/);
   await choose('language', 'en');
   await choose('currency', 'GBP');
+  await tab('Cost calculator');
+  assert.match(
+    await page.innerText('#panel'),
+    /Companies House online incorporation only/
+  );
+  await tab('Business setup');
   await page.locator('.number').first().click();
   assert.match(await page.innerText('.badge'), /^1 /);
   await choose('passport', 'US');
@@ -56,6 +62,7 @@ async function exercise(browser) {
   assert.match(await first.innerText(), /Filing included/);
   await first.locator('button').click();
   assert.equal(await page.locator('[name=filing]').count(), 0);
+  assert.match(await page.innerText('#panel'), /Filing included/);
   assert.ok((await page.innerText('.amount')).includes(packagePrice));
   await page.fill('[name=outbound]', '150');
   await page.fill('[name=inbound]', '120');
