@@ -241,6 +241,27 @@ describe('Guide sources and publication', () => {
       ['https://example.com/']
     );
   });
+});
+
+describe('Passport and visa sources', () => {
+  it('keeps current region codes when Bun also recognises retired aliases', async () => {
+    const { etaCountries } = await import('../scripts/guide-portals.mjs');
+    const { world, portals } = await snapshot();
+    const labels = new Intl.DisplayNames('en', { type: 'region' });
+    const codes = portals.eta.countries.filter(
+      (code) => !['HK', 'MO'].includes(code)
+    );
+    const items = codes.map((code) => `<li>${labels.of(code)}</li>`).join('');
+    assert.deepEqual(
+      etaCountries(`<ul id="who-can-apply-now">${items}</ul>`),
+      codes
+    );
+    const { countryCodes } = await import('../scripts/guide-countries.mjs');
+    for (const code of ['FR', 'BF', 'BJ', 'RU', 'RS', 'TL']) {
+      assert.equal(countryCodes.get(labels.of(code)), code);
+      assert.ok(world.some((row) => row.code === code));
+    }
+  });
   it('parses only explicit visa referrals and the unique online fee', async () => {
     const { visaLinks } = await import('../scripts/guide-visas.mjs');
     assert.deepEqual(

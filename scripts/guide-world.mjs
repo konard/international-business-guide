@@ -3,6 +3,7 @@
 import { writeData } from './guide-data.mjs';
 import { URL } from 'node:url';
 
+import { countryCodes, migrationRoutes } from './guide-countries.mjs';
 import { collectLinks } from './guide-browser.mjs';
 
 const gleif = 'https://api.gleif.org/api/v1/';
@@ -11,37 +12,6 @@ const labels = new Intl.DisplayNames('en', {
   type: 'region',
   fallback: 'none',
 });
-const exceptions = {
-  Naoero: 'NR',
-  'The Gambia': 'GM',
-  'St Helena, Ascension and Tristan da Cunha': 'SH',
-  'Federated States of Micronesia': 'FM',
-  'Trinidad and Tobago': 'TT',
-  'The Bahamas': 'BS',
-  'Bonaire/Sint Eustatius/Saba': 'BQ',
-  Palestine: 'PS',
-  'Bosnia and Herzegovina': 'BA',
-  USA: 'US',
-  Turkey: 'TR',
-  "Côte d'Ivoire": 'CI',
-  Congo: 'CG',
-  'Democratic Republic of the Congo': 'CD',
-  'Wallis and Futuna': 'WF',
-  'Pitcairn Island': 'PN',
-  'Antigua and Barbuda': 'AG',
-  Macao: 'MO',
-  'St Kitts and Nevis': 'KN',
-  'St Lucia': 'LC',
-  'St Martin and St Barthélemy': 'MF BL',
-  'St Pierre & Miquelon': 'PM',
-  'St Vincent and the Grenadines': 'VC',
-  'Turks and Caicos Islands': 'TC',
-  'Antarctica/British Antarctic Territory': 'AQ',
-  'Hong Kong': 'HK',
-  'South Georgia and the South Sandwich Islands': 'GS',
-  'Cook Islands, Tokelau and Niue': 'CK TK NU',
-  'São Tomé and Principe': 'ST',
-};
 
 async function json(url) {
   const response = await fetch(url);
@@ -76,19 +46,13 @@ async function list(resource) {
 }
 
 function addTravel(world, children) {
-  const codes = new Map();
-  for (let i = 0; i < 676; i++) {
-    const code = String.fromCharCode(65 + Math.floor(i / 26), 65 + (i % 26));
-    // CLDR also returns current names for retired codes, such as FX for France.
-    codes.set(labels.of(code), new Intl.Locale(`en-${code}`).region);
-  }
   const collectedAt = new Date().toISOString();
   for (const { details, web_url: url, withdrawn } of children) {
     if (withdrawn) {
       continue;
     }
     const name = details.country.name;
-    const match = exceptions[name] ?? codes.get(name);
+    const match = countryCodes.get(name);
     if (!match || !url.startsWith(`${advice}/`)) {
       throw new Error(`Unknown GOV.UK destination ${name}`);
     }
@@ -185,15 +149,6 @@ async function addEurope(world, page, category, kind, title) {
     throw new Error(`Incomplete Your Europe directory at ${page}`);
   }
 }
-
-const migrationRoutes = {
-  'self-employed-worker': 'self-employed workers',
-  'international-service-provider': 'international service providers',
-  'intra-corporate-transferee-ict': 'intra-company transfers',
-  'highly-qualified-worker': 'highly qualified workers',
-  'employed-worker': 'employees',
-  'family-member': 'family members',
-};
 
 // Match exact English URLs in the publisher's XML index. A listed route
 // does not imply that the country issues that type of permit.
