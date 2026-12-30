@@ -541,3 +541,32 @@ it('uses the entire dated baseline only for an initial UN Women refusal', async 
     /network/
   );
 });
+
+it('distinguishes a partial source review from missing or unusable evidence', async () => {
+  const { reviewSources, reviewSummary } =
+    await import('../scripts/guide-refresh.mjs');
+  const guide = await snapshot();
+  const urls = reviewSources(guide);
+  const checks = { ...guide.checks };
+  const checkedAt = checks[urls[0]].checkedAt;
+  const report = () => reviewSummary(guide, checks, true);
+  delete checks[urls[0]];
+  assert.throws(report, /Incomplete/);
+  checks[urls[0]] = { digest: 'broken', checkedAt };
+  assert.throws(report, /Invalid/);
+  checks[urls[0]] = { unavailable: true, checkedAt };
+  checks[urls[1]] = { ...checks[urls[1]], changed: true };
+  assert.throws(report, /Invalid/);
+  checks[urls[1]].digest = 'f'.repeat(64);
+  assert.ok(
+    report().includes(
+      `${urls.length - 1} of ${urls.length}, 1 unavailable, 1 changed`
+    )
+  );
+  assert.match(report(), /184 retained/);
+  assert.match(reviewSummary(guide, checks, false), /184 refreshed/);
+  for (const url of urls) {
+    checks[url] = { unavailable: true, checkedAt };
+  }
+  assert.throws(report, /No curated source/);
+});
