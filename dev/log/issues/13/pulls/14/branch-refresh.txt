@@ -1,0 +1,20 @@
+business-guide	18284615723	sha256:e49603ced68019669a1f9faffb8c5171dacbb77e1bbdc8b7f445be9fad2a3f31	435265
+Curated sources checked: 478 of 486, 8 unavailable, 10 changed. Citizenship records: 184 retained with original dates.
+unavailable https://www.chileatiende.gob.cl/fichas/21409-tu-empresa-en-un-dia
+unavailable https://www.chileatiende.gob.cl/fichas/3025-inicio-de-actividades-como-persona-natural
+unavailable https://www.chileatiende.gob.cl/fichas/11333-registro-de-personas-juridicas-sin-fines-de-lucro
+unavailable https://www.gesetze-im-internet.de/gewo/__14.html
+unavailable https://www.gesetze-im-internet.de/englisch_gmbhg/englisch_gmbhg.html
+unavailable https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html
+unavailable https://www.gesetze-im-internet.de/englisch_stag/englisch_stag.html
+unavailable https://www.gesetze-im-internet.de/aufenthg_2004/__21.html
+changed https://www.companiesmadesimple.com/
+changed https://www.companiesmadesimple.com/terms-and-conditions
+changed https://www.companywizard.co.uk/support/company_formation_faqs
+changed https://www.companywizard.co.uk/support/terms_and_conditions
+changed https://www.companywizard.co.uk/support/coform_limited_by_guarantee
+changed https://www.zenbusiness.com/
+changed https://www.firm24.com/bv-oprichten/
+changed https://www.firm24.com/huisregels-privacy-policy/
+changed https://e-residence.com/company-creation/
+changed https://www.keobiz.fr/creation-entreprise/sarl/

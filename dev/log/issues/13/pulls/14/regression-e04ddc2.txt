@@ -1,0 +1,6 @@
+(fail) PR changeset validation > validates edited fragments without counting them as additions [26.22ms]
+(fail) detect-code-changes CLI > classifies release notes separately from application code [24.57ms]
+(fail) release workflow change gates > scans excluded paths for secrets while keeping dependency installs selective [4.27ms]
+(fail) release workflow change gates > checks release notes and dry-runs versioning even without a code change [4.17ms]
+(fail) manual changeset pull requests > waits for successful lint before creating a manual changeset PR [0.12ms]
+(fail) detect-code-changes CLI > rejects missing and malformed change decisions at the consumer [16.04ms]
